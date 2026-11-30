@@ -202,6 +202,36 @@ describe("initial schema", () => {
     });
   });
 
+  describe("raid calendar", () => {
+    it("keeps a series' night once, and one answer per member and night", async () => {
+      const memberId = await insertMember(database, "1");
+      const insertSeries = (roleId: string | null, roleName: string | null) =>
+        database.query<{ id: string }>(
+          `insert into raid_series (first_starts_at, soft_reserves_per_player, role_id, role_name, created_by)
+           values ('2030-12-11T20:00:00Z', 1, $1, $2, $3) returning id`,
+          [roleId, roleName, memberId],
+        );
+      await expect(insertSeries("1194373648929263676", null)).rejects.toThrow(/raid_series_role_named/);
+      const seriesId = (await insertSeries(null, null)).rows[0]?.id;
+      const night = () =>
+        database.query<{ id: string }>(
+          `insert into events (starts_at, opens_at, series_id, created_by)
+           values ('2030-12-18T20:00:00Z', '2030-12-12T08:00:00Z', $1, $2) returning id`,
+          [seriesId, memberId],
+        );
+      const eventId = (await night()).rows[0]?.id;
+      await expect(night()).rejects.toThrow(/events_series_night/);
+
+      const answer = (available: boolean) =>
+        database.query(
+          `insert into event_availabilities (event_id, member_id, available, changed_at) values ($1, $2, $3, now())`,
+          [eventId, memberId, available],
+        );
+      await expect(answer(true)).resolves.toBeDefined();
+      await expect(answer(false)).rejects.toThrow(/duplicate key/);
+    });
+  });
+
   describe("duels", () => {
     it("opposes two members, is answered before its bet, and is won by one of them once accepted", async () => {
       const vorn = await insertMember(database, "1");

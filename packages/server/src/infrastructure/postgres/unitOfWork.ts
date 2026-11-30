@@ -1,5 +1,6 @@
 import type { Repositories, UnitOfWork } from "../../application/ports.ts";
 import type { SqlClient } from "../sql.ts";
+import { availabilityRepository } from "./availabilities.ts";
 import { betRepository, stakeRepository } from "./bets.ts";
 import { bossFightRepository } from "./bossFights.ts";
 import { bossLootRepository } from "./bossLoot.ts";
@@ -24,6 +25,7 @@ import { duelRepository } from "./duels.ts";
 import { raidLogRepository } from "./raidLogs.ts";
 import { raidRecordRepository } from "./raidRecords.ts";
 import { raidRepository } from "./raids.ts";
+import { raidSeriesRepository } from "./raidSeries.ts";
 import { seasonRepository } from "./seasons.ts";
 import { sessionRepository } from "./sessions.ts";
 import { signupRepository } from "./signups.ts";
@@ -40,6 +42,8 @@ function createRepositories(sql: SqlClient): Repositories {
     journal: journalRepository(sql),
     raids: raidRepository(sql),
     events: eventRepository(sql),
+    raidSeries: raidSeriesRepository(sql),
+    availabilities: availabilityRepository(sql),
     signups: signupRepository(sql),
     bossLoot: bossLootRepository(sql),
     items: itemRepository(sql),

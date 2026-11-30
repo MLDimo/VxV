@@ -1,5 +1,5 @@
 import { formatAddonEvent } from "../domain/addonExport.ts";
-import { EVENT_LISTED_AFTER_START_MS, type GuildEvent } from "../domain/events.ts";
+import { EVENT_LISTED_AFTER_START_MS, isEventOpen, type GuildEvent } from "../domain/events.ts";
 import { CREATION_ANSWERS_MS } from "../domain/gameChanges.ts";
 import { eventTitle } from "../domain/labels.ts";
 import type { Member } from "../domain/members.ts";
@@ -60,13 +60,14 @@ export function createAddonExport({ unitOfWork, clock }: { unitOfWork: UnitOfWor
     },
 
     /**
-     * The next event, or the one being played, for the companion of any member (P7.3): it shows in the member's
+     * The next open event, or the one being played, for the companion of any member (P7.3): it shows in the member's
      * addon, and an officer's addon passes it on to the guild. Undefined when no event is planned.
      */
     exportNextEvent(): Promise<NextEventExport | undefined> {
       const since = new Date(clock().getTime() - EVENT_LISTED_AFTER_START_MS);
       return unitOfWork.run(async (repositories) => {
-        const [event] = await repositories.events.listStartingAfter(since, "raid");
+        const upcoming = await repositories.events.listStartingAfter(since, "raid");
+        const event = upcoming.find((candidate) => isEventOpen(candidate, clock()));
         if (event === undefined) {
           return undefined;
         }

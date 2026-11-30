@@ -3,12 +3,14 @@ import {
   eventTitle,
   formatDuration,
   formatGold,
+  formatMonth,
   formatOdds,
   formatPlace,
   formatRemaining,
   formatShare,
   formatShortEventDate,
   formatSignedGold,
+  formatWeekly,
 } from "./labels.ts";
 
 /** French typography keeps numbers and units together with no-break spaces. */
@@ -18,6 +20,11 @@ describe("labels", () => {
   it("writes a raid night's short date in the guild's time zone, for a card", () => {
     expect(formatShortEventDate(new Date("2026-12-10T20:00:00Z"))).toBe("Jeu. 10 déc. · 21h00");
     expect(formatShortEventDate(new Date("2026-10-08T19:00:00Z"))).toBe("Jeu. 8 oct. · 21h00");
+  });
+
+  it("writes the raid calendar's month, and a series' day and time every week, in the guild's time zone", () => {
+    expect(formatMonth(new Date("2026-11-30T23:30:00Z"))).toBe("Décembre 2026");
+    expect(formatWeekly(new Date("2026-12-09T20:00:00Z"))).toBe("chaque mercredi à 21:00");
   });
 
   it("writes gold with the French thousands separator, odds with two decimals, shares as percentages", () => {

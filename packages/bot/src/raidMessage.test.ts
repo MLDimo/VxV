@@ -31,6 +31,7 @@ function raid(signups: Signup[]): AnnouncedEvent {
     event: {
       id: EVENT_ID,
       startsAt: new Date("2026-12-12T20:00:00Z"),
+      opensAt: new Date(0),
       softReservesPerPlayer: 2,
       raids: [
         { id: "onyxia", name: "Onyxia" },

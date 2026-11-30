@@ -15,3 +15,15 @@ select cron.schedule(
     )
   $$
 );
+
+-- The raid calendar: its nights kept weeks ahead, each published on Discord as it opens (app/api/cron/calendrier).
+select cron.schedule(
+  'vxv-calendrier',
+  '*/5 * * * *',
+  $$
+    select net.http_get(
+      url := 'https://vxv-web.vercel.app/api/cron/calendrier',
+      headers := jsonb_build_object('Authorization', 'Bearer ' || (select token from public.scheduler))
+    )
+  $$
+);

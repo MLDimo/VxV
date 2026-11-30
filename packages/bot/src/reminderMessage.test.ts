@@ -6,6 +6,7 @@ import { reminderMessage, softReserveReminderMessage } from "./reminderMessage.t
 const event: GuildEvent = {
   id: "e",
   startsAt: new Date("2026-12-12T20:00:00Z"),
+  opensAt: new Date(0),
   softReservesPerPlayer: 1,
   raids: [{ id: "onyxia", name: "Onyxia" }],
   kind: "raid",

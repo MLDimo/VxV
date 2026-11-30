@@ -80,6 +80,7 @@ describe("events", () => {
       id: eventId,
       kind: "raid",
       startsAt: created.startsAt,
+      opensAt: now,
       softReservesPerPlayer: 2,
       raids: [
         { id: "mont-hyjal", name: "Mont Hyjal" },
@@ -122,6 +123,7 @@ describe("events", () => {
       kind: "pvp",
       title: "Raid sur Astranaar",
       startsAt,
+      opensAt: now,
       softReservesPerPlayer: 0,
       raids: [],
       role: { id: raiders, name: "Raideur R1" },

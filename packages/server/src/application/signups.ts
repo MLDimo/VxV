@@ -1,13 +1,13 @@
-import { eventRoleRefusal, type EventRole } from "../domain/eventRoles.ts";
+import { isEventOpen, notOpenRefusal } from "../domain/events.ts";
 import type { Member } from "../domain/members.ts";
 import { OLDER_THAN_WEBSITE } from "../domain/gameChanges.ts";
 import { checkSignup, type Signup } from "../domain/signups.ts";
 import type { GuildGateway } from "./discordPorts.ts";
+import { checkEventRole } from "./eventRoles.ts";
 import { ValidationError } from "./errors.ts";
 import type { Clock, UnitOfWork } from "./ports.ts";
 
 const NO_EVENT = "Cet événement n'existe pas.";
-const DISCORD_UNREACHABLE = "Discord ne répond pas : ton rôle ne peut pas être vérifié, réessaie dans un instant.";
 
 export interface SignupInput {
   characterId: string;
@@ -29,21 +29,6 @@ interface SignupsDependencies {
 }
 
 export function createSignups({ unitOfWork, clock, guild }: SignupsDependencies) {
-  /** Refuses a member without the event's role, as Discord tells now: a role given a minute ago counts. */
-  async function checkRole(member: Member, role: EventRole): Promise<void> {
-    let held: string[] | undefined;
-    try {
-      held = await guild.fetchRoleIds(member.discordId);
-    } catch (error) {
-      console.error("Discord roles check of a sign-up failed", error);
-      throw new ValidationError(DISCORD_UNREACHABLE);
-    }
-    const refusal = eventRoleRefusal(role, held);
-    if (refusal !== undefined) {
-      throw new ValidationError(refusal);
-    }
-  }
-
   return {
     listForEvent(eventId: string): Promise<Signup[]> {
       return unitOfWork.run(({ signups }) => signups.listByEvent(eventId));
@@ -69,8 +54,11 @@ export function createSignups({ unitOfWork, clock, guild }: SignupsDependencies)
         throw new ValidationError(NO_EVENT);
       }
       const { event, signedUp } = found;
-      if (event.role !== undefined && !signedUp) {
-        await checkRole(member, event.role);
+      if (!isEventOpen(event, clock())) {
+        throw new ValidationError(notOpenRefusal(event));
+      }
+      if (!signedUp) {
+        await checkEventRole(guild, member, event.role);
       }
       return unitOfWork.run(async ({ characters, signups }) => {
         const changed = madeAt && (await signups.changedAt(eventId, member.id));

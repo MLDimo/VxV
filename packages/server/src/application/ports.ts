@@ -18,6 +18,8 @@ import type {
   ExploitStatus,
 } from "../domain/legend.ts";
 import type { Member, MemberRole } from "../domain/members.ts";
+import type { Availability } from "../domain/raidCalendar.ts";
+import type { NewRaidSeries, RaidSeries } from "../domain/raidSeries.ts";
 import type { ReminderTarget } from "../domain/reminders.ts";
 import type { RosterEntry } from "../domain/roster.ts";
 import type { Signup, SignupChoice } from "../domain/signups.ts";
@@ -157,6 +159,33 @@ export interface EventRepository {
   /** Whether the raid's recap was published on Discord already. */
   isRecapPosted(eventId: string): Promise<boolean>;
   markRecapPosted(eventId: string, at: Date): Promise<void>;
+  /** The events open now, still to come, without their Discord message: to publish, soonest first. */
+  listOpenedUnannounced(now: Date): Promise<GuildEvent[]>;
+  /** Deletes the nights of the series not opened yet, which have no sign-up; returns how many. */
+  deleteUnopenedOfSeries(seriesId: string, now: Date): Promise<number>;
+}
+
+/** The raid calendar's series of weekly raid nights. */
+export interface RaidSeriesRepository {
+  create(series: NewRaidSeries, createdBy: string): Promise<string>;
+  /** The series not stopped, oldest first. */
+  listActive(): Promise<StoredRaidSeries[]>;
+  findActive(seriesId: string): Promise<StoredRaidSeries | undefined>;
+  /** The start of the latest night kept as an event. */
+  setPlannedUntil(seriesId: string, startsAt: Date): Promise<void>;
+  stop(seriesId: string, at: Date): Promise<void>;
+}
+
+/** A series as kept, with the officer who planned it: its nights are created in their name. */
+export interface StoredRaidSeries extends RaidSeries {
+  createdBy: string;
+}
+
+/** Whether the members will come to the nights of the calendar not opened yet. */
+export interface AvailabilityRepository {
+  save(eventId: string, memberId: string, available: boolean, at: Date): Promise<void>;
+  /** The answers to these events, by member name. */
+  listByEvents(eventIds: readonly string[]): Promise<Availability[]>;
 }
 
 export interface SignupRepository {
@@ -621,6 +650,8 @@ export interface Repositories {
   journal: JournalRepository;
   raids: RaidRepository;
   events: EventRepository;
+  raidSeries: RaidSeriesRepository;
+  availabilities: AvailabilityRepository;
   signups: SignupRepository;
   bossLoot: BossLootRepository;
   items: ItemRepository;

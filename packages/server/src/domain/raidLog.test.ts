@@ -97,6 +97,7 @@ describe("buildRaidRecap", () => {
     const event: GuildEvent = {
       id: "e1",
       startsAt: new Date("2026-12-10T21:00:00Z"),
+      opensAt: new Date(0),
       softReservesPerPlayer: 1,
       raids: [{ id: "onyxia", name: "Onyxia" }],
       kind: "raid",

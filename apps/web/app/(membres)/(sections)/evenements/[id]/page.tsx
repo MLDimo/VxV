@@ -1,8 +1,9 @@
 import { eventAudience } from "@vxv/server/domain/eventRoles";
-import { eventPath } from "@vxv/server/domain/events";
+import { eventPath, isEventOpen, notOpenRefusal } from "@vxv/server/domain/events";
 import { formatDateTime, formatEventDate, eventTitle, softReserveCount } from "@vxv/server/domain/labels";
 import { canManageRaids } from "@vxv/server";
 import { isComing } from "@vxv/server/domain/signups";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { AddonExport } from "@/components/AddonExport";
 import { Badge } from "@/components/Badge";
@@ -45,6 +46,8 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
   const mine = board.mySignup;
   const expected = eventSignups.filter((signup) => isComing(signup.status)).length;
   const withReserves = event.softReservesPerPlayer > 0;
+  // A night of the raid calendar not opened yet: members only say in the calendar whether they come.
+  const open = isEventOpen(event, new Date());
 
   return (
     <>
@@ -53,24 +56,42 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
         <Badge tone="amethyst">{eventAudience(event.role)}</Badge>
         <Badge tone="gain">{expected} attendus</Badge>
         <Badge tone="gold">
-          {!withReserves ? "Sans SR" : board.locked ? "SR verrouillées" : `SR jusqu'au ${formatDateTime(board.lockAt)}`}
+          {!open
+            ? `Ouvre le ${formatDateTime(event.opensAt)}`
+            : !withReserves
+              ? "Sans SR"
+              : board.locked
+                ? "SR verrouillées"
+                : `SR jusqu'au ${formatDateTime(board.lockAt)}`}
         </Badge>
       </ScreenHeader>
       <RaidNav />
 
       <div className="mt-8 grid items-start gap-8 lg:grid-cols-[300px_minmax(0,1fr)]">
-        <SignupPanel
-          eventId={event.id}
-          characters={ownCharacters}
-          current={mine}
-          note={withReserves ? `${softReserveCount(event.softReservesPerPlayer)} par joueur` : "Sans SR"}
-        />
+        {open ? (
+          <SignupPanel
+            eventId={event.id}
+            characters={ownCharacters}
+            current={mine}
+            note={withReserves ? `${softReserveCount(event.softReservesPerPlayer)} par joueur` : "Sans SR"}
+          />
+        ) : (
+          <section className="panel">
+            <h2 className="font-pixel text-lg text-ivory">Mon inscription</h2>
+            <p className="mt-2 text-muted">{notOpenRefusal(event)}</p>
+            <Link href="/calendrier" className="button-gold mt-4 inline-block">
+              Ouvrir le calendrier
+            </Link>
+          </section>
+        )}
         <EventSignups signups={eventSignups} />
       </div>
 
       <section className="panel mt-8">
         <h2 className="font-pixel text-lg text-ivory">Soft reserves</h2>
-        {withReserves ? (
+        {!open ? (
+          <p className="mt-2 text-muted">Les SR ouvrent le {formatDateTime(event.opensAt)}.</p>
+        ) : withReserves ? (
           <SoftReserveBoardForm
             key={mine?.characterId ?? "none"}
             eventId={event.id}

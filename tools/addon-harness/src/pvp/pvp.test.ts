@@ -34,6 +34,7 @@ const PVP: AddonPvpFacts = {
         kind: "pvp",
         title: "Raid sur Astranaar",
         startsAt: SATURDAY,
+        opensAt: new Date(0),
         softReservesPerPlayer: 0,
         raids: [],
         role: undefined,

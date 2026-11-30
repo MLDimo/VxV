@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { startOfMonth, wallClockToInstant } from "./dateTime.ts";
+import { daysLater, startOfMonth, wallClockToInstant } from "./dateTime.ts";
 
 describe("wallClockToInstant", () => {
   it.each([
@@ -21,5 +21,19 @@ describe("startOfMonth", () => {
   it("starts the month at midnight in Paris, even on the last evening of the previous month in UTC", () => {
     expect(startOfMonth(new Date("2026-10-06T20:00:00Z")).toISOString()).toBe("2026-09-30T22:00:00.000Z");
     expect(startOfMonth(new Date("2026-11-30T23:30:00Z")).toISOString()).toBe("2026-11-30T23:00:00.000Z");
+  });
+});
+
+describe("daysLater", () => {
+  it("keeps the wall-clock time in Paris, across a change of daylight saving time", () => {
+    const before = wallClockToInstant("2026-10-21T21:00");
+    expect(daysLater(before, 7)).toEqual(wallClockToInstant("2026-10-28T21:00"));
+    expect(daysLater(before, -1, "09:00")).toEqual(wallClockToInstant("2026-10-20T09:00"));
+  });
+
+  it("counts the days in Paris: 0:30 in Paris is still the previous day in UTC", () => {
+    expect(daysLater(wallClockToInstant("2026-12-10T00:30"), 1, "09:00")).toEqual(
+      wallClockToInstant("2026-12-11T09:00"),
+    );
   });
 });

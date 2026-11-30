@@ -41,6 +41,7 @@ describe("formatAddonPvp", () => {
             kind: "pvp",
             title: "Raid sur Astranaar",
             startsAt: at,
+            opensAt: new Date(0),
             softReservesPerPlayer: 0,
             raids: [],
             role: { id: "r1", name: "Raideur R1" },

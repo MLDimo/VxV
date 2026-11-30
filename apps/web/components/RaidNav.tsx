@@ -2,6 +2,7 @@ import { SubNav } from "./SubNav";
 
 const LINKS = [
   { href: "/raid", name: "Prochains raids" },
+  { href: "/calendrier", name: "Calendrier" },
   { href: "/historique", name: "Historique" },
 ] as const;
 

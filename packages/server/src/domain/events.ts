@@ -1,4 +1,5 @@
 import type { EventRole } from "./eventRoles.ts";
+import { formatDateTime } from "./labels.ts";
 
 export interface RaidSummary {
   id: string;
@@ -15,6 +16,11 @@ export interface GuildEvent {
   /** A PvP outing's title; a raid night is named after its raids (eventTitle). */
   title: string | undefined;
   startsAt: Date;
+  /**
+   * Until then, a night of the raid calendar is only in the calendar: no Discord message, sign-up nor soft reserve;
+   * an event planned alone opens at its creation.
+   */
+  opensAt: Date;
   /** None for a PvP outing, which has no loot. */
   softReservesPerPlayer: number;
   /** One or several raids played the same evening, by name; none for a PvP outing. */
@@ -47,6 +53,19 @@ export interface PlannedEvent extends Omit<NewRaidEvent, "roleId"> {
   kind: EventKind;
   title: string | undefined;
   role: EventRole | undefined;
+  opensAt: Date;
+  /** The raid calendar's series the night belongs to; none for an event planned alone. */
+  seriesId?: string;
+}
+
+/** Whether the event is open: on Discord, to sign-ups and soft reserves. */
+export function isEventOpen(event: Pick<GuildEvent, "opensAt">, now: Date): boolean {
+  return now.getTime() >= event.opensAt.getTime();
+}
+
+/** Why a member cannot sign up nor choose soft reserves yet. */
+export function notOpenRefusal(event: Pick<GuildEvent, "opensAt">): string {
+  return `Les inscriptions et les SR de ce raid ouvrent le ${formatDateTime(event.opensAt)} : d'ici là, dites seulement si vous venez dans le calendrier.`;
 }
 
 /** A raid night without soft reserve (owner's request of 21 November): every item goes to a free roll. */

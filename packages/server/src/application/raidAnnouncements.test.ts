@@ -1,5 +1,6 @@
 import type { PGliteInterface } from "@vxv/database/testing";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Member } from "../domain/members.ts";
 import { eventRepository } from "../infrastructure/postgres/events.ts";
 import { createUnitOfWork } from "../infrastructure/postgres/unitOfWork.ts";
 import type { SqlClient } from "../infrastructure/sql.ts";
@@ -48,12 +49,18 @@ describe("raid announcements", () => {
   let channel: ReturnType<typeof createRecordingChannel>;
   let announcements: ReturnType<typeof createRaidAnnouncements>;
   let eventId: string;
+  let officer: Member;
+  const now = new Date("2026-12-01T12:00:00Z");
 
   beforeEach(async () => {
     ({ database, sql } = await createTestDatabase());
     channel = createRecordingChannel();
-    announcements = createRaidAnnouncements({ unitOfWork: createUnitOfWork(sql), announcer: channel.announcer });
-    const officer = await createMember(sql, "officer", "Officier");
+    announcements = createRaidAnnouncements({
+      unitOfWork: createUnitOfWork(sql),
+      announcer: channel.announcer,
+      clock: () => now,
+    });
+    officer = await createMember(sql, "officer", "Officier");
     await createRaidWithLoot(sql);
     eventId = await createEvent(sql, officer, new Date("2026-12-10T20:00:00Z"), ["onyxia"]);
   });
@@ -113,6 +120,33 @@ describe("raid announcements", () => {
     channel.setAvailable(true);
     await announcements.withdrawQuietly(event);
     expect(channel.shown.size).toBe(0);
+  });
+
+  it("keeps a night of the raid calendar off Discord until it opens, then publishes it once", async () => {
+    const night = await eventRepository(sql).create(
+      {
+        kind: "raid",
+        title: undefined,
+        startsAt: new Date("2026-12-17T20:00:00Z"),
+        opensAt: new Date("2026-12-11T08:00:00Z"),
+        raidIds: ["onyxia"],
+        softReservesPerPlayer: 1,
+        role: undefined,
+      },
+      officer.id,
+    );
+    await announcements.announce(night);
+    expect(await announcements.publishOpened()).toBe(1);
+    expect([...channel.shown.values()].map((raid) => raid.event.id)).toEqual([eventId]);
+
+    const opened = createRaidAnnouncements({
+      unitOfWork: createUnitOfWork(sql),
+      announcer: channel.announcer,
+      clock: () => new Date("2026-12-11T08:00:00Z"),
+    });
+    expect(await opened.publishOpened()).toBe(1);
+    expect(await opened.publishOpened()).toBe(0);
+    expect([...channel.shown.values()].map((raid) => raid.event.id)).toEqual([eventId, night]);
   });
 
   it("ignores an unknown event", async () => {
