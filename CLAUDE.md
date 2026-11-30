@@ -313,7 +313,8 @@ La table complète est dans le README. Règles :
 - La base de données fait foi. Discord, le site, le compagnon et l'addon ne sont que des points d'accès.
 - Droits contrôlés par le serveur, jamais par l'addon ni le compagnon. Rôles cumulables (Membre, officier, trésorier, GM) ; seul le trésorier a les droits de trésorerie ; tout membre du serveur Discord est membre de la guilde, mais seul le rôle Discord « Membre » ouvre paris et deathroll.
 - Toute action d'officier passe par un journal non effaçable avec motif obligatoire.
-- Nouveau raid = nouvelles données (JSON), jamais de modification de code.
+- Nouveau raid = nouvelles données (JSON), jamais de modification de code. Un raid annoncé avant son ouverture
+  peut n'être que nommé (sans instance ni boss) : ses soirées se programment, sans SR tant que son butin manque.
 - Membres : zéro effort. Installer l'addon suffit. L'addon n'est ouvert à la guilde qu'une fois tout terminé.
 
 ## Workflow git et tests

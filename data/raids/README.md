@@ -27,13 +27,13 @@ Exemple tiré de La salle des Thanes, le donjon de la bêta, devenu le raid de t
 | Champ | Sens | Où le trouver en jeu |
 | --- | --- | --- |
 | `name` | Nom affiché du raid | — |
-| `instanceId` | Identifiant de l'instance | `/vxvtest loot status`, valeur « id » |
-| `bosses` | Boss dans l'ordre habituel des combats | — |
+| `instanceId` | Identifiant de l'instance (facultatif tant qu'il n'est pas relevé) | `/vxvtest loot status`, valeur « id » |
+| `bosses` | Boss dans l'ordre habituel des combats (vide tant qu'ils ne sont pas relevés) | — |
 | `encounterId` | Identifiant de la rencontre | Événement `ENCOUNTER_START` dans le journal de la sonde |
 | `loot` | Objets que le boss peut donner | Journal d'aventure, ou lignes « butin attribué » de la sonde |
 | `itemId` | Identifiant de l'objet | Nombre après `item:` dans un lien d'objet |
 
-Règles vérifiées : champs obligatoires et sans faute de frappe, au moins un boss par raid et un objet par boss, identifiants uniques entre tous les raids, et un même objet toujours sous le même nom.
+Règles vérifiées : champs obligatoires et sans faute de frappe, au moins un objet par boss, identifiants uniques entre tous les raids, et un même objet toujours sous le même nom.
 
 Le type des objets (tissu, mailles, dague, arme à deux mains…) ne s'écrit pas ici : l'addon de chaque membre le lit
 dans le jeu et l'envoie au site par le compagnon, qui en déduit les classes qui peuvent les équiper.
@@ -45,6 +45,11 @@ dans le jeu et l'envoie au site par le compagnon, qui en déduit les classes qui
   tables de Wowhead Classic, sans ceux de Season of Discovery (absents de Forever) ; ceux de Gyth avec Rend, de la même
   rencontre. Jed Runewatcher et Goraluk Brisenclume n'y sont pas : sans identifiant de rencontre connu.
 
-Les tables de butin d'Onyxia, du Mont Hyjal et des Profondeurs des tertres arrivent avec leur ouverture, le
-9 décembre. La salle des Thanes, donjon de la bêta, n'est pas un raid : elle ne sert plus qu'aux tests de
+- `profondeurs-des-tertres.json`, `sommet-hyjal.json` et `repaire-onyxia.json`, les raids qui ouvrent le 9 décembre
+  (raids de 10, 20 et 40) : nommés seulement (décision du propriétaire du 30 novembre), pour programmer les soirées
+  avant leur ouverture. Sans butin, pas de SR ni de rappel des SR ; l'instance, les boss et leur butin s'ajoutent une
+  fois relevés en jeu (`docs/tests-en-jeu.md`), sans autre changement. Noms français de Wowhead pour les Profondeurs
+  des tertres, ceux de WoW pour les deux autres, à vérifier en jeu.
+
+La salle des Thanes, donjon de la bêta, n'est pas un raid : elle ne sert plus qu'aux tests de
 bout en bout.
