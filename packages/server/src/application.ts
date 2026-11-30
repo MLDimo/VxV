@@ -29,6 +29,7 @@ import { createHistory } from "./application/history.ts";
 import { createItems } from "./application/items.ts";
 import { createJournal } from "./application/journal.ts";
 import { createRaidAnnouncements } from "./application/raidAnnouncements.ts";
+import { createRaidCalendar } from "./application/raidCalendar.ts";
 import { createMissionAnnouncements } from "./application/missionAnnouncements.ts";
 import { createMissions } from "./application/missions.ts";
 import { createRaidLogs } from "./application/raidLogs.ts";
@@ -94,7 +95,7 @@ export function createApplication({
   const signups = createSignups({ unitOfWork, clock, guild });
   const softReserves = createSoftReserves({ unitOfWork, clock });
   const exclusions = createExclusions({ unitOfWork });
-  const raidAnnouncements = createRaidAnnouncements({ unitOfWork, announcer });
+  const raidAnnouncements = createRaidAnnouncements({ unitOfWork, announcer, clock });
   const events = createEvents({ unitOfWork, clock, guild });
   const missions = createMissions({ unitOfWork, clock });
   const missionAnnouncements = createMissionAnnouncements({ unitOfWork, announcer: missionAnnouncer, clock });
@@ -144,6 +145,7 @@ export function createApplication({
     raidReminders: createRaidReminders({ unitOfWork, announcer }),
     scheduler: createScheduler({ unitOfWork }),
     events,
+    raidCalendar: createRaidCalendar({ unitOfWork, clock, guild }),
     signups,
     softReserves,
     exclusions,

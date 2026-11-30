@@ -10,6 +10,7 @@ import type {
   EventRecord,
   ExclusionRecord,
   JournalAction,
+  RaidSeriesRecord,
   JournalEntry,
   LegendChapterRecord,
   LegendExploitRecord,
@@ -25,6 +26,7 @@ import {
   formatGold,
   formatPlace,
   formatTitleWeek,
+  formatWeekly,
   LOOT_METHOD_LABELS,
   raidTitle,
   softReserveCount,
@@ -35,6 +37,8 @@ export const JOURNAL_ACTION_LABELS: Record<JournalAction, string> = {
   "roster.import": "Import de la liste de guilde",
   "event.create": "Création d'un événement",
   "event.delete": "Événement supprimé",
+  "raidSeries.create": "Raids programmés chaque semaine",
+  "raidSeries.stop": "Programmation de raids arrêtée",
   "exclusion.add": "Objet exclu des SR",
   "exclusion.remove": "Objet de nouveau réservable",
   "softReserve.override": "SR corrigées par un officier",
@@ -74,6 +78,17 @@ function describeEvent(event: EventRecord): string {
   }
   const audience = event.audience === undefined ? "" : `. ${event.audience}`;
   return `${parts.join(", ")}${audience}`;
+}
+
+function describeRaidSeries(series: RaidSeriesRecord): string {
+  const first = new Date(series.firstStartsAt);
+  const parts = [`${raidTitle(series.raids)}, ${formatWeekly(first)} dès le ${formatDateTime(first)}`];
+  if (series.softReservesPerPlayer > 0) {
+    parts.push(`${softReserveCount(series.softReservesPerPlayer)} par joueur`);
+  }
+  const removed =
+    series.removedNights === undefined ? "" : ` ; soirées retirées du calendrier : ${String(series.removedNights)}`;
+  return `${parts.join(", ")}. ${series.audience}${removed}`;
 }
 
 function describeExclusion(exclusion: ExclusionRecord): string {
@@ -164,6 +179,9 @@ export function describeJournalEntry(entry: JournalEntry): string {
       return describeEvent(entry.after as EventRecord);
     case "event.delete":
       return describeEvent(entry.before as EventRecord);
+    case "raidSeries.create":
+    case "raidSeries.stop":
+      return describeRaidSeries(entry.after as RaidSeriesRecord);
     case "exclusion.add":
     case "exclusion.remove":
       return describeExclusion(entry.after as ExclusionRecord);

@@ -5,6 +5,8 @@ export type JournalAction =
   | "roster.import"
   | "event.create"
   | "event.delete"
+  | "raidSeries.create"
+  | "raidSeries.stop"
   | "exclusion.add"
   | "exclusion.remove"
   | "softReserve.override"
@@ -64,6 +66,17 @@ export interface EventRecord {
   softReservesPerPlayer: number;
   /** Who may sign up (eventAudience); none for the events created before roles. */
   audience?: string;
+}
+
+/** What the journal keeps about a series of the raid calendar: after its creation, and when it stops. */
+export interface RaidSeriesRecord {
+  firstStartsAt: string;
+  raids: string[];
+  softReservesPerPlayer: number;
+  /** Who may sign up (eventAudience). */
+  audience: string;
+  /** When it stops: how many nights not opened yet left the calendar. */
+  removedNights?: number;
 }
 
 /** What the journal keeps about an exclusion change. */

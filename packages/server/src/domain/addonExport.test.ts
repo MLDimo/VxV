@@ -48,6 +48,7 @@ const facts: AddonEventFacts = {
   event: {
     id: "e1",
     startsAt: new Date("2026-12-10T20:00:00Z"),
+    opensAt: new Date(0),
     softReservesPerPlayer: 2,
     raids: [
       { id: "onyxia", name: "Onyxia" },

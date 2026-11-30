@@ -51,3 +51,28 @@ export function startOfMonth(instant: Date, timeZone = GUILD_TIME_ZONE): Date {
   const yearMonth = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit" }).format(instant);
   return wallClockToInstant(`${yearMonth}-01T00:00`, timeZone);
 }
+
+const WALL_CLOCK_PARTS = new Intl.DateTimeFormat("en-CA", {
+  timeZone: GUILD_TIME_ZONE,
+  hourCycle: "h23",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
+/** The guild's wall-clock time of an instant, as a datetime-local field shows it: "YYYY-MM-DDTHH:mm". */
+export function instantToWallClock(instant: Date): string {
+  const parts = WALL_CLOCK_PARTS.formatToParts(instant);
+  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((candidate) => candidate.type === type)?.value;
+  return `${part("year")}-${part("month")}-${part("day")}T${part("hour")}:${part("minute")}`;
+}
+
+/** The instant a number of days after this one at the same wall-clock time in the guild's time zone, or at "HH:mm". */
+export function daysLater(instant: Date, days: number, time?: string): Date {
+  const [date = "", clock = ""] = instantToWallClock(instant).split("T");
+  const [year, month, day] = date.split("-").map(Number) as [number, number, number];
+  const later = new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, "YYYY-MM-DD".length);
+  return wallClockToInstant(`${later}T${time ?? clock}`);
+}

@@ -46,6 +46,20 @@ export function formatShortEventDate(date: Date): string {
   return `${day} · ${SHORT_TIME.format(date).replace(":", "h")}`;
 }
 
+const WEEKDAY = new Intl.DateTimeFormat("fr-FR", { weekday: "long", timeZone: GUILD_TIME_ZONE });
+
+/** The day and time of a raid night every week, from its first one: "chaque mercredi à 21:00". */
+export function formatWeekly(firstStartsAt: Date): string {
+  return `chaque ${WEEKDAY.format(firstStartsAt)} à ${SHORT_TIME.format(firstStartsAt)}`;
+}
+
+const MONTH = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: GUILD_TIME_ZONE });
+
+/** The month of a date, as a calendar heads it: "Décembre 2026". */
+export function formatMonth(date: Date): string {
+  return MONTH.format(date).replace(/^\p{Ll}/u, (letter) => letter.toUpperCase());
+}
+
 /** Full date and time of a raid night: "jeudi 10 décembre 2026 à 21:00". */
 export function formatEventDate(date: Date): string {
   return EVENT_DATE.format(date);

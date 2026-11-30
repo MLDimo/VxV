@@ -1,4 +1,4 @@
-import type { GuildEvent } from "../domain/events.ts";
+import { isEventOpen, notOpenRefusal, type GuildEvent } from "../domain/events.ts";
 import { OLDER_THAN_WEBSITE } from "../domain/gameChanges.ts";
 import type { SoftReserveOverrideRecord } from "../domain/journal.ts";
 import type { Member } from "../domain/members.ts";
@@ -106,6 +106,9 @@ export function createSoftReserves({ unitOfWork, clock }: { unitOfWork: UnitOfWo
       const changedAt = changeInstant(madeAt, clock());
       return unitOfWork.run(async (repositories) => {
         const event = await requireEvent(repositories, eventId);
+        if (!isEventOpen(event, clock())) {
+          throw new ValidationError(notOpenRefusal(event));
+        }
         if (areSoftReservesLocked(event.startsAt, clock())) {
           throw new ValidationError(
             "Les SR sont verrouillées 30 minutes avant le raid : seul un officier peut encore les modifier.",

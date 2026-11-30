@@ -15,9 +15,10 @@ export function sectionHref(place: Place): string {
   return SECTION_HREFS[place.id];
 }
 
-/** Pages under another address that belong to a place: an event and the loot history are the raid's. */
+/** Pages under another address that belong to a place: an event, the calendar and the loot history are the raid's. */
 const OTHER_PAGES: readonly (readonly [string, Place["id"]])[] = [
   ["/evenements", "raid"],
+  ["/calendrier", "raid"],
   ["/historique", "raid"],
 ];
 

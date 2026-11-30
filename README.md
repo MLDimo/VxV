@@ -95,7 +95,8 @@ son secret et attendre quelques minutes avant de déployer : le « Session poole
   rappels des raids à 8 h UTC, titres de la semaine le mercredi à 5 h UTC. Plus fréquentes que ce que permet l'offre
   gratuite de Vercel (une fois par jour) : la base de production les appelle (`supabase/schedules.sql`, pg_cron et
   pg_net, installés par le déploiement de production de la base), avec le jeton de sa table `scheduler` que le site
-  lit aussi : le rappel des SR une heure avant chaque soirée, toutes les 5 minutes.
+  lit aussi, toutes les 5 minutes : le rappel des SR une heure avant chaque soirée, et le calendrier des raids (soirées
+  des 8 semaines à venir, annonce Discord de chacune à son ouverture).
 
 ## Publier l'addon
 

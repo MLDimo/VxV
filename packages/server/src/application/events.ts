@@ -1,14 +1,8 @@
-import {
-  eventAudience,
-  eventRoleChoices,
-  reservedRole,
-  ROLE_NOT_OFFERED,
-  type EventRole,
-  type EventRoleChoice,
-} from "../domain/eventRoles.ts";
+import { eventAudience } from "../domain/eventRoles.ts";
 import {
   EVENT_LISTED_AFTER_START_MS,
   EVENT_WITH_HISTORY,
+  isEventOpen,
   newEventRefusal,
   newPvpEventRefusal,
   type EventKind,
@@ -21,6 +15,7 @@ import type { EventRecord } from "../domain/journal.ts";
 import type { Member } from "../domain/members.ts";
 import type { GuildGateway } from "./discordPorts.ts";
 import { ValidationError } from "./errors.ts";
+import { chooseEventRole, listEventRoleChoices } from "./eventRoles.ts";
 import { checkOfficerAction } from "./officerActions.ts";
 import type { Clock, Repositories, UnitOfWork } from "./ports.ts";
 
@@ -46,18 +41,6 @@ interface EventsDependencies {
 }
 
 export function createEvents({ unitOfWork, clock, guild }: EventsDependencies) {
-  /** The roles an officer may reserve an event to, as Discord lists them now. */
-  const listRoleChoices = async (): Promise<EventRoleChoice[]> => eventRoleChoices(await guild.listRoles());
-
-  /** The role the officer chose among the ones offered now: none when the event is open to everybody. */
-  async function chosenRole(roleId: string): Promise<EventRole | undefined> {
-    const chosen = (await listRoleChoices()).find((choice) => choice.id === roleId);
-    if (chosen === undefined) {
-      throw new ValidationError(ROLE_NOT_OFFERED);
-    }
-    return reservedRole(chosen);
-  }
-
   /** Keeps the event and its creation in the journal. */
   async function plan(
     { events, journal }: Repositories,
@@ -84,7 +67,7 @@ export function createEvents({ unitOfWork, clock, guild }: EventsDependencies) {
       return unitOfWork.run(({ raids }) => raids.listAll());
     },
 
-    listRoleChoices,
+    listRoleChoices: () => listEventRoleChoices(guild),
 
     /**
      * An officer plans a raid night: when, which raids, how many soft reserves each player gets, and the Discord role
@@ -92,7 +75,7 @@ export function createEvents({ unitOfWork, clock, guild }: EventsDependencies) {
      */
     async createEvent(officer: Member, event: NewRaidEvent, reason: string): Promise<string> {
       const motive = checkOfficerAction(officer, reason);
-      const role = await chosenRole(event.roleId);
+      const role = await chooseEventRole(guild, event.roleId);
       return unitOfWork.run(async (repositories) => {
         const known = await repositories.raids.listAll();
         const refusal = newEventRefusal(event, clock(), new Set(known.map((raid) => raid.id)));
@@ -100,7 +83,8 @@ export function createEvents({ unitOfWork, clock, guild }: EventsDependencies) {
           throw new ValidationError(refusal);
         }
         const raidNames = known.filter((raid) => event.raidIds.includes(raid.id)).map((raid) => raid.name);
-        return plan(repositories, officer, { ...event, kind: "raid", title: undefined, role }, raidNames, motive);
+        const planned: PlannedEvent = { ...event, kind: "raid", title: undefined, role, opensAt: clock() };
+        return plan(repositories, officer, planned, raidNames, motive);
       });
     },
 
@@ -111,7 +95,7 @@ export function createEvents({ unitOfWork, clock, guild }: EventsDependencies) {
       if (refusal !== undefined) {
         throw new ValidationError(refusal);
       }
-      const role = await chosenRole(event.roleId);
+      const role = await chooseEventRole(guild, event.roleId);
       const planned: PlannedEvent = {
         kind: "pvp",
         title: event.title.trim(),
@@ -119,6 +103,7 @@ export function createEvents({ unitOfWork, clock, guild }: EventsDependencies) {
         raidIds: [],
         softReservesPerPlayer: 0,
         role,
+        opensAt: clock(),
       };
       return unitOfWork.run((repositories) => plan(repositories, officer, planned, [], motive));
     },
@@ -158,10 +143,15 @@ export function createEvents({ unitOfWork, clock, guild }: EventsDependencies) {
       return unitOfWork.run(({ events }) => events.findById(eventId));
     },
 
-    /** Events of this kind still to come, or started a few hours ago. */
-    listUpcoming(kind: EventKind): Promise<GuildEvent[]> {
-      const since = new Date(clock().getTime() - EVENT_LISTED_AFTER_START_MS);
-      return unitOfWork.run(({ events }) => events.listStartingAfter(since, kind));
+    /**
+     * Events of this kind still to come, or started a few hours ago, and open: the raid calendar's nights not opened
+     * yet are only in the calendar.
+     */
+    async listUpcoming(kind: EventKind): Promise<GuildEvent[]> {
+      const now = clock();
+      const since = new Date(now.getTime() - EVENT_LISTED_AFTER_START_MS);
+      const upcoming = await unitOfWork.run(({ events }) => events.listStartingAfter(since, kind));
+      return upcoming.filter((event) => isEventOpen(event, now));
     },
   };
 }

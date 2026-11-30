@@ -63,7 +63,7 @@ export function createEvent(
   role?: EventRole,
 ): Promise<string> {
   return eventRepository(sql).create(
-    { kind: "raid", title: undefined, startsAt, raidIds, softReservesPerPlayer: 1, role },
+    { kind: "raid", title: undefined, startsAt, opensAt: new Date(0), raidIds, softReservesPerPlayer: 1, role },
     createdBy.id,
   );
 }
