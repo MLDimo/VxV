@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import type { PGliteInterface } from "@electric-sql/pglite";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createMigratedDatabase } from "../src/testing.ts";
@@ -268,6 +269,37 @@ describe("initial schema", () => {
       await expect(insertSignup(database, { eventId, characterId: reroll, memberId })).rejects.toThrow(
         /signups_one_per_member/,
       );
+    });
+  });
+
+  describe("raid nights", () => {
+    it("opens the nights opened together the day after the night of the same role before them", async () => {
+      const memberId = await insertMember(database, "1");
+      const night = async (startsAt: string, roleId: string | null, messageId: string | null = null) => {
+        const { rows } = await database.query<{ id: string }>(
+          `insert into events (starts_at, role_id, role_name, discord_message_id, created_by)
+           values ($1, $2, $2, $3, $4) returning id`,
+          [startsAt, roleId, messageId, memberId],
+        );
+        return rows[0]?.id ?? "";
+      };
+      const first = await night("2030-01-09T20:00:00Z", "r1");
+      const everybody = await night("2030-01-12T20:00:00Z", null);
+      const second = await night("2030-01-16T20:00:00Z", "r1");
+      const announced = await night("2030-01-23T20:00:00Z", "r1", "message");
+      const openings = async () => {
+        const { rows } = await database.query<{ id: string; opens_at: Date }>("select id, opens_at from events");
+        return new Map(rows.map((row) => [row.id, row.opens_at]));
+      };
+      const before = await openings();
+
+      const migration = new URL("../migrations/20261204120000_only_next_raid_open.sql", import.meta.url);
+      await database.exec(await readFile(migration, "utf8"));
+      const after = await openings();
+      for (const unchanged of [first, everybody, announced]) {
+        expect(after.get(unchanged)).toEqual(before.get(unchanged));
+      }
+      expect(after.get(second)).toEqual(new Date("2030-01-10T08:00:00Z"));
     });
   });
 

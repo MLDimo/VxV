@@ -54,6 +54,15 @@ describe("/vxv_raid", () => {
     expect(event?.discordMessageId).toBe(message?.id);
   });
 
+  it("publishes a raid after the role's next one when it opens, the day after", async () => {
+    await create(OFFICER, plan);
+    expect(await create(OFFICER, { ...plan, date: `19/12/${NEXT_YEAR}` })).toBe(
+      `Événement créé : il s'ouvre le 13/12/${NEXT_YEAR} 09:00, lendemain du raid précédent du même rôle, ` +
+        `avec son message dans <#${RAID_CHANNEL}>.`,
+    );
+    expect(discord.messages()).toHaveLength(1);
+  });
+
   it("reserves the event to the role the officer picked", async () => {
     const raiders = discord.addRole("Raideur R1");
     await create(OFFICER, plan, raiders);

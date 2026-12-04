@@ -13,6 +13,8 @@ import {
   type BotContext,
   type SlashCommand,
 } from "./commands.ts";
+import { isEventOpen } from "@vxv/server/domain/events";
+import { formatDateTime } from "@vxv/server/domain/labels";
 import { parseRaidStart } from "@vxv/server/domain/raidStart";
 import { actingMember } from "./members.ts";
 import { ephemeral } from "./responses.ts";
@@ -61,8 +63,18 @@ export function plannedOptions(interaction: APIChatInputApplicationCommandGuildI
   };
 }
 
-/** Publishes the new event's sign-up message in its channel, and tells the officer. */
+/**
+ * Publishes the new event's sign-up message in its channel, and tells the officer; a raid after the role's next one
+ * is published when it opens.
+ */
 export async function announcedReply({ app }: BotContext, eventId: string, channelId: string) {
+  const event = await app.events.getEvent(eventId);
+  if (event !== undefined && !isEventOpen(event, new Date())) {
+    return ephemeral(
+      `Événement créé : il s'ouvre le ${formatDateTime(event.opensAt)}, lendemain du raid précédent du même rôle, ` +
+        `avec son message dans <#${channelId}>.`,
+    );
+  }
   const published = await app.raidAnnouncements.announceQuietly(eventId);
   return ephemeral(
     published

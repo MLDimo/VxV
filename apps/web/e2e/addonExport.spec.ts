@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { LOCKED_EVENT_ROLE } from "./environment";
 import { readSeed, signInAs } from "./sessions";
 
 const eventPage = () => `/evenements/${readSeed().lockedEventId}`;
@@ -13,7 +14,7 @@ test("an officer copies the event's data for the addon: officers, sign-ups, soft
   await page.goto(eventPage());
   const lines = (await page.getByLabel(EXPORT_LABEL).inputValue()).split("\n");
   expect(lines[0]).toBe("VXV-RAID-5");
-  expect(lines[1]).toMatch(/;Ouvert à tous$/);
+  expect(lines[1]).toMatch(new RegExp(`;Réservé à ${LOCKED_EVENT_ROLE}$`));
   expect(lines).toContain("O;Ciel Gris");
   expect(lines).toContain("I;271096;Brassards brindecieux;Faldrim Courbenclume;0");
   expect(lines).toContainEqual(expect.stringMatching(/^S;Dune Sable;[A-Z]+;dps;present;0;Précision;271096:0$/));

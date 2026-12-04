@@ -17,6 +17,7 @@ import type { GuildGateway } from "./discordPorts.ts";
 import { ValidationError } from "./errors.ts";
 import { chooseEventRole, listEventRoleChoices } from "./eventRoles.ts";
 import { checkOfficerAction } from "./officerActions.ts";
+import { raidNightOpening, scheduleRaidOpenings } from "./raidOpenings.ts";
 import type { Clock, Repositories, UnitOfWork } from "./ports.ts";
 
 /** What the journal keeps about the event, its raids by name. */
@@ -76,15 +77,19 @@ export function createEvents({ unitOfWork, clock, guild }: EventsDependencies) {
     async createEvent(officer: Member, event: NewRaidEvent, reason: string): Promise<string> {
       const motive = checkOfficerAction(officer, reason);
       const role = await chooseEventRole(guild, event.roleId);
+      const now = clock();
       return unitOfWork.run(async (repositories) => {
         const known = await repositories.raids.listAll();
-        const refusal = newEventRefusal(event, clock(), new Set(known.map((raid) => raid.id)));
+        const refusal = newEventRefusal(event, now, new Set(known.map((raid) => raid.id)));
         if (refusal !== undefined) {
           throw new ValidationError(refusal);
         }
         const raidNames = known.filter((raid) => event.raidIds.includes(raid.id)).map((raid) => raid.name);
-        const planned: PlannedEvent = { ...event, kind: "raid", title: undefined, role, opensAt: clock() };
-        return plan(repositories, officer, planned, raidNames, motive);
+        const opensAt = await raidNightOpening(repositories.events, { startsAt: event.startsAt, role }, now);
+        const planned: PlannedEvent = { ...event, kind: "raid", title: undefined, role, opensAt };
+        const eventId = await plan(repositories, officer, planned, raidNames, motive);
+        await scheduleRaidOpenings(repositories.events, role, now);
+        return eventId;
       });
     },
 
@@ -123,6 +128,9 @@ export function createEvents({ unitOfWork, clock, guild }: EventsDependencies) {
           throw new ValidationError(EVENT_WITH_HISTORY);
         }
         await events.delete(eventId);
+        if (event.kind === "raid") {
+          await scheduleRaidOpenings(events, event.role, clock());
+        }
         await journal.record({
           actorId: officer.id,
           action: "event.delete",

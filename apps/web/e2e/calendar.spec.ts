@@ -7,6 +7,7 @@ import { signInAs } from "./sessions";
 // The calendar keeps the nights of the next weeks only: the first one is two days from now.
 const first = daysLater(new Date(), 2, "21:00");
 const second = daysLater(first, 7);
+const third = daysLater(second, 7);
 const secondOpening = daysLater(first, 1, "09:00");
 const REASON = "Raid de la semaine programmé";
 
@@ -48,25 +49,33 @@ test.describe.serial("raid calendar", () => {
     await expect(page.getByRole("link", { name: "Programmer des raids" })).toHaveCount(0);
   });
 
-  test("an officer stops the series: the nights not opened yet leave the calendar", async ({ page, context }) => {
+  test("an officer deletes the open night: the next one opens, then stops the series", async ({ page, context }) => {
     await signInAs(context, "officer");
-    await page.goto("/calendrier");
-    const firstNight = page.getByRole("listitem", { name: formatEventDate(first) });
-    await firstNight.getByRole("link", { name: "Ouvert : s'inscrire" }).click();
-    const deletion = page.getByRole("form", { name: "Supprimer l'événement" });
-    await deletion.getByLabel("Motif de la suppression (visible dans le journal)").fill("Fin du test");
-    await deletion.getByRole("button", { name: "Supprimer l'événement" }).click();
-    await expect(page).toHaveURL(/\/raid$/);
+    const deleteNight = async (date: Date, reason: string) => {
+      await page.goto("/calendrier");
+      const night = page.getByRole("listitem", { name: formatEventDate(date) });
+      await night.getByRole("link", { name: "Ouvert : s'inscrire" }).click();
+      const deletion = page.getByRole("form", { name: "Supprimer l'événement" });
+      await deletion.getByLabel("Motif de la suppression (visible dans le journal)").fill(reason);
+      await deletion.getByRole("button", { name: "Supprimer l'événement" }).click();
+      await expect(page).toHaveURL(/\/raid$/);
+    };
+    await deleteNight(first, "Fin du test");
 
     await page.goto("/calendrier");
+    const secondNight = page.getByRole("listitem", { name: formatEventDate(second) });
+    await expect(secondNight.getByRole("link", { name: "Ouvert : s'inscrire" })).toBeVisible();
     const stop = page.getByRole("form", { name: /^Arrêter : La salle des Thanes, chaque / });
     await stop.getByLabel("Motif de l'arrêt (visible dans le journal)").fill("Fin de saison");
     await stop.getByRole("button", { name: "Arrêter la programmation" }).click();
-    await expect(page.getByRole("listitem", { name: formatEventDate(second) })).toHaveCount(0);
+    await expect(page.getByRole("listitem", { name: formatEventDate(third) })).toHaveCount(0);
+    await expect(secondNight).toBeVisible();
     await expect(page.getByText("Aucun raid programmé chaque semaine.")).toBeVisible();
     await page.goto("/journal");
     await expect(page.getByRole("listitem").filter({ hasText: "Motif : Fin de saison" })).toContainText(
       "Programmation de raids arrêtée",
     );
+    // The night opened stays, as any event: deleted, it delays no raid for everybody of the other tests.
+    await deleteNight(second, "Fin du test");
   });
 });

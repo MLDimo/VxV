@@ -13,6 +13,8 @@ export const SEED_FILE = join(tmpdir(), "vxv-e2e-seed.json");
 export const DISCORD_ROLES = { confirmed: "10", treasurer: "11", officer: "12", gm: "13" } as const;
 /** A role of the guild's Discord server an event may be reserved to. */
 export const RAIDER_ROLE = "Raideur R1";
+/** The role of the event whose soft reserves are locked, which its player holds. */
+export const LOCKED_EVENT_ROLE = "Raideur R2";
 
 /** Stands for the Discord application: signs the interactions sent to the website. */
 export const DISCORD = createTestSigner(Buffer.alloc(32, 7));
@@ -26,7 +28,8 @@ export const WEB_ENVIRONMENT = {
   DISCORD_PUBLIC_KEY: DISCORD.publicKeyHex,
   DISCORD_BOT_TOKEN: "e2e",
   DISCORD_API_URL: `${FAKE_DISCORD_URL}/api/v10`,
-  DISCORD_GUILD_ID: "2",
+  // Far from the fake Discord's ids (1, 2, 3…): a role it creates must not take the server's id, which is @everyone's.
+  DISCORD_GUILD_ID: "900000000000000002",
   DISCORD_LINK_CHANNEL_ID: "20",
   DISCORD_RAID_CHANNEL_ID: "21",
   DISCORD_BETS_CHANNEL_ID: "22",
@@ -79,7 +82,7 @@ export interface E2ESeed {
   raiderRoleId: string;
   /** Event on La salle des Thanes where the officer (Ciel Gris) is already signed up, for the soft reserve tests. */
   softReserveEventId: string;
-  /** Event starting 10 minutes after the seed: its soft reserves are locked. */
+  /** Event starting 10 minutes after the seed, reserved to LOCKED_EVENT_ROLE: its soft reserves are locked. */
   lockedEventId: string;
   /** Event with recorded loots, for the history tests. */
   historyEventId: string;

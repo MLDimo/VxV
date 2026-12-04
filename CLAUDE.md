@@ -74,12 +74,15 @@ Raids et soft reserves (SR), attribution et suivi du loot, paris, missions, titr
   `application/raidCalendar.ts`) : un officier programme une soirée chaque semaine dès une première (raids, SR, rôle
   Discord), jusqu'à l'arrêt de la programmation avec motif (`raidSeries.create`, `raidSeries.stop`). Ses soirées des
   8 semaines à venir sont gardées comme événements (`events.series_id`) ; une soirée supprimée n'est pas recréée.
-  Chacune s'ouvre (`events.opens_at`) le lendemain de la précédente à 9 h, heure de Paris, la première aussitôt : avant,
-  ni message Discord, ni inscription, ni SR, ni addon (qui ne voit que les soirées ouvertes), seulement « Je viens » ou
-  « Je ne viens pas » dans le calendrier, sans personnage (`event_availabilities`, réservé au rôle de la soirée). La
-  base de production appelle `/api/cron/calendrier` toutes les 5 minutes : soirées à garder, annonces des soirées
-  ouvertes (`publishOpened`, qui republie aussi un événement que Discord a manqué). Un événement créé seul s'ouvre à sa
-  création. Seule l'heure de début s'affiche (décision du propriétaire).
+  Seul le prochain raid de chaque rôle Discord est ouvert (demande du propriétaire du 4 décembre) : toute soirée de
+  raid, programmée ou créée seule, s'ouvre (`events.opens_at`) le lendemain de la soirée du même rôle qui la précède,
+  à 9 h, heure de Paris, aussitôt sans elle (`nightOpening`, `application/raidOpenings.ts`, recalculé pour les soirées
+  pas encore ouvertes à chaque soirée créée ou supprimée ; une soirée ouverte le reste). Avant, ni message Discord, ni
+  inscription, ni SR, ni addon (qui ne voit que les soirées ouvertes), seulement « Je viens » ou « Je ne viens pas »
+  dans le calendrier, sans personnage (`event_availabilities`, réservé au rôle de la soirée). La base de production
+  appelle `/api/cron/calendrier` toutes les 5 minutes : soirées à garder, annonces des soirées ouvertes
+  (`publishOpened`, qui republie aussi un événement que Discord a manqué). Seule l'heure de début s'affiche (décision
+  du propriétaire).
   En jeu : inscrits (icône de rôle, couleur de classe), mes SR, SR du raid avec SR+, invitations (Rejoindre invite les
   inscrits attendus avec leur personnage principal, Inviter tout le roster, passage en raid à la première
   acceptation).
