@@ -51,6 +51,15 @@ describe("parseRaids", () => {
     expect(raid?.bosses.map((boss) => boss.encounterId)).toEqual([2, 1]);
   });
 
+  it("accepts raids announced before their opening, named only: no instance nor boss yet", () => {
+    const named = { name: "Sommet d'Hyjal", bosses: [] };
+    const raids = parseRaids([source("sommet-hyjal.json", named), source("tertres.json", named)]);
+    expect(raids).toEqual([
+      { id: "sommet-hyjal", ...named },
+      { id: "tertres", ...named },
+    ]);
+  });
+
   it.each(["Onyxia.json", "mont hyjal.json", "mont_hyjal.json", "-onyxia.json"])("rejects the file name %s", (name) => {
     expect(issuesOf([source(name, raidFile())])).toEqual([expect.stringContaining("file name must be lowercase")]);
   });
@@ -63,7 +72,6 @@ describe("parseRaids", () => {
     ["an unknown key", { ...raidFile(), size: 40 }],
     ["a missing name", { ...raidFile(), name: "  " }],
     ["a negative instance id", raidFile({ instanceId: -1 })],
-    ["a raid without bosses", raidFile({ bosses: [] })],
     ["a boss without loot", raidFile({ bosses: [{ encounterId: 1084, name: "Onyxia", loot: [] }] })],
   ])("rejects %s", (_case, content) => {
     expect(issuesOf([source("onyxia.json", content)])).toEqual([expect.stringMatching(/^onyxia\.json: /)]);

@@ -24,7 +24,7 @@ const targets: ReminderTarget[] = [
 
 describe("raidReminder", () => {
   it("calls everyone signed up but the absent, and those still without soft reserves", () => {
-    expect(raidReminder(event, targets)).toEqual({
+    expect(raidReminder(event, targets, true)).toEqual({
       event,
       expected: ["1", "2", "3", "4"],
       missingSoftReserves: ["2", "3"],
@@ -32,6 +32,13 @@ describe("raidReminder", () => {
   });
 
   it("asks nobody for soft reserves when the event has none", () => {
-    expect(raidReminder({ ...event, softReservesPerPlayer: 0 }, targets).missingSoftReserves).toEqual([]);
+    expect(raidReminder({ ...event, softReservesPerPlayer: 0 }, targets, true).missingSoftReserves).toEqual([]);
+  });
+
+  it("asks nobody for soft reserves while the raids' loot is unknown (a raid announced before its opening)", () => {
+    expect(raidReminder(event, targets, false)).toMatchObject({
+      expected: ["1", "2", "3", "4"],
+      missingSoftReserves: [],
+    });
   });
 });

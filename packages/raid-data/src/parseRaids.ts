@@ -60,7 +60,9 @@ export function duplicates<T>(values: readonly T[]): T[] {
 function crossRaidIssues(raids: readonly Raid[]): string[] {
   const bosses = raids.flatMap((raid) => raid.bosses.map((boss) => ({ raid, boss })));
   const issues = [
-    ...duplicates(raids.map((raid) => raid.instanceId)).map((id) => `instanceId ${id} is used by several raids`),
+    ...duplicates(raids.flatMap((raid) => (raid.instanceId === undefined ? [] : [raid.instanceId]))).map(
+      (id) => `instanceId ${id} is used by several raids`,
+    ),
     ...duplicates(bosses.map(({ boss }) => boss.encounterId)).map(
       (id) => `encounterId ${id} is used by several bosses`,
     ),

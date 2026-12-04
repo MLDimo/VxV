@@ -93,6 +93,16 @@ describe("renderSeedSql applied to a migrated database", () => {
     expect(await select("select item_id from boss_loot where encounter_id = 3493")).toEqual([]);
   });
 
+  it("names a raid announced before its opening: no instance, no boss, and none of an earlier version left", async () => {
+    await sync([onyxia]);
+    await sync([{ id: "onyxia", name: "Repaire d'Onyxia", bosses: [] }]);
+    expect(await snapshot()).toMatchObject({
+      raids: [{ id: "onyxia", name: "Repaire d'Onyxia", instance_id: null }],
+      bosses: [],
+      loot: [],
+    });
+  });
+
   it("leaves raids missing from the files untouched", async () => {
     await sync([onyxia, salleDesThanes]);
     await sync([salleDesThanes]);

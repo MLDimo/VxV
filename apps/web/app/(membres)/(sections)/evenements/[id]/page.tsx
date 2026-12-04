@@ -23,6 +23,10 @@ import { requireMember } from "@/server/session";
 const NO_RESERVES =
   "Soirée sans SR : chaque objet se joue en roll libre, entre les classes qui peuvent l'équiper. Un objet exclu va au loot council.";
 
+/** A raid named before its opening: its loot comes once read in game. */
+const LOOT_UNKNOWN =
+  "Le butin de ce raid n'est pas encore connu : les SR s'ouvriront dès qu'il sera ajouté. En attendant, inscrivez-vous.";
+
 export default async function EventPage({ params }: { params: Promise<{ id: string }> }) {
   const [{ id }, member] = await Promise.all([params, requireMember()]);
   const { events, signups, characters, softReserves, addonExport } = getApplication();
@@ -91,6 +95,8 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
         <h2 className="font-pixel text-lg text-ivory">Soft reserves</h2>
         {!open ? (
           <p className="mt-2 text-muted">Les SR ouvrent le {formatDateTime(event.opensAt)}.</p>
+        ) : withReserves && board.items.length === 0 ? (
+          <p className="mt-2 text-muted">{LOOT_UNKNOWN}</p>
         ) : withReserves ? (
           <SoftReserveBoardForm
             key={mine?.characterId ?? "none"}

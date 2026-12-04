@@ -1,5 +1,17 @@
 -- Generated from data/raids by npm run generate (@vxv/data-generator). Do not edit.
 VXV_RaidData = VXV_RaidData or {}
+VXV_RaidData["profondeurs-des-tertres"] = {
+    name = "Profondeurs des tertres",
+    bosses = {},
+}
+VXV_RaidData["repaire-onyxia"] = {
+    name = "Repaire d'Onyxia",
+    bosses = {},
+}
+VXV_RaidData["sommet-hyjal"] = {
+    name = "Sommet d'Hyjal",
+    bosses = {},
+}
 VXV_RaidData["ubrs"] = {
     name = "Pic Blackrock supérieur",
     instanceId = 229,

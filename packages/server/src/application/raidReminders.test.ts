@@ -89,4 +89,20 @@ describe("raid reminders", () => {
     await createEvent(sql, officer, new Date("2026-12-10T19:30:00Z"), ["onyxia"]);
     expect(await reminders.sendSoftReservesDue(new Date("2026-12-10T19:10:00Z"))).toBe(0);
   });
+  it("calls nobody for soft reserves on a raid named only, whose loot is not known yet", async () => {
+    const officer = await createMember(sql, "officer", "Officier");
+    await sql.query("insert into raids (id, name) values ('sommet-hyjal', 'Sommet d''Hyjal')");
+    const tonight = await createEvent(sql, officer, new Date("2026-12-10T20:00:00Z"), ["sommet-hyjal"]);
+    const [eole] = await createGuildCharacters(sql, "Eole Hermes");
+    await characterRepository(sql).link(eole.id, officer.id);
+    const signups = createSignups({ unitOfWork: createUnitOfWork(sql), clock: () => now, guild: testGuild });
+    await signups.signUp(officer, tonight, { characterId: eole.id, role: "healer", spec: "Sacré", status: "present" });
+
+    expect(await reminders.sendDue(now)).toBe(1);
+    expect(reminded.map(({ expected, missingSoftReserves }) => [expected, missingSoftReserves])).toEqual([
+      [["discord-Officier"], []],
+    ]);
+    expect(await reminders.sendSoftReservesDue(new Date("2026-12-10T19:05:00Z"))).toBe(1);
+    expect(softReservesReminded).toEqual([]);
+  });
 });

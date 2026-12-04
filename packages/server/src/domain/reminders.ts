@@ -21,14 +21,17 @@ export interface RaidReminder {
   missingSoftReserves: string[];
 }
 
-/** Who a raid's reminder calls: everyone signed up but the absent, and who still has soft reserves to choose. */
-export function raidReminder(event: GuildEvent, targets: readonly ReminderTarget[]): RaidReminder {
+/**
+ * Who a raid's reminder calls: everyone signed up but the absent, and who still has soft reserves to choose, when the
+ * event has some and its raids' loot is known (lootKnown: a raid announced before its opening has none yet).
+ */
+export function raidReminder(event: GuildEvent, targets: readonly ReminderTarget[], lootKnown: boolean): RaidReminder {
   const expected = targets.filter((target) => target.status !== "absent");
   return {
     event,
     expected: expected.map((target) => target.discordId),
     missingSoftReserves:
-      event.softReservesPerPlayer > 0
+      event.softReservesPerPlayer > 0 && lootKnown
         ? expected.filter((target) => !target.hasSoftReserves).map((target) => target.discordId)
         : [],
   };
@@ -42,6 +45,10 @@ export interface SoftReserveReminder {
 }
 
 /** Who the soft reserves' reminder calls, as the raid's reminder counts them. */
-export function softReserveReminder(event: GuildEvent, targets: readonly ReminderTarget[]): SoftReserveReminder {
-  return { event, missing: raidReminder(event, targets).missingSoftReserves };
+export function softReserveReminder(
+  event: GuildEvent,
+  targets: readonly ReminderTarget[],
+  lootKnown: boolean,
+): SoftReserveReminder {
+  return { event, missing: raidReminder(event, targets, lootKnown).missingSoftReserves };
 }

@@ -13,7 +13,7 @@ export function renderRaidData(raids: readonly Raid[]): OutputFile {
   const lines = raids.map((raid) => {
     const table = {
       name: raid.name,
-      instanceId: raid.instanceId,
+      ...(raid.instanceId === undefined ? {} : { instanceId: raid.instanceId }),
       bosses: raid.bosses.map((boss) => ({
         encounterId: boss.encounterId,
         name: boss.name,

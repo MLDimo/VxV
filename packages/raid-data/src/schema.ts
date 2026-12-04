@@ -14,11 +14,15 @@ const bossSchema = z.strictObject({
   loot: z.array(itemSchema).min(1),
 });
 
-/** Content of one data/raids/<id>.json file. Bosses are listed in their usual kill order. */
+/**
+ * Content of one data/raids/<id>.json file. Bosses are listed in their usual kill order. A raid announced before its
+ * opening is named only (owner's decision of 30 November): its instance and bosses come once read in game, and until
+ * then it has no soft reserve.
+ */
 export const raidFileSchema = z.strictObject({
   name: label,
-  instanceId: positiveId,
-  bosses: z.array(bossSchema).min(1),
+  instanceId: positiveId.optional(),
+  bosses: z.array(bossSchema),
 });
 
 export type Item = z.infer<typeof itemSchema>;
