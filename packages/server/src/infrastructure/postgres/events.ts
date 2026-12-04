@@ -76,6 +76,10 @@ export function eventRepository(sql: SqlClient): EventRepository {
       await sql.query("update events set discord_message_id = $2 where id = $1", [eventId, messageId]);
     },
 
+    async setOpensAt(eventId, opensAt) {
+      await sql.query("update events set opens_at = $2 where id = $1", [eventId, opensAt]);
+    },
+
     async hasHistory(eventId) {
       const [row] = await sql.query<{ exists: boolean }>(
         `select exists (select 1 from event_attendance where event_id = $1)

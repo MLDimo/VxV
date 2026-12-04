@@ -25,7 +25,7 @@ const VARIANTS = {
     dateLabel: "Premier raid, date et heure (heure de Paris)",
     note:
       "Puis chaque semaine, le même jour à la même heure, jusqu'à l'arrêt de la programmation. Chaque raid s'ouvre " +
-      `(message Discord, inscriptions et SR) le lendemain du précédent, à ${String(NIGHT_OPENING_HOUR)} h.`,
+      `(message Discord, inscriptions et SR) le lendemain du raid précédent du même rôle, à ${String(NIGHT_OPENING_HOUR)} h.`,
     reason: "Raid du mercredi",
     submit: "Programmer les raids",
     pending: "Programmation…",

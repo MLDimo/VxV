@@ -29,8 +29,9 @@ export default async function CalendarPage() {
       </ScreenHeader>
       <RaidNav current="/calendrier" />
       <p className="mt-6 max-w-3xl text-muted">
-        Chaque raid programmé s&apos;ouvre le lendemain du précédent, à {NIGHT_OPENING_HOUR} h : son message part sur
-        Discord, les inscriptions et les SR commencent. D&apos;ici là, dites seulement si vous venez.
+        Seul le prochain raid de chaque rôle Discord est ouvert : le suivant s&apos;ouvre le lendemain, à{" "}
+        {NIGHT_OPENING_HOUR} h. Son message part alors sur Discord, les inscriptions et les SR commencent. D&apos;ici
+        là, dites seulement si vous venez.
       </p>
       <CalendarNights nights={nights} />
 

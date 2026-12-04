@@ -134,6 +134,30 @@ describe("raid calendar", () => {
     expect(stop).toMatchObject({ action: "raidSeries.stop", after: { removedNights: SERIES_WEEKS_AHEAD - 2 } });
   });
 
+  it("opens only the next raid night of each Discord role, the following one the day after it", async () => {
+    const events = () => createEvents({ unitOfWork: createUnitOfWork(sql), clock, guild: testGuild });
+    const raid = (startsAt: string, roleId = raiders) => ({ ...wednesdays(), startsAt: paris(startsAt), roleId });
+    const openingOf = async (eventId: string) => (await events().getEvent(eventId))?.opensAt;
+    const nightOf = async (startsAt: string) =>
+      (await nights()).find((night) => night.event.startsAt.getTime() === paris(startsAt).getTime())?.event;
+
+    const monday = await events().createEvent(officer, raid("2026-12-07T21:00"), "Raid du lundi");
+    await calendar().createSeries(officer, wednesdays(), "Raid du mercredi");
+    expect(await openingOf(monday)).toEqual(now);
+    expect((await nightOf("2026-12-09T21:00"))?.opensAt).toEqual(paris("2026-12-08T09:00"));
+    expect((await nightOf("2026-12-16T21:00"))?.opensAt).toEqual(paris("2026-12-10T09:00"));
+
+    const saturday = await events().createEvent(officer, raid("2026-12-12T21:00"), "Raid du samedi");
+    expect(await openingOf(saturday)).toEqual(paris("2026-12-10T09:00"));
+    expect((await nightOf("2026-12-16T21:00"))?.opensAt).toEqual(paris("2026-12-13T09:00"));
+    const everyone = await events().createEvent(officer, raid("2026-12-11T21:00", TEST_GUILD_ID), "Raid de tous");
+    expect(await openingOf(everyone)).toEqual(now);
+
+    const wednesday = await nightOf("2026-12-09T21:00");
+    await events().deleteEvent(officer, wednesday?.id ?? "", "Annulé");
+    expect(await openingOf(saturday)).toEqual(paris("2026-12-08T09:00"));
+  });
+
   it("lets the role's holders say whether they come to a night not opened yet, then sign up once it opens", async () => {
     await calendar().createSeries(officer, wednesdays(), "Raid du mercredi");
     const [first, second] = (await nights()).map(({ event }) => event.id);

@@ -80,7 +80,7 @@ test.describe.serial("Discord bot", () => {
       roleIds: [DISCORD_ROLES.officer, DISCORD_ROLES.treasurer],
       channelId: "1",
     };
-    const plan = { raid: "salle-des-thanes", date: "20/03/2031", heure: "21h", motif: "Raid créé depuis Discord" };
+    const plan = { raid: "salle-des-thanes", date: "08/01/2031", heure: "21h", motif: "Raid créé depuis Discord" };
     // For everybody: @everyone, which has the server's id.
     const everybody = { role: WEB_ENVIRONMENT.DISCORD_GUILD_ID };
     const reply = await postSigned(request, withOptions(slashCommand("vxv_raid", plan, officer), "Role", everybody));
@@ -92,7 +92,7 @@ test.describe.serial("Discord bot", () => {
     await page.goto("/raid");
     await page
       .getByRole("link", { name: /La salle des Thanes/ })
-      .filter({ hasText: "20 mars 2031" })
+      .filter({ hasText: "8 janvier 2031" })
       .click();
     await expect(page).toHaveURL(/\/evenements\/[0-9a-f-]{36}$/);
     discordRaidId = page.url().split("/").pop() ?? "";

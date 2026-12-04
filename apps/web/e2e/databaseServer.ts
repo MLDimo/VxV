@@ -16,6 +16,7 @@ import { sqlClientFromPGlite } from "@vxv/server/testing";
 import {
   DATABASE_PORT,
   DISCORD_ROLES,
+  LOCKED_EVENT_ROLE,
   RAIDER_ROLE,
   SEED_FILE,
   SEED_ROSTER,
@@ -100,8 +101,22 @@ await app.characters.link(lockedMember.member, duneSable.id, true);
 const EVERYBODY = WEB_ENVIRONMENT.DISCORD_GUILD_ID;
 // The officer holds the raiders' role, which the tests give the member whose main is Dune Sable.
 await guild.addRole(officer.member.discordId, RAIDER_ROLE);
-const raiderRoleId = (await app.events.listRoleChoices()).find((role) => role.name === RAIDER_ROLE)?.id ?? "";
-const signupEventId = await app.events.createEvent(
+// The locked event has its role, which its player holds: it starts in a few minutes, and a raid for everybody that a
+// test plans after it would otherwise open only the next day.
+await guild.addRole(lockedMember.member.discordId, LOCKED_EVENT_ROLE);
+const roleChoices = await app.events.listRoleChoices();
+const raiderRoleId = roleChoices.find((role) => role.name === RAIDER_ROLE)?.id ?? "";
+const lockedRoleId = roleChoices.find((role) => role.name === LOCKED_EVENT_ROLE)?.id ?? "";
+/**
+ * The tests' events open at once, each as if it were its role's next raid: the rule that only the next one is open
+ * is tested with the raid calendar.
+ */
+async function createOpenEvent(...plan: Parameters<typeof app.events.createEvent>): Promise<string> {
+  const eventId = await app.events.createEvent(...plan);
+  await database.query("update events set opens_at = now() where id = $1", [eventId]);
+  return eventId;
+}
+const signupEventId = await createOpenEvent(
   officer.member,
   {
     startsAt: new Date("2031-01-15T20:00:00Z"),
@@ -112,7 +127,7 @@ const signupEventId = await app.events.createEvent(
   "Événement des tests d'inscription",
 );
 
-const softReserveEventId = await app.events.createEvent(
+const softReserveEventId = await createOpenEvent(
   officer.member,
   {
     startsAt: new Date("2031-01-22T20:00:00Z"),
@@ -130,13 +145,13 @@ await app.signups.signUp(officer.member, softReserveEventId, {
 });
 
 const LOCKED_EVENT_DELAY_MS = 10 * 60 * 1000;
-const lockedEventId = await app.events.createEvent(
+const lockedEventId = await createOpenEvent(
   officer.member,
   {
     startsAt: new Date(Date.now() + LOCKED_EVENT_DELAY_MS),
     raidIds: ["salle-des-thanes"],
     softReservesPerPlayer: 1,
-    roleId: EVERYBODY,
+    roleId: lockedRoleId,
   },
   "Événement verrouillé des tests",
 );
@@ -155,7 +170,7 @@ await app.softReserves.override(
   "SR de départ des tests",
 );
 
-const reservedEventId = await app.events.createEvent(
+const reservedEventId = await createOpenEvent(
   officer.member,
   {
     startsAt: new Date("2031-01-29T20:00:00Z"),
@@ -166,7 +181,7 @@ const reservedEventId = await app.events.createEvent(
   "Événement des tests de rôle",
 );
 
-const historyEventId = await app.events.createEvent(
+const historyEventId = await createOpenEvent(
   officer.member,
   {
     startsAt: new Date("2031-02-05T20:00:00Z"),
@@ -202,7 +217,7 @@ await importRaidLog(
 
 // SR+: Dune Sable reserved the Jambières at an earlier raid, was present and did not get them.
 const createThanesEvent = (startsAt: string, reason: string) =>
-  app.events.createEvent(
+  createOpenEvent(
     officer.member,
     { startsAt: new Date(startsAt), raidIds: ["salle-des-thanes"], softReservesPerPlayer: 1, roleId: EVERYBODY },
     reason,
@@ -279,7 +294,7 @@ await app.signups.signUp(priest.member, softReserveEventId, {
   status: "present",
 });
 // The priest's previous night on La salle des Thanes, two days before: the fang reserved, to reuse.
-const reuseEventId = await app.events.createEvent(
+const reuseEventId = await createOpenEvent(
   officer.member,
   {
     startsAt: new Date("2031-01-20T20:00:00Z"),

@@ -8,6 +8,7 @@ import type { GuildGateway } from "./discordPorts.ts";
 import { ValidationError } from "./errors.ts";
 import { checkEventRole, chooseEventRole } from "./eventRoles.ts";
 import { checkOfficerAction } from "./officerActions.ts";
+import { raidNightOpening, scheduleRaidOpenings } from "./raidOpenings.ts";
 import type { Clock, Repositories, StoredRaidSeries, UnitOfWork } from "./ports.ts";
 
 function seriesRecord(series: RaidSeries): RaidSeriesRecord {
@@ -19,7 +20,7 @@ function seriesRecord(series: RaidSeries): RaidSeriesRecord {
   };
 }
 
-/** Keeps the series' nights due now as events, opening each the day after the previous one; returns their ids. */
+/** Keeps the series' nights due now as events, each opened the day after the role's previous raid; returns their ids. */
 async function planNights(
   { events, raidSeries }: Repositories,
   series: StoredRaidSeries,
@@ -27,13 +28,13 @@ async function planNights(
 ): Promise<string[]> {
   const nights = nightsToPlan(series, now);
   const eventIds: string[] = [];
-  for (const night of nights) {
+  for (const startsAt of nights) {
     const eventId = await events.create(
       {
         kind: "raid",
         title: undefined,
-        startsAt: night.startsAt,
-        opensAt: night.opensAt,
+        startsAt,
+        opensAt: await raidNightOpening(events, { startsAt, role: series.role }, now),
         seriesId: series.id,
         raidIds: series.raids.map((raid) => raid.id),
         softReservesPerPlayer: series.softReservesPerPlayer,
@@ -45,7 +46,8 @@ async function planNights(
   }
   const latest = nights.at(-1);
   if (latest !== undefined) {
-    await raidSeries.setPlannedUntil(series.id, latest.startsAt);
+    await raidSeries.setPlannedUntil(series.id, latest);
+    await scheduleRaidOpenings(events, series.role, now);
   }
   return eventIds;
 }
@@ -65,7 +67,7 @@ export function createRaidCalendar({ unitOfWork, clock, guild }: RaidCalendarDep
   return {
     /**
      * An officer plans a raid night every week from the first one, as they would plan one night: which raids, how
-     * many soft reserves, which Discord role. The first night opens at once.
+     * many soft reserves, which Discord role. The first night opens at once, unless the role has a raid before it.
      */
     async createSeries(officer: Member, first: NewRaidEvent, reason: string): Promise<void> {
       const motive = checkOfficerAction(officer, reason);
@@ -115,6 +117,7 @@ export function createRaidCalendar({ unitOfWork, clock, guild }: RaidCalendarDep
         }
         await raidSeries.stop(seriesId, now);
         const removedNights = await events.deleteUnopenedOfSeries(seriesId, now);
+        await scheduleRaidOpenings(events, series.role, now);
         await journal.record({
           actorId: officer.id,
           action: "raidSeries.stop",

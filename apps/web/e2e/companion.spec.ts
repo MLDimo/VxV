@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { linkCompanion, linkPage, pkce, PORT, STATE } from "./companionLink";
-import { RAIDER_ROLE, SEED_ROSTER, WEB_ENVIRONMENT } from "./environment";
+import { LOCKED_EVENT_ROLE, RAIDER_ROLE, SEED_ROSTER, WEB_ENVIRONMENT } from "./environment";
 import { readSeed, signInAs } from "./sessions";
 
 test("a member links the companion, which then acts for them until unlinked", async ({ page, context, request }) => {
@@ -81,6 +81,7 @@ test("an officer's companion brings the roles an event may be reserved to, for Â
   expect(lines.filter((line) => line.startsWith("R;"))).toEqual([
     `R;${WEB_ENVIRONMENT.DISCORD_GUILD_ID};Tout le monde`,
     `R;${readSeed().raiderRoleId};${RAIDER_ROLE}`,
+    expect.stringMatching(new RegExp(`^R;\\d+;${LOCKED_EVENT_ROLE}$`)),
   ]);
 });
 

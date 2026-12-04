@@ -146,6 +146,8 @@ export interface EventRepository {
   /** Events starting after the given instant, soonest first. */
   listStartingAfter(instant: Date, kind: EventKind): Promise<GuildEvent[]>;
   setDiscordMessage(eventId: string, messageId: string): Promise<void>;
+  /** When the event opens: sign-ups, soft reserves and its Discord message. */
+  setOpensAt(eventId: string, opensAt: Date): Promise<void>;
   /** Whether the event already has history: present players, loots or a painting of the Hall of Fame. */
   hasHistory(eventId: string): Promise<boolean>;
   /** Deletes the event with its sign-ups, soft reserves and exclusions. */
