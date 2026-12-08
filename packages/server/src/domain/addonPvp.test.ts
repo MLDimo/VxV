@@ -46,6 +46,7 @@ describe("formatAddonPvp", () => {
             raids: [],
             role: { id: "r1", name: "Raideur R1" },
             discordMessageId: undefined,
+            channel: undefined,
           },
           signups: [
             {

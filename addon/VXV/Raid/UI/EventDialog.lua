@@ -2,8 +2,9 @@ local ns = select(2, ...).Raid
 
 --- « Créer un événement » in game (P9.2), for the officers: date and time as on Discord's /vxv_raid ("15/10",
 --- "21:00"), the raids among the data packs, the soft reserves per player, the Discord role whose members alone may
---- sign up (among the ones the officer's companion brought) and the reason the journal keeps. Sent to the website as
---- a change: it creates the event and publishes its sign-up message on Discord.
+--- sign up (among the ones the officer's companion brought), whether the night has its own Discord channel and the
+--- reason the journal keeps. Sent to the website as a change: it creates the event and publishes its sign-up message on
+--- Discord, with its channel.
 local EventDialog = {}
 ns.EventDialog = EventDialog
 
@@ -15,14 +16,16 @@ local WIDTH, HEIGHT = 480, 484
 local FIELD_TOP, SECTION = 20, 64
 local FIELD_PADDING, SHORT_FIELD = 6, 120
 local TOGGLE_GAP, BUTTON_WIDTH, BUTTON_HEIGHT, STEP_SIZE = 6, 160, 30, 26
+-- The channel's toggle, right of the soft reserves.
+local CHANNEL_X = 220
 -- The website's bounds of the soft reserves per player.
 local MIN_SOFT_RESERVES, MAX_SOFT_RESERVES, DEFAULT_SOFT_RESERVES = 0, 10, 1
 local MAX_LETTERS = { date = 10, time = 5, reason = 200 }
 local MISSING = "Il manque : %s."
 
-local frame, body, problem, countText, roleStepper
+local frame, body, problem, countText, roleStepper, channelToggle
 local boxes, toggles = {}, {}
-local chosen, softReserves = {}, DEFAULT_SOFT_RESERVES
+local chosen, softReserves, withChannel = {}, DEFAULT_SOFT_RESERVES, false
 
 local function heading(top, text, x)
     Theme.Heading(body, text):SetPoint("TOPLEFT", x or 0, -top)
@@ -81,6 +84,17 @@ local function addCount(top)
     end)
 end
 
+--- The night's own Discord channel ("raid-15-12"), seen only by the role, deleted at the end of the raid.
+local function addChannel(top)
+    heading(top, "Salon Discord", CHANNEL_X)
+    channelToggle = Theme.Tab(body, "Créer un salon")
+    channelToggle:SetPoint("TOPLEFT", CHANNEL_X, -(top + FIELD_TOP))
+    channelToggle:SetScript("OnClick", function()
+        withChannel = not withChannel
+        channelToggle:SetSelected(withChannel)
+    end)
+end
+
 local function trimmed(key)
     return (boxes[key]:GetText() or ""):match("^%s*(.-)%s*$")
 end
@@ -107,7 +121,7 @@ local function send()
         return
     end
     if Changes.Submit({ kind = "event", date = date, time = at, raidIds = raidIds, softReserves = softReserves,
-        roleId = role.id, reason = reason }) then
+        roleId = role.id, channel = withChannel, reason = reason }) then
         frame:Hide()
     end
 end
@@ -118,6 +132,7 @@ local function build()
     addField("time", SHORT_FIELD + 2 * TOGGLE_GAP, 0, SHORT_FIELD, "Heure (21:00)")
     addRaids(SECTION)
     addCount(2 * SECTION)
+    addChannel(2 * SECTION)
     roleStepper = VXV.RoleStepper(body, 3 * SECTION)
     addField("reason", 0, 4 * SECTION, body:GetWidth(), "Motif (visible dans le journal)")
     -- Across the form, from left to right: a long list of what is missing wraps upward.
@@ -134,13 +149,14 @@ function EventDialog.Open()
     if frame == nil then
         build()
     end
-    chosen, softReserves = {}, DEFAULT_SOFT_RESERVES
+    chosen, softReserves, withChannel = {}, DEFAULT_SOFT_RESERVES, false
     for _, box in pairs(boxes) do
         box:SetText("")
     end
     for _, toggle in pairs(toggles) do
         toggle:SetSelected(false)
     end
+    channelToggle:SetSelected(false)
     showCount()
     roleStepper.Reset()
     problem:SetText("")

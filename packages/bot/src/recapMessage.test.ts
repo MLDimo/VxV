@@ -13,6 +13,7 @@ const event: GuildEvent = {
   title: undefined,
   role: undefined,
   discordMessageId: undefined,
+  channel: undefined,
 };
 const start = Date.UTC(2026, 11, 10, 20) / 1000;
 

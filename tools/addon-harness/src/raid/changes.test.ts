@@ -250,6 +250,7 @@ describe("events created in game (P9.2)", () => {
     client(click("VXV_EventDialog", ">"));
     expect(client(SHOWN_TEXTS("VXV_EventDialog"))).toContain("Tout le monde");
     client(click("VXV_EventDialog", ">"));
+    client(click("VXV_EventDialog", "Créer un salon"));
     client(click("VXV_EventDialog", "Créer"));
     expect(client(PENDING)).toEqual([
       expect.objectContaining({
@@ -259,6 +260,7 @@ describe("events created in game (P9.2)", () => {
         raidIds: ["onyxia"],
         softReserves: 2,
         roleId: RAIDER_ROLE.id,
+        channel: true,
         reason: "Raid du lundi",
       }),
     ]);

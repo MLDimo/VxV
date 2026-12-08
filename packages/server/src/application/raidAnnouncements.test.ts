@@ -4,9 +4,17 @@ import type { Member } from "../domain/members.ts";
 import { eventRepository } from "../infrastructure/postgres/events.ts";
 import { createUnitOfWork } from "../infrastructure/postgres/unitOfWork.ts";
 import type { SqlClient } from "../infrastructure/sql.ts";
-import { createEvent, createGuildCharacters, createMember, createRaidWithLoot, testGuild } from "../test/fixtures.ts";
+import {
+  createEvent,
+  createGuildCharacters,
+  createMember,
+  createRaidWithLoot,
+  testEventChannels,
+  testGuild,
+} from "../test/fixtures.ts";
 import { createTestDatabase } from "../testing.ts";
 import type { AnnouncedEvent, EventAnnouncer } from "./discordPorts.ts";
+import { createEventChannels } from "./eventChannels.ts";
 import { createRaidAnnouncements } from "./raidAnnouncements.ts";
 import { createSignups } from "./signups.ts";
 
@@ -55,9 +63,11 @@ describe("raid announcements", () => {
   beforeEach(async () => {
     ({ database, sql } = await createTestDatabase());
     channel = createRecordingChannel();
+    const unitOfWork = createUnitOfWork(sql);
     announcements = createRaidAnnouncements({
-      unitOfWork: createUnitOfWork(sql),
+      unitOfWork,
       announcer: channel.announcer,
+      channels: createEventChannels({ unitOfWork, channels: testEventChannels, clock: () => now }),
       clock: () => now,
     });
     officer = await createMember(sql, "officer", "Officier");
@@ -139,10 +149,13 @@ describe("raid announcements", () => {
     expect(await announcements.publishOpened()).toBe(1);
     expect([...channel.shown.values()].map((raid) => raid.event.id)).toEqual([eventId]);
 
+    const unitOfWork = createUnitOfWork(sql);
+    const clock = () => new Date("2026-12-11T08:00:00Z");
     const opened = createRaidAnnouncements({
-      unitOfWork: createUnitOfWork(sql),
+      unitOfWork,
       announcer: channel.announcer,
-      clock: () => new Date("2026-12-11T08:00:00Z"),
+      channels: createEventChannels({ unitOfWork, channels: testEventChannels, clock }),
+      clock,
     });
     expect(await opened.publishOpened()).toBe(1);
     expect(await opened.publishOpened()).toBe(0);

@@ -33,6 +33,8 @@ export type GameChange = GameChangeBase &
         raidIds: string[];
         softReserves: number;
         roleId: string;
+        /** Whether the night has its own Discord channel; none from the addons before it. */
+        channel?: boolean;
         reason: string;
       }
     | { kind: "stake"; betId: string; choiceId: string; amount: number }

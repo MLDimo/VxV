@@ -58,7 +58,12 @@ Raids et soft reserves (SR), attribution et suivi du loot, paris, missions, titr
   `listPrevious`, `reusableReserves`, lignes `U` pour l'addon ; le joueur enregistre ensuite comme d'habitude. Chaque événement est réservé à un rôle Discord choisi à la création
   (`domain/eventRoles.ts`) : tout rôle du serveur sauf ceux de Discord (bots, boosters) et de VXV (classes, titres), ou
   @everyone pour tout le monde ; nom gardé tel qu'à la création, affiché partout, mentionné sans notification sur
-  Discord. Seuls ses membres s'inscrivent : rôles du joueur lus sur Discord à sa première inscription (un rôle donné à
+  Discord. Salon de la soirée (demande du propriétaire du 8 décembre ; case « Créer un salon » sur le site, option
+  `salon` de `/vxv_raid`, en jeu ; pas pour le calendrier) : `raid-JJ-MM` (date de Paris, Discord refuse le « / »),
+  créé avec le message Discord de la soirée, dans la catégorie du salon des raids, visible des seuls membres de son
+  rôle (`EventChannel`, `application/eventChannels.ts`, `createDiscordEventChannels`) ; supprimé quand un journal du
+  raid porte la « Fin de raid », sinon par la tâche du récap à 7 h UTC le lendemain, et avec l'événement supprimé.
+  Seuls ses membres s'inscrivent : rôles du joueur lus sur Discord à sa première inscription (un rôle donné à
   l'instant compte ; Discord muet, inscription refusée), une inscription déjà faite reste modifiable sans le rôle. En
   jeu, la liste des rôles vient du compagnon d'un officier, sans relais dans la guilde (socle, `VXV.EventRoles`). SR+ (`domain/softReserves.ts`), par personnage et par objet
   réservé : en remontant ses événements précédents, +10 quand il était présent, avait réservé l'objet et ne l'a pas

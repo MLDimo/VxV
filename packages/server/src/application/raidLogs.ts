@@ -9,6 +9,7 @@ import { ForbiddenError, ValidationError } from "./errors.ts";
 import { checkOfficerAction } from "./officerActions.ts";
 import type { Clock, Repositories, UnitOfWork } from "./ports.ts";
 import type { EventAnnouncer } from "./discordPorts.ts";
+import type { EventChannels } from "./eventChannels.ts";
 
 export type RaidLogImportSummary = Omit<RaidLogImportRecord, "raids" | "eventStartsAt">;
 
@@ -108,10 +109,13 @@ async function record(
 export function createRaidLogs({
   unitOfWork,
   announcer,
+  channels,
   clock,
 }: {
   unitOfWork: UnitOfWork;
   announcer: EventAnnouncer;
+  /** The raid nights' own channels, closed when an officer ends the raid in game. */
+  channels: EventChannels;
   clock: Clock;
 }) {
   /** Publishes the recap once; Discord being down never fails the caller, the next attempt retries. */
@@ -126,6 +130,13 @@ export function createRaidLogs({
     }
   }
 
+  /** The raid's own channel closes once a log says an officer ended the raid in game. */
+  async function closeIfEnded(event: GuildEvent, log: RaidLog): Promise<void> {
+    if (log.closedAt !== undefined) {
+      await channels.closeQuietly(event);
+    }
+  }
+
   return {
     /**
      * An officer imports the raid's log exported by the addon: the players present and the items given are added
@@ -137,7 +148,7 @@ export function createRaidLogs({
       if (log.eventId !== eventId) {
         throw new ValidationError(OTHER_EVENT);
       }
-      const { summary, recap } = await unitOfWork.run(async (repositories) => {
+      const { event, summary, recap } = await unitOfWork.run(async (repositories) => {
         const recorded = await record(repositories, officer, log, text, {
           reason: motive,
           journalAlways: true,
@@ -145,11 +156,12 @@ export function createRaidLogs({
         });
         const posted = await repositories.events.isRecapPosted(eventId);
         const names = await raidNames(repositories, recorded.event);
-        return { summary: recorded.summary, recap: posted ? undefined : buildRaidRecap(recorded.event, log, names) };
+        return { ...recorded, recap: posted ? undefined : buildRaidRecap(recorded.event, log, names) };
       });
       if (recap !== undefined) {
         await publishRecap(eventId, recap);
       }
+      await closeIfEnded(event, log);
       return summary;
     },
 
@@ -167,7 +179,7 @@ export function createRaidLogs({
         throw new ForbiddenError();
       }
       const log = parseRaidLog(text);
-      const { summary, news, recap } = await unitOfWork.run(async (repositories) => {
+      const { event, summary, news, recap } = await unitOfWork.run(async (repositories) => {
         const recorded = await record(repositories, officer, log, text, {
           reason: COMPANION_LOG_REASON,
           journalAlways: false,
@@ -186,6 +198,7 @@ export function createRaidLogs({
       if (recap !== undefined) {
         await publishRecap(log.eventId, recap);
       }
+      await closeIfEnded(event, log);
       return { summary, news };
     },
 

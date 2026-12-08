@@ -66,6 +66,8 @@ export interface EventRecord {
   softReservesPerPlayer: number;
   /** Who may sign up (eventAudience); none for the events created before roles. */
   audience?: string;
+  /** Whether the raid night has its own Discord channel; none for an event without. */
+  channel?: boolean;
 }
 
 /** What the journal keeps about a series of the raid calendar: after its creation, and when it stops. */

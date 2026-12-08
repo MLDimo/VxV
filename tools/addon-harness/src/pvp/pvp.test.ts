@@ -39,6 +39,7 @@ const PVP: AddonPvpFacts = {
         raids: [],
         role: undefined,
         discordMessageId: undefined,
+        channel: undefined,
       },
       signups: [
         {

@@ -104,6 +104,7 @@ describe("buildRaidRecap", () => {
       title: undefined,
       role: undefined,
       discordMessageId: undefined,
+      channel: undefined,
     };
     const recap = buildRaidRecap(event, parseRaidLog(LOG), {
       bosses: new Map([[1084, "Onyxia"]]),

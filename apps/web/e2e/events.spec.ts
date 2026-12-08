@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { RAIDER_ROLE, WEB_ENVIRONMENT } from "./environment";
-import { discordEventMessage } from "./fakeDiscord";
+import { discordChannels, discordEventMessage } from "./fakeDiscord";
 import { readSeed, signInAs } from "./sessions";
 
 test.describe.serial("raid events", () => {
-  test("an officer creates an event on a raid for a role, shown on the Raid page, on Discord and in the journal", async ({
+  test("an officer creates an event on a raid for a role, with its channel, shown on the Raid page, on Discord and in the journal", async ({
     page,
     context,
     request,
@@ -16,6 +16,7 @@ test.describe.serial("raid events", () => {
     await page.getByLabel("La salle des Thanes").check();
     await page.getByLabel("SR par joueur").fill("2");
     await page.getByLabel("Qui peut s'inscrire (rôle Discord)").selectOption({ label: RAIDER_ROLE });
+    await page.getByLabel("Créer un salon Discord pour l'événement").check();
     await page.getByLabel("Motif (visible dans le journal)").fill("Raid de test");
     await page.getByRole("button", { name: "Créer l'événement" }).click();
 
@@ -27,6 +28,9 @@ test.describe.serial("raid events", () => {
     expect(message?.channelId).toBe(WEB_ENVIRONMENT.DISCORD_RAID_CHANNEL_ID);
     expect(message?.embed?.title).toBe("🄻🄰 🅂🄰🄻🄻🄴 🄳🄴🅂 🅃🄷🄰🄽🄴🅂");
     expect(message?.embed?.description).toContain(`👥 Réservé à <@&${readSeed().raiderRoleId}>`);
+    const channel = (await discordChannels(request)).find((candidate) => candidate.name === "raid-12-12");
+    expect(channel?.permissionOverwrites?.map((overwrite) => overwrite.id)).toContain(readSeed().raiderRoleId);
+    expect(message?.embed?.description).toContain(`💬 <#${channel?.id ?? ""}>`);
 
     await page.getByRole("link", { name: "Raid", exact: true }).click();
     await expect(
@@ -34,7 +38,7 @@ test.describe.serial("raid events", () => {
     ).toContainText("Réservé à Raideur R1");
     await page.getByRole("link", { name: "Journal" }).click();
     await expect(page.getByRole("listitem").filter({ hasText: "Motif : Raid de test" })).toContainText(
-      "La salle des Thanes, le 12/12/2030 21:00, 2 SR par joueur. Réservé à Raideur R1",
+      "La salle des Thanes, le 12/12/2030 21:00, 2 SR par joueur. Réservé à Raideur R1, avec son salon Discord",
     );
   });
 

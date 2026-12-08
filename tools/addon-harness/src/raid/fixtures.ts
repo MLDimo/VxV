@@ -53,6 +53,7 @@ export const ONYXIA_NIGHT: AddonEventFacts = {
     title: undefined,
     role: undefined,
     discordMessageId: undefined,
+    channel: undefined,
   },
   signups: [
     signup("c-ciel", "Ciel Gris", "WARRIOR", { role: "tank", spec: "Protection", status: "bench" }),

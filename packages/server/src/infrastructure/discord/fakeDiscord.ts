@@ -15,6 +15,14 @@ interface Role {
   color: number;
 }
 
+/** A channel the bot created on the server, with what it asked for. */
+export interface FakeChannel {
+  id: string;
+  name: string;
+  parentId: string | null;
+  permissionOverwrites: { id: string; type: number; allow?: string; deny?: string }[] | undefined;
+}
+
 /** A message the bot published in a channel, as last edited. */
 export interface FakeMessage {
   id: string;
@@ -29,11 +37,16 @@ const HTTP_NOT_FOUND = 404;
 const MISSING_PERMISSIONS = { message: "Missing Permissions", code: 50013 };
 const UNKNOWN_MESSAGE = { message: "Unknown Message", code: 10008 };
 const UNKNOWN_MEMBER = { message: "Unknown Member", code: 10007 };
+const UNKNOWN_CHANNEL = { message: "Unknown Channel", code: 10003 };
+/** The bot's own user, and the category the channels it reads are in. */
+export const FAKE_BOT_ID = "bot";
+export const FAKE_CATEGORY_ID = "category";
 
 type Handler = (params: string[], body: unknown) => FakeDiscordReply;
 
 export function createFakeDiscord({ ownerId }: { ownerId?: string } = {}) {
   const roles: Role[] = [];
+  const channels = new Map<string, FakeChannel>();
   const memberRoles = new Map<string, Set<string>>();
   const nicknames = new Map<string, string>();
   const messages = new Map<string, FakeMessage>();
@@ -108,6 +121,33 @@ export function createFakeDiscord({ ownerId }: { ownerId?: string } = {}) {
         return ok();
       },
     ],
+    ["GET", /^\/users\/@me$/, () => ok({ id: FAKE_BOT_ID })],
+    // Every channel the bot did not create is in the same category.
+    [
+      "GET",
+      /^\/channels\/([^/]+)$/,
+      ([channelId = ""]) => ok({ id: channelId, parent_id: channels.get(channelId)?.parentId ?? FAKE_CATEGORY_ID }),
+    ],
+    [
+      "POST",
+      /^\/guilds\/[^/]+\/channels$/,
+      (_, body) => {
+        const { name, parent_id, permission_overwrites } = body as {
+          name: string;
+          parent_id: string | null;
+          permission_overwrites?: FakeChannel["permissionOverwrites"];
+        };
+        const channel = { id: newId(), name, parentId: parent_id, permissionOverwrites: permission_overwrites };
+        channels.set(channel.id, channel);
+        return ok({ id: channel.id, name });
+      },
+    ],
+    [
+      "DELETE",
+      /^\/channels\/([^/]+)$/,
+      ([channelId = ""]) =>
+        channels.delete(channelId) ? ok({ id: channelId }) : { status: HTTP_NOT_FOUND, body: UNKNOWN_CHANNEL },
+    ],
     [
       "POST",
       /^\/channels\/([^/]+)\/messages$/,
@@ -171,6 +211,8 @@ export function createFakeDiscord({ ownerId }: { ownerId?: string } = {}) {
     roleNamesOf: (userId: string) => roles.filter((role) => rolesOf(userId).has(role.id)).map((role) => role.name),
     /** The colour of the server's role of this name, 0 for none. */
     roleColorOf: (roleName: string) => roles.find((role) => role.name === roleName)?.color,
+    /** The channels the bot created and did not delete, in creation order. */
+    channels: () => [...channels.values()],
     /** Messages published by the bot, in publication order. */
     messages: () => [...messages.values()],
   };

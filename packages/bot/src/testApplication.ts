@@ -1,5 +1,11 @@
 import type { PGliteInterface } from "@vxv/database/testing";
-import { createApplication, createDiscordGuild, type Application, type DiscordRoleMapping } from "@vxv/server";
+import {
+  createApplication,
+  createDiscordEventChannels,
+  createDiscordGuild,
+  type Application,
+  type DiscordRoleMapping,
+} from "@vxv/server";
 import type { BotContext } from "./commands.ts";
 import { createDiscordBetAnnouncer } from "./betAnnouncer.ts";
 import { createDiscordMissionAnnouncer } from "./missionAnnouncer.ts";
@@ -48,6 +54,7 @@ export async function createTestApplication(
       pvpChannelId: PVP_CHANNEL,
       siteUrl: SITE_URL,
     }),
+    eventChannels: createDiscordEventChannels({ token: "token", guildId: TEST_GUILD_ID, raidChannelId: RAID_CHANNEL }),
     betAnnouncer: createDiscordBetAnnouncer({ token: "token", channelId: BETS_CHANNEL, siteUrl: SITE_URL }),
     missionAnnouncer: createDiscordMissionAnnouncer({ token: "token", channelId: MISSIONS_CHANNEL, siteUrl: SITE_URL }),
     titleAnnouncer: createDiscordTitleAnnouncer({ token: "token", channelId: RAID_CHANNEL, siteUrl: SITE_URL }),

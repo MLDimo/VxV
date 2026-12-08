@@ -1,28 +1,33 @@
 import { isEventOpen, type GuildEvent } from "../domain/events.ts";
 import type { EventAnnouncer } from "./discordPorts.ts";
+import type { EventChannels } from "./eventChannels.ts";
 import type { Clock, UnitOfWork } from "./ports.ts";
 
 export function createRaidAnnouncements({
   unitOfWork,
   announcer,
+  channels,
   clock,
 }: {
   unitOfWork: UnitOfWork;
   announcer: EventAnnouncer;
+  /** The raid nights' own channels, opened with their sign-up message. */
+  channels: EventChannels;
   clock: Clock;
 }) {
   /**
-   * Publishes the event's sign-up message on Discord the first time (or again if deleted), then updates it. A night
-   * of the raid calendar not opened yet stays off Discord.
+   * Publishes the event's sign-up message on Discord the first time (or again if deleted), then updates it; the
+   * channel the event asked for opens with it. A night of the raid calendar not opened yet stays off Discord.
    */
   async function announce(eventId: string): Promise<void> {
-    const raid = await unitOfWork.run(async ({ events, signups }) => {
+    const found = await unitOfWork.run(async ({ events, signups }) => {
       const event = await events.findById(eventId);
       return event && { event, signups: await signups.listByEvent(eventId) };
     });
-    if (raid === undefined || !isEventOpen(raid.event, clock())) {
+    if (found === undefined || !isEventOpen(found.event, clock())) {
       return;
     }
+    const raid = { ...found, event: await channels.openQuietly(found.event) };
     if (raid.event.discordMessageId !== undefined && (await announcer.update(raid.event.discordMessageId, raid))) {
       return;
     }
@@ -63,8 +68,13 @@ export function createRaidAnnouncements({
       return published;
     },
 
-    /** Deletes the sign-up message of an event an officer deleted: never fails, whatever Discord answers. */
-    async withdrawQuietly({ discordMessageId, kind }: GuildEvent): Promise<void> {
+    /**
+     * Deletes the sign-up message and the channel of an event an officer deleted: never fails, whatever Discord
+     * answers.
+     */
+    async withdrawQuietly(event: GuildEvent): Promise<void> {
+      await channels.closeQuietly(event);
+      const { discordMessageId, kind } = event;
       if (discordMessageId === undefined) {
         return;
       }

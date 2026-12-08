@@ -12,6 +12,7 @@ const event: GuildEvent = {
   title: undefined,
   role: undefined,
   discordMessageId: undefined,
+  channel: undefined,
 };
 
 const targets: ReminderTarget[] = [

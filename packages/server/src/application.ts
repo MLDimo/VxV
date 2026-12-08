@@ -22,6 +22,7 @@ import { createCharacters } from "./application/characters.ts";
 import { createCompanion } from "./application/companion.ts";
 import { createCompanionUploads } from "./application/companionUploads.ts";
 import { createDiscordProfiles } from "./application/discordProfiles.ts";
+import { createEventChannels } from "./application/eventChannels.ts";
 import { createEvents } from "./application/events.ts";
 import { createExclusions } from "./application/exclusions.ts";
 import { createGameChanges } from "./application/gameChanges.ts";
@@ -48,6 +49,7 @@ import type {
   GuildGateway,
   MissionAnnouncer,
   EventAnnouncer,
+  EventChannelGateway,
   TitleAnnouncer,
 } from "./application/discordPorts.ts";
 import type { Clock } from "./application/ports.ts";
@@ -62,6 +64,8 @@ export interface ApplicationConfig {
   guild: GuildGateway;
   /** The raid channel, where each event has its sign-up message. */
   announcer: EventAnnouncer;
+  /** The raid nights' own channels, next to the raid channel. */
+  eventChannels: EventChannelGateway;
   /** The bets' channel, where each bet has its message. */
   betAnnouncer: BetAnnouncer;
   /** The missions' channel, where each mission has its message. */
@@ -81,6 +85,7 @@ export function createApplication({
   discordRoles,
   guild,
   announcer,
+  eventChannels,
   betAnnouncer,
   missionAnnouncer,
   titleAnnouncer,
@@ -89,13 +94,14 @@ export function createApplication({
   clock = () => new Date(),
 }: ApplicationConfig) {
   const unitOfWork = createUnitOfWork(sql);
+  const channels = createEventChannels({ unitOfWork, channels: eventChannels, clock });
   const roster = createRoster({ unitOfWork });
   const characters = createCharacters({ unitOfWork });
-  const raidLogs = createRaidLogs({ unitOfWork, announcer, clock });
+  const raidLogs = createRaidLogs({ unitOfWork, announcer, channels, clock });
   const signups = createSignups({ unitOfWork, clock, guild });
   const softReserves = createSoftReserves({ unitOfWork, clock });
   const exclusions = createExclusions({ unitOfWork });
-  const raidAnnouncements = createRaidAnnouncements({ unitOfWork, announcer, clock });
+  const raidAnnouncements = createRaidAnnouncements({ unitOfWork, announcer, channels, clock });
   const events = createEvents({ unitOfWork, clock, guild });
   const missions = createMissions({ unitOfWork, clock });
   const missionAnnouncements = createMissionAnnouncements({ unitOfWork, announcer: missionAnnouncer, clock });
@@ -142,6 +148,7 @@ export function createApplication({
     characters,
     discordProfiles: createDiscordProfiles({ unitOfWork, guild }),
     raidAnnouncements,
+    eventChannels: channels,
     raidReminders: createRaidReminders({ unitOfWork, announcer }),
     scheduler: createScheduler({ unitOfWork }),
     events,

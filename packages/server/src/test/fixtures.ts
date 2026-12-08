@@ -2,6 +2,7 @@ import type { Character } from "../domain/characters.ts";
 import type { EventRole } from "../domain/eventRoles.ts";
 import type { LootMethod } from "../domain/history.ts";
 import type { Member, MemberRole } from "../domain/members.ts";
+import { createDiscordEventChannels } from "../infrastructure/discord/eventChannels.ts";
 import { createDiscordGuild } from "../infrastructure/discord/guild.ts";
 import { characterRepository } from "../infrastructure/postgres/characters.ts";
 import { eventRepository } from "../infrastructure/postgres/events.ts";
@@ -11,6 +12,13 @@ import type { SqlClient } from "../infrastructure/sql.ts";
 /** The guild's Discord server as the bot reaches it: the tests that read it stand in for Discord (createFakeDiscord). */
 export const TEST_GUILD_ID = "guild";
 export const testGuild = createDiscordGuild({ token: "token", guildId: TEST_GUILD_ID });
+/** The raid channel of the tests, next to which the raid nights' own channels open. */
+export const TEST_RAID_CHANNEL = "raids";
+export const testEventChannels = createDiscordEventChannels({
+  token: "token",
+  guildId: TEST_GUILD_ID,
+  raidChannelId: TEST_RAID_CHANNEL,
+});
 
 /** Saves a member as a Discord sign-in would, with this role and the others given. */
 export function createMember(

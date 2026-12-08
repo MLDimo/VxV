@@ -1,6 +1,6 @@
 import type { Bet, DiscordMessage, Stake } from "../domain/bets.ts";
 import type { Duel, DuelStatus } from "../domain/duels.ts";
-import type { ServerRole } from "../domain/eventRoles.ts";
+import type { EventRole, ServerRole } from "../domain/eventRoles.ts";
 import type { EventKind, GuildEvent } from "../domain/events.ts";
 import type { Mission, MissionScore, MissionStatus } from "../domain/missions.ts";
 import type { RaidRecap } from "../domain/raidRecap.ts";
@@ -47,6 +47,17 @@ export interface EventAnnouncer {
   remindSoftReserves(reminder: SoftReserveReminder): Promise<void>;
   /** Publishes the end-of-raid recap, in the raid channel. */
   recap(recap: RaidRecap): Promise<void>;
+}
+
+/** The raid nights' own channels on Discord, next to the raid channel. */
+export interface EventChannelGateway {
+  /**
+   * Creates a text channel of this name next to the raid channel, seen only by the members of the role (none:
+   * everybody), and returns its id.
+   */
+  open(name: string, role: EventRole | undefined): Promise<string>;
+  /** Deletes the channel; one already deleted on Discord is fine. */
+  close(channelId: string): Promise<void>;
 }
 
 /** A bet and its stakes, as shown in its Discord message. */

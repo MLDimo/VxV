@@ -1,5 +1,5 @@
 import type { APIRequestContext } from "@playwright/test";
-import type { FakeMessage } from "@vxv/server/testing";
+import type { FakeChannel, FakeMessage } from "@vxv/server/testing";
 import { DISCORD, FAKE_DISCORD_URL, WEB_ENVIRONMENT } from "./environment";
 
 export const INTERACTIONS_ENDPOINT = "/api/discord/interactions";
@@ -38,6 +38,11 @@ export async function giveDiscordRole(request: APIRequestContext, userId: string
 /** Every message the bot published, in order. */
 export async function discordMessages(request: APIRequestContext): Promise<FakeMessage[]> {
   return (await request.get(`${FAKE_DISCORD_URL}/messages`)).json() as Promise<FakeMessage[]>;
+}
+
+/** The channels the bot created and did not delete, in order. */
+export async function discordChannels(request: APIRequestContext): Promise<FakeChannel[]> {
+  return (await request.get(`${FAKE_DISCORD_URL}/channels`)).json() as Promise<FakeChannel[]>;
 }
 
 /** The sign-up message the bot published for an event, found by the exact event link it carries. */

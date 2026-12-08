@@ -7,7 +7,13 @@ import {
   createDiscordDeathrollAnnouncer,
   createDiscordDuelAnnouncer,
 } from "@vxv/bot";
-import { createApplication, createDiscordGuild, createPgSqlClient, type Application } from "@vxv/server";
+import {
+  createApplication,
+  createDiscordEventChannels,
+  createDiscordGuild,
+  createPgSqlClient,
+  type Application,
+} from "@vxv/server";
 import { getConfig } from "./config";
 
 let application: Application | undefined;
@@ -26,6 +32,11 @@ export function getApplication(): Application {
         channelId: discord.raidChannelId,
         pvpChannelId: discord.pvpChannelId,
         siteUrl,
+      }),
+      eventChannels: createDiscordEventChannels({
+        ...rest,
+        guildId: discord.guildId,
+        raidChannelId: discord.raidChannelId,
       }),
       betAnnouncer: createDiscordBetAnnouncer({ ...rest, channelId: discord.betsChannelId, siteUrl }),
       missionAnnouncer: createDiscordMissionAnnouncer({ ...rest, channelId: discord.missionsChannelId, siteUrl }),

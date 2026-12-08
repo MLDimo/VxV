@@ -90,8 +90,11 @@ son secret et attendre quelques minutes avant de déployer : le « Session poole
 - Serveur : le rôle du bot au-dessus des rôles des membres et des rôles de titre « ◆ … » (il ne modifie que ce qui est
   en dessous de lui ; personne ne renomme le propriétaire). Tout membre du serveur est membre de la guilde ; le GM
   porte un rôle « GM ». Le rôle « Membre » (`DISCORD_ROLE_CONFIRMED`) ouvre paris et deathroll : un nouveau venu ne
-  l'a pas tant que la guilde ne le lui donne pas.
-- Tâches planifiées de Vercel (`apps/web/vercel.json`), protégées par `CRON_SECRET` : récap des raids à 7 h UTC (ceux qu'aucun officier n'a clos en jeu),
+  l'a pas tant que la guilde ne le lui donne pas. Le bot a la permission « Gérer les salons » : il crée le salon
+  `raid-JJ-MM` d'une soirée de raid (dans la catégorie du salon des raids, caché à @everyone, visible du rôle de la
+  soirée) et le supprime à la fin du raid.
+- Tâches planifiées de Vercel (`apps/web/vercel.json`), protégées par `CRON_SECRET` : récap des raids à 7 h UTC (ceux qu'aucun officier n'a clos en jeu)
+  et suppression des salons de leurs soirées,
   rappels des raids à 8 h UTC, titres de la semaine le mercredi à 5 h UTC. Plus fréquentes que ce que permet l'offre
   gratuite de Vercel (une fois par jour) : la base de production les appelle (`supabase/schedules.sql`, pg_cron et
   pg_net, installés par le déploiement de production de la base), avec le jeton de sa table `scheduler` que le site

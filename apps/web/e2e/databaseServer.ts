@@ -11,7 +11,7 @@ import {
   createDiscordDeathrollAnnouncer,
   createDiscordDuelAnnouncer,
 } from "@vxv/bot";
-import { createApplication, createDiscordGuild } from "@vxv/server";
+import { createApplication, createDiscordEventChannels, createDiscordGuild } from "@vxv/server";
 import { sqlClientFromPGlite } from "@vxv/server/testing";
 import {
   DATABASE_PORT,
@@ -43,6 +43,11 @@ const app = createApplication({
     channelId: WEB_ENVIRONMENT.DISCORD_RAID_CHANNEL_ID,
     pvpChannelId: WEB_ENVIRONMENT.DISCORD_PVP_CHANNEL_ID,
     siteUrl: WEB_ENVIRONMENT.SITE_URL,
+  }),
+  eventChannels: createDiscordEventChannels({
+    ...rest,
+    guildId: WEB_ENVIRONMENT.DISCORD_GUILD_ID,
+    raidChannelId: WEB_ENVIRONMENT.DISCORD_RAID_CHANNEL_ID,
   }),
   betAnnouncer: createDiscordBetAnnouncer({
     ...rest,

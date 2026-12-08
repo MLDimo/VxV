@@ -120,7 +120,13 @@ export function createGameChanges({
         const startsAt = startOf(change.date, change.time);
         const eventId = await events.createEvent(
           author.member,
-          { startsAt, raidIds: change.raidIds, softReservesPerPlayer: change.softReserves, roleId: change.roleId },
+          {
+            startsAt,
+            raidIds: change.raidIds,
+            softReservesPerPlayer: change.softReserves,
+            roleId: change.roleId,
+            withChannel: change.channel === true,
+          },
           change.reason,
         );
         await announcements.announceQuietly(eventId);
