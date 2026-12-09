@@ -8,7 +8,8 @@ export const DUNGEONS_DIRECTORY = new URL("../../../data/dungeons/", import.meta
 const positiveId = z.number().int().positive();
 const label = z.string().trim().min(1);
 
-/** Content of one data/dungeons/<id>.json file: the dungeon counts as done once its last boss is killed. */
+/** Content of one data/dungeons/<id>.json file: the dungeon counts as done once its last boss is killed. A dungeon of
+ * several wings has one file per wing, with the same instance. */
 export const dungeonFileSchema = z.strictObject({
   name: label,
   instanceId: positiveId,
@@ -23,8 +24,8 @@ export function parseDungeons(sources: readonly RaidSource[]): Dungeon[] {
   const issues: string[] = [];
   const dungeons: Dungeon[] = sources.flatMap((source) => parseDataFile(source, dungeonFileSchema, issues) ?? []);
   issues.push(
-    ...duplicates(dungeons.map((dungeon) => dungeon.instanceId)).map(
-      (id) => `instanceId ${id} is used by several dungeons`,
+    ...duplicates(dungeons.map((dungeon) => dungeon.lastBoss.encounterId)).map(
+      (id) => `encounterId ${id} is used by several dungeons`,
     ),
   );
   if (issues.length > 0) {

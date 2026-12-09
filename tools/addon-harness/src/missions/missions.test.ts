@@ -222,7 +222,10 @@ describe("Les Quêtes in game (P12.3, P12.5, P12.8)", () => {
     const guild = startGuild(["Ðéjà Vu", "Thom Leboss"], { bundles: ["Missions", "Sync"], written });
     guild.deliver();
     const deja = guild.player("Ðéjà Vu");
-    loadedBundle(deja, "Missions").run("local _, ns = ... ns.DUNGEON_LAST_BOSSES[3065] = 3496");
+    loadedBundle(deja, "Missions").run(
+      "local _, ns = ... ns.DUNGEON_LAST_BOSSES[3496] = 3065 ns.DUNGEON_LAST_BOSSES[450] = 189 " +
+        "ns.DUNGEON_LAST_BOSSES[448] = 189",
+    );
     const runs = (type: string) => outbox(deja.client, type).map((reading) => (reading as { value: number }).value);
     const kill = (encounterId: number) => `Fire("ENCOUNTER_END", ${String(encounterId)}, "Boss", 1, 5, 1)`;
 
@@ -230,6 +233,15 @@ describe("Les Quêtes in game (P12.3, P12.5, P12.8)", () => {
     deja.client(`Instance = { name = "La salle des Thanes", type = "party", id = 3065 } ${kill(3496)}`);
     deja.client(`Group.members = { "Thom Leboss" } ${kill(3495)} ${kill(3496)}`);
     expect(runs("dungeons")).toEqual([1]);
+
+    // A dungeon of several wings, each with its last boss: once by visit, again after leaving it.
+    deja.client(`Instance = { name = "Monastère écarlate", type = "party", id = 189 } AdvanceTime(2) ${kill(450)}`);
+    deja.client(`${kill(448)} AdvanceTime(5)`);
+    expect(runs("dungeons")).toEqual([2]);
+    deja.client(`Instance = { name = "Clairières de Tirisfal", type = "none", id = 0 } AdvanceTime(2)`);
+    deja.client(`Instance = { name = "Monastère écarlate", type = "party", id = 189 } AdvanceTime(2) ${kill(448)}`);
+    deja.client("AdvanceTime(5)");
+    expect(runs("dungeons")).toEqual([3]);
 
     // A battleground won counts once; a lost one, nothing.
     deja.client(`

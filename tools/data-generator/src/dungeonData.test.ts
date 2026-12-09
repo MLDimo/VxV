@@ -17,9 +17,9 @@ const missions = (content: string, expression: string) =>
   evaluateLua(`NS = { Missions = {} }\n(function(...)\n${content}\nend)("VXV", NS)`, `NS.Missions.${expression}`);
 
 describe("renderDungeonData", () => {
-  it("gives the Missions part each dungeon's last boss, by instance", () => {
-    expect(missions(renderDungeonData([thanes]).content, "DUNGEON_LAST_BOSSES[3065]")).toBe(3496);
-    expect(missions(renderDungeonData([]).content, "DUNGEON_LAST_BOSSES[3065] == nil")).toBe(true);
+  it("gives the Missions part the instance of each dungeon's last boss, by encounter", () => {
+    expect(missions(renderDungeonData([thanes]).content, "DUNGEON_LAST_BOSSES[3496]")).toBe(3065);
+    expect(missions(renderDungeonData([]).content, "DUNGEON_LAST_BOSSES[3496] == nil")).toBe(true);
   });
 
   it("is current in the repository: npm run generate after any change of data/dungeons", async () => {

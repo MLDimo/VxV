@@ -1,8 +1,9 @@
 local ns = select(2, ...).Missions
 
 --- What the player does with the guild (owner's request of 3 November): the dungeons done, their last boss killed
---- (data/dungeons, Dungeons.lua), and the battlegrounds won, each with another guild member connected with VXV in the
---- group. The game counts neither: the addon counts them itself, by character, while it runs.
+--- (data/dungeons, Dungeons.lua: one by wing for a dungeon of several), and the battlegrounds won, each with another
+--- guild member connected with VXV in the group. The game counts neither: the addon counts them itself, by character,
+--- while it runs.
 local GuildRuns = {}
 ns.GuildRuns = GuildRuns
 
@@ -17,6 +18,8 @@ local WATCH_EVERY_SECONDS = 2
 local saved = { runs = {} }
 -- The battleground's result was seen: it counts once, until the player leaves.
 local settled = false
+-- The instance of the dungeon counted: once by visit, until the player leaves it.
+local countedDungeon
 
 --- Takes the module's saved data at start-up: the account's characters' runs, by kind.
 function GuildRuns.Restore(data)
@@ -46,15 +49,16 @@ local function withGuildmate()
     return false
 end
 
---- One more run of the kind for the player's character, when a guildmate with VXV was there.
+--- One more run of the kind for the player's character, when a guildmate with VXV was there: whether it counted.
 local function count(kind)
     local name = VXV.PlayerName()
     if name == nil or not withGuildmate() then
-        return
+        return false
     end
     saved.runs[name] = saved.runs[name] or {}
     saved.runs[name][kind] = (saved.runs[name][kind] or 0) + 1
     VXV.Emit("quetes.counted")
+    return true
 end
 
 --- The instance the player is in: its type and its id, nil when the client hides them.
@@ -72,8 +76,9 @@ VXV.OnEvent("ENCOUNTER_END", function(encounterId, _, _, _, success)
         return
     end
     local kind, instanceId = instance()
-    if kind == DUNGEON and instanceId ~= nil and ns.DUNGEON_LAST_BOSSES[instanceId] == encounterId then
-        count("dungeons")
+    if kind == DUNGEON and instanceId ~= nil and instanceId ~= countedDungeon
+        and ns.DUNGEON_LAST_BOSSES[encounterId] == instanceId and count("dungeons") then
+        countedDungeon = instanceId
     end
 end)
 
@@ -92,9 +97,14 @@ local function battlegroundWon()
     return winner == FACTIONS[faction]
 end
 
---- Watches the battleground the player is in: its result counts once, a win with a guildmate.
+--- Watches the instance the player is in: a dungeon left may count again; a battleground's result counts once, a win
+--- with a guildmate.
 local function watch()
-    if instance() ~= BATTLEGROUND then
+    local kind = instance()
+    if kind ~= DUNGEON then
+        countedDungeon = nil
+    end
+    if kind ~= BATTLEGROUND then
         settled = false
     elseif not settled then
         local won = battlegroundWon()
@@ -108,7 +118,7 @@ local function watch()
     C_Timer.After(WATCH_EVERY_SECONDS, watch)
 end
 
---- Starts watching the battlegrounds.
+--- Starts watching the instances.
 function GuildRuns.Start()
     watch()
 end
