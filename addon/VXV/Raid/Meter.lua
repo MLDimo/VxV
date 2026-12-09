@@ -63,7 +63,7 @@ local function readWaiting()
 end
 
 VXV.OnEvent("ENCOUNTER_END", function(_, _, _, _, success)
-    local log = RaidLog.Current()
+    local log = RaidLog.Recording()
     local sessionId = log ~= nil and (success == 1 or success == true) and latestSession()
     if not sessionId then
         return

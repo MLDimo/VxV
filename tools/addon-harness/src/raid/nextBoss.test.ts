@@ -2,7 +2,7 @@ import type { AddonEventFacts } from "@vxv/server/domain/addonExport";
 import { describe, expect, it } from "vitest";
 import { drawnAbove } from "../strata.ts";
 import { companionFiles } from "../sync/fixtures.ts";
-import { ONYXIA_NIGHT, ONYXIA_PACK, startRaid, websiteText } from "./fixtures.ts";
+import { DURING_THE_NIGHT, ONYXIA_NIGHT, ONYXIA_PACK, startRaid, websiteText } from "./fixtures.ts";
 import { OFFICER, raidWithData, settle } from "./raidGroup.ts";
 
 const PREFIX = "|cff14b8a6VXV|r ";
@@ -62,14 +62,17 @@ const ALERT =
 const kill = (encounterId: number, boss: string) =>
   `Fire("ENCOUNTER_START", ${String(encounterId)}, "${boss}", 9, 40) Fire("ENCOUNTER_END", ${String(encounterId)}, "${boss}", 9, 40, 1)`;
 
-/** Thom Leboss with the evening's data (from his companion) and both raids' packs. */
+/** Thom Leboss with the evening's data (from his companion) and both raids' packs, in the raid group, during the
+ * night. */
 function thom() {
   const started = startRaid({
     playerName: "Thom Leboss",
     written: companionFiles({ raid: websiteText(TWO_INSTANCES) }),
   });
   started.client(
-    ONYXIA_PACK + HYJAL_PACK + "SoundsPlayed = {} function PlaySound(kit) table.insert(SoundsPlayed, kit) end",
+    ONYXIA_PACK +
+      HYJAL_PACK +
+      `SoundsPlayed = {} function PlaySound(kit) table.insert(SoundsPlayed, kit) end Group.raid = true ${DURING_THE_NIGHT}`,
   );
   return started;
 }
@@ -158,7 +161,7 @@ describe("a player who joins the raid late", () => {
     late.client(ONYXIA_PACK);
     settle(guild);
     late.client(
-      `Group.members = { "${OFFICER}", "Aube Claire" } Group.raid = true MasterLooter = "${OFFICER}" Fire("GROUP_ROSTER_UPDATE")`,
+      `Group.members = { "${OFFICER}", "Aube Claire" } Group.raid = true MasterLooter = "${OFFICER}" ${DURING_THE_NIGHT} Fire("GROUP_ROSTER_UPDATE")`,
     );
     settle(guild);
     const next = `local _, ns = ... return ns.NextBoss.Find(ns.RaidData.Current(), ns.RaidLog.Current().kills).boss.name`;

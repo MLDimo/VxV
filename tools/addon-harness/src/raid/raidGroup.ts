@@ -1,5 +1,5 @@
 import { startGuild } from "../guild.ts";
-import { importText, websiteText } from "./fixtures.ts";
+import { DURING_THE_NIGHT, importText, websiteText } from "./fixtures.ts";
 
 export const OFFICER = "Ðéjà Vu";
 export type Guild = ReturnType<typeof startGuild>;
@@ -28,8 +28,8 @@ export function settle(guild: Guild, seconds = 30): void {
 }
 
 /**
- * The guild of the tests' event, loaded by the officer; inRaid are in the raid, the officer being the master
- * looter, and every other player stays out.
+ * The guild of the tests' event, loaded by the officer; inRaid are in the raid, during the night, the officer being
+ * the master looter, and every other player stays out.
  */
 export function raidWithData(inRaid: readonly string[], outside: readonly string[] = []): Guild {
   const guild = startGuild([...inRaid, ...outside], { bundles: ["Raid"] });
@@ -38,7 +38,11 @@ export function raidWithData(inRaid: readonly string[], outside: readonly string
   settle(guild);
   for (const name of inRaid) {
     const others = inRaid.filter((other) => other !== name).map((other) => JSON.stringify(other));
-    guild.player(name).client(`Group.members = { ${others.join(", ")} } Group.raid = true MasterLooter = "${OFFICER}"`);
+    guild
+      .player(name)
+      .client(
+        `Group.members = { ${others.join(", ")} } Group.raid = true MasterLooter = "${OFFICER}" ${DURING_THE_NIGHT}`,
+      );
   }
   guild.player(OFFICER).client(`LootCandidates = { ${inRaid.map((name) => JSON.stringify(name)).join(", ")} }`);
   return guild;

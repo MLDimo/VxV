@@ -95,7 +95,8 @@ Raids et soft reserves (SR), attribution et suivi du loot, paris, missions, titr
   SR, sans roll ; plusieurs, roll entre elles avec le SR+ ; aucune, roll libre, réservé aux classes
   qui peuvent équiper l'objet (les autres n'ont pas la fenêtre de roll, et leur jet ne compte pas) ; objet exclu, loot
   council. Rolls suivis en direct, annonces dans le canal du groupe. Journal du raid diffusé par le
-  maître du butin : boss tués, présents, morts, objets, dégâts et soins du compteur du jeu sur chaque boss tué
+  maître du butin, tenu seulement en groupe de raid, d'une heure avant le début de la soirée à six heures après
+  (`RaidLog.Recording` ; un boss tué en donjon ou un autre soir n'y entre pas) : boss tués, présents, morts, objets, dégâts et soins du compteur du jeu sur chaque boss tué
   (`Meter.lua`), résurrections acceptées (`Raised.lua`) ; envoyé par le compagnon ou exporté (`/vxv journal`), importé
   sur le site, corrigé par un officier avec motif. Tous les loots sont gardés avec leur mode (SR, SR+, roll libre,
   loot council) ; présences et loots nourrissent le SR+. Récap Discord à la fin du raid (demande du propriétaire du
