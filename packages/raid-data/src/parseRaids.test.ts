@@ -72,9 +72,13 @@ describe("parseRaids", () => {
     ["an unknown key", { ...raidFile(), size: 40 }],
     ["a missing name", { ...raidFile(), name: "  " }],
     ["a negative instance id", raidFile({ instanceId: -1 })],
-    ["a boss without loot", raidFile({ bosses: [{ encounterId: 1084, name: "Onyxia", loot: [] }] })],
   ])("rejects %s", (_case, content) => {
     expect(issuesOf([source("onyxia.json", content)])).toEqual([expect.stringMatching(/^onyxia\.json: /)]);
+  });
+
+  it("accepts a boss whose loot is not known yet", () => {
+    const content = raidFile({ bosses: [{ encounterId: 1084, name: "Onyxia", loot: [] }] });
+    expect(parseRaids([source("onyxia.json", content)])).toEqual([{ id: "onyxia", ...content }]);
   });
 
   it("rejects an encounter used by two raids", () => {
