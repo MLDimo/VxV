@@ -6,10 +6,18 @@ VXV_RaidData["profondeurs-des-tertres"] = {
 }
 VXV_RaidData["repaire-onyxia"] = {
     name = "Repaire d'Onyxia",
-    bosses = {},
+    instanceId = 249,
+    bosses = {
+        {
+            encounterId = 1084,
+            name = "Onyxia",
+            loot = {},
+        },
+    },
 }
 VXV_RaidData["sommet-hyjal"] = {
     name = "Sommet d'Hyjal",
+    instanceId = 2981,
     bosses = {},
 }
 VXV_RaidData["ubrs"] = {

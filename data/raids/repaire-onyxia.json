@@ -1,4 +1,11 @@
 {
   "name": "Repaire d'Onyxia",
-  "bosses": []
+  "instanceId": 249,
+  "bosses": [
+    {
+      "encounterId": 1084,
+      "name": "Onyxia",
+      "loot": []
+    }
+  ]
 }
