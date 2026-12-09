@@ -54,6 +54,7 @@ export { canManageRaids, canManageTreasury } from "./domain/permissions.ts";
 export { createPgSqlClient, type PgSqlClient, type SqlClient } from "./infrastructure/sql.ts";
 export { identityFromDiscordUser, type DiscordUser } from "./infrastructure/discord/users.ts";
 export { createDiscordGuild } from "./infrastructure/discord/guild.ts";
+export { createDiscordEventChannels } from "./infrastructure/discord/eventChannels.ts";
 export type { DiscordProfileSync } from "./application/discordProfiles.ts";
 export type { GamePlayer, TitleHolder } from "./application/ports.ts";
 export type {
@@ -65,6 +66,7 @@ export type {
   MessageAnnouncer,
   MissionAnnouncer,
   EventAnnouncer,
+  EventChannelGateway,
   AnnouncedTitles,
   TitleAnnouncer,
   AnnouncedDeathroll,

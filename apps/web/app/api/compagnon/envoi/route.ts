@@ -62,6 +62,7 @@ const changeSchema = z.discriminatedUnion("kind", [
     softReserves: z.number().int(),
     // A Discord id (snowflake), as the website listed it to the addon.
     roleId: z.string().max(30),
+    channel: z.boolean().optional(),
     reason: z.string().max(500),
   }),
   z.object({

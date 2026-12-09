@@ -19,6 +19,7 @@ const VARIANTS = {
     reason: "Raid de la semaine",
     submit: "Créer l'événement",
     pending: "Création…",
+    channel: true,
   },
   series: {
     action: createRaidSeries,
@@ -29,6 +30,7 @@ const VARIANTS = {
     reason: "Raid du mercredi",
     submit: "Programmer les raids",
     pending: "Programmation…",
+    channel: false,
   },
 } as const;
 
@@ -79,6 +81,18 @@ export function EventForm({
           className="field"
         />
       </Field>
+      {labels.channel && (
+        <label className="flex items-start gap-2">
+          <input type="checkbox" name="withChannel" className="mt-1" />
+          <span>
+            Créer un salon Discord pour l&apos;événement
+            <span className="block text-sm text-muted">
+              Nommé raid-JJ-MM, ouvert avec le message de l&apos;événement, visible des seuls membres du rôle choisi,
+              supprimé à la fin du raid.
+            </span>
+          </span>
+        </label>
+      )}
       <ReasonField placeholder={labels.reason} />
       <button type="submit" disabled={pending} className="button-pixel">
         {pending ? labels.pending : labels.submit}

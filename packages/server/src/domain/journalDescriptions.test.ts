@@ -37,6 +37,9 @@ describe("describeJournalEntry", () => {
     expect(describeJournalEntry({ ...entry, after: { ...reserved, audience: "Réservé à Raideur R1" } })).toBe(
       "Onyxia, le 10/12/2026 21:00, 1 SR par joueur. Réservé à Raideur R1",
     );
+    expect(
+      describeJournalEntry({ ...entry, after: { ...reserved, audience: "Réservé à Raideur R1", channel: true } }),
+    ).toBe("Onyxia, le 10/12/2026 21:00, 1 SR par joueur. Réservé à Raideur R1, avec son salon Discord");
     const outing = {
       startsAt: "2026-12-10T20:00:00.000Z",
       title: "Raid sur Astranaar",

@@ -303,6 +303,23 @@ describe("initial schema", () => {
     });
   });
 
+  describe("event channels", () => {
+    it("keeps a channel only for an event that asked for one, and none once it is closed", async () => {
+      const memberId = await insertMember(database, "1");
+      const event = (wanted: boolean, channelId: string | null, closedAt: string | null) =>
+        database.query(
+          `insert into events (starts_at, channel_wanted, discord_channel_id, channel_closed_at, created_by)
+           values ('2030-01-09T20:00:00Z', $1, $2, $3, $4)`,
+          [wanted, channelId, closedAt, memberId],
+        );
+      await expect(event(true, "channel", null)).resolves.toBeDefined();
+      await expect(event(true, null, "2030-01-10T07:00:00Z")).resolves.toBeDefined();
+      await expect(event(false, "channel", null)).rejects.toThrow(/events_channel/);
+      await expect(event(false, null, "2030-01-10T07:00:00Z")).rejects.toThrow(/events_channel/);
+      await expect(event(true, "channel", "2030-01-10T07:00:00Z")).rejects.toThrow(/events_channel/);
+    });
+  });
+
   describe("bets", () => {
     async function insertBet(memberId: string, labels: string[]): Promise<{ betId: string; choiceIds: string[] }> {
       const { rows } = await database.query<{ id: string }>(

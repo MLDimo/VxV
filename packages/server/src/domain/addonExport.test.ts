@@ -58,6 +58,7 @@ const facts: AddonEventFacts = {
     title: undefined,
     role: { id: "1194373648929263676", name: "Raideur R1" },
     discordMessageId: undefined,
+    channel: undefined,
   },
   signups: [
     signup("c-thom", "Thom Leboss"),

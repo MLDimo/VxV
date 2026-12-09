@@ -18,6 +18,7 @@ export async function createEvent(_previous: ActionState, form: FormData): Promi
         raidIds: form.getAll("raidIds").map(String),
         softReservesPerPlayer: Number(form.get("softReservesPerPlayer")),
         roleId: formText(form, "roleId"),
+        withChannel: form.get("withChannel") === "on",
       },
       formText(form, "reason"),
     );

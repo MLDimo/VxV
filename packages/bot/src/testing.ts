@@ -92,7 +92,7 @@ export function slashCommand(
 export function withOptions(
   command: APIChatInputApplicationCommandGuildInteraction,
   type: keyof typeof ApplicationCommandOptionType,
-  values: Record<string, string | number>,
+  values: Record<string, string | number | boolean>,
 ): APIChatInputApplicationCommandGuildInteraction {
   const options = [
     ...(command.data.options ?? []),

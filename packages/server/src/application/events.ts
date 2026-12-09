@@ -24,6 +24,7 @@ import type { Clock, Repositories, UnitOfWork } from "./ports.ts";
 function eventRecord(
   event: Pick<GuildEvent, "startsAt" | "title" | "softReservesPerPlayer" | "role">,
   raidNames: string[],
+  withChannel: boolean,
 ): EventRecord {
   return {
     startsAt: event.startsAt.toISOString(),
@@ -31,6 +32,7 @@ function eventRecord(
     raids: raidNames,
     softReservesPerPlayer: event.softReservesPerPlayer,
     audience: eventAudience(event.role),
+    ...(withChannel ? { channel: true } : {}),
   };
 }
 
@@ -57,7 +59,7 @@ export function createEvents({ unitOfWork, clock, guild }: EventsDependencies) {
       entity: "event",
       entityId: eventId,
       before: null,
-      after: eventRecord(event, raidNames),
+      after: eventRecord(event, raidNames, event.withChannel === true),
       reason: motive,
     });
     return eventId;
@@ -71,8 +73,8 @@ export function createEvents({ unitOfWork, clock, guild }: EventsDependencies) {
     listRoleChoices: () => listEventRoleChoices(guild),
 
     /**
-     * An officer plans a raid night: when, which raids, how many soft reserves each player gets, and the Discord role
-     * whose holders alone may sign up.
+     * An officer plans a raid night: when, which raids, how many soft reserves each player gets, the Discord role
+     * whose holders alone may sign up, and whether it has its own Discord channel.
      */
     async createEvent(officer: Member, event: NewRaidEvent, reason: string): Promise<string> {
       const motive = checkOfficerAction(officer, reason);
@@ -139,6 +141,7 @@ export function createEvents({ unitOfWork, clock, guild }: EventsDependencies) {
           before: eventRecord(
             event,
             event.raids.map((raid) => raid.name),
+            event.channel !== undefined,
           ),
           after: null,
           reason: motive,

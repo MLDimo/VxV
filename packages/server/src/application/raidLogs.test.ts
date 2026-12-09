@@ -5,12 +5,19 @@ import { TextFormatError } from "../domain/textFormat.ts";
 import type { RaidRecap } from "../domain/raidRecap.ts";
 import { createUnitOfWork } from "../infrastructure/postgres/unitOfWork.ts";
 import type { SqlClient } from "../infrastructure/sql.ts";
-import { createEvent, createGuildCharacters, createMember, createRaidWithLoot } from "../test/fixtures.ts";
+import {
+  createEvent,
+  createGuildCharacters,
+  createMember,
+  createRaidWithLoot,
+  testEventChannels,
+} from "../test/fixtures.ts";
 import { createTestDatabase } from "../testing.ts";
 import { ForbiddenError, ValidationError } from "./errors.ts";
 import { createHistory } from "./history.ts";
 import { createJournal } from "./journal.ts";
 import type { EventAnnouncer } from "./discordPorts.ts";
+import { createEventChannels } from "./eventChannels.ts";
 import { COMPANION_LOG_REASON, createRaidLogs } from "./raidLogs.ts";
 
 const NOW = new Date("2026-12-11T09:00:00Z");
@@ -59,7 +66,13 @@ describe("raid logs", () => {
         recaps.push(recap);
       },
     };
-    raidLogs = createRaidLogs({ unitOfWork, announcer, clock: () => NOW });
+    const clock = () => NOW;
+    raidLogs = createRaidLogs({
+      unitOfWork,
+      announcer,
+      channels: createEventChannels({ unitOfWork, channels: testEventChannels, clock }),
+      clock,
+    });
     history = createHistory({ unitOfWork });
     journal = createJournal({ unitOfWork });
     officer = await createMember(sql, "officer", "Officier");

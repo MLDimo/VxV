@@ -6,11 +6,12 @@ import { bossLootRepository } from "../infrastructure/postgres/bossLoot.ts";
 import { characterRepository } from "../infrastructure/postgres/characters.ts";
 import { createUnitOfWork } from "../infrastructure/postgres/unitOfWork.ts";
 import type { SqlClient } from "../infrastructure/sql.ts";
-import { createEvent, createMember, createRaidWithLoot, testGuild } from "../test/fixtures.ts";
+import { createEvent, createMember, createRaidWithLoot, testEventChannels, testGuild } from "../test/fixtures.ts";
 import { createTestDatabase } from "../testing.ts";
 import { createCharacters } from "./characters.ts";
 import { createCompanionUploads, type CompanionUpload } from "./companionUploads.ts";
 import { createDuels } from "./duels.ts";
+import { createEventChannels } from "./eventChannels.ts";
 import { createEvents } from "./events.ts";
 import { createExclusions } from "./exclusions.ts";
 import { createGameChanges } from "./gameChanges.ts";
@@ -55,7 +56,12 @@ describe("companion uploads", () => {
     const missionAnnouncements = { announceQuietly: async () => true };
     uploads = createCompanionUploads({
       roster: createRoster({ unitOfWork }),
-      raidLogs: createRaidLogs({ unitOfWork, announcer, clock }),
+      raidLogs: createRaidLogs({
+        unitOfWork,
+        announcer,
+        channels: createEventChannels({ unitOfWork, channels: testEventChannels, clock }),
+        clock,
+      }),
       characters: createCharacters({ unitOfWork }),
       gameChanges: createGameChanges({
         unitOfWork,

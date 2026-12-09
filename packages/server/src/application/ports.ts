@@ -146,6 +146,12 @@ export interface EventRepository {
   /** Events starting after the given instant, soonest first. */
   listStartingAfter(instant: Date, kind: EventKind): Promise<GuildEvent[]>;
   setDiscordMessage(eventId: string, messageId: string): Promise<void>;
+  /** The event's own channel, opened on Discord. */
+  setDiscordChannel(eventId: string, channelId: string): Promise<void>;
+  /** The event's own channel is closed: deleted from Discord, or never to be opened. */
+  closeChannel(eventId: string, at: Date): Promise<void>;
+  /** The events started then or before whose own channel is not closed yet (to open, or open), soonest first. */
+  listChannelsToClose(startedBefore: Date): Promise<GuildEvent[]>;
   /** When the event opens: sign-ups, soft reserves and its Discord message. */
   setOpensAt(eventId: string, opensAt: Date): Promise<void>;
   /** Whether the event already has history: present players, loots or a painting of the Hall of Fame. */

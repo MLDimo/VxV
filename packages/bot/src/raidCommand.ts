@@ -6,6 +6,7 @@ import {
   type APIChatInputApplicationCommandGuildInteraction,
 } from "discord-api-types/v10";
 import {
+  booleanOption,
   focusedOption,
   integerOption,
   roleOption,
@@ -126,6 +127,11 @@ export const VXV_RAID: Required<SlashCommand> = {
         min_value: 0,
         max_value: MAX_SOFT_RESERVES,
       },
+      {
+        type: ApplicationCommandOptionType.Boolean,
+        name: "salon",
+        description: "Créer un salon raid-JJ-MM pour les membres du rôle, supprimé à la fin du raid",
+      },
     ],
   },
 
@@ -146,6 +152,7 @@ export const VXV_RAID: Required<SlashCommand> = {
         ),
         softReservesPerPlayer: integerOption(interaction, "sr") ?? DEFAULT_SOFT_RESERVES,
         roleId,
+        withChannel: booleanOption(interaction, "salon") ?? false,
       },
       reason,
     );

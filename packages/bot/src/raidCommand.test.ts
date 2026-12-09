@@ -70,6 +70,18 @@ describe("/vxv_raid", () => {
     expect(event?.role).toEqual({ id: raiders, name: "Raideur R1" });
   });
 
+  it("opens the event's own channel for the role when the officer asks for it, mentioned in its message", async () => {
+    const raiders = discord.addRole("Raideur R1");
+    const command = withOptions(slashCommand("vxv_raid", plan, OFFICER), "Role", { role: raiders });
+    await VXV_RAID.run(withOptions(command, "Boolean", { salon: true }), context);
+    const [channel] = discord.channels();
+    expect(channel?.name).toBe("raid-12-12");
+    expect(channel?.permissionOverwrites?.map((overwrite) => overwrite.id)).toEqual([TEST_GUILD_ID, raiders, "bot"]);
+    expect(JSON.stringify(discord.messages()[0]?.body)).toContain(`💬 <#${channel?.id ?? ""}>`);
+    await create(OFFICER, { ...plan, date: `13/12/${NEXT_YEAR}` });
+    expect(discord.channels()).toHaveLength(1);
+  });
+
   it("refuses a role VXV gives, such as a class", async () => {
     const classRole = discord.addRole("Démoniste");
     await expect(create(OFFICER, plan, classRole)).rejects.toThrow(/qui peut s'inscrire/);

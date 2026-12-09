@@ -4,7 +4,8 @@ import { FAKE_DISCORD_PORT } from "./environment";
 
 /**
  * Discord's REST API for the end-to-end tests, in memory. The tests read what the bot did
- * at /state/<Discord user id> (nickname and role names) and /messages (messages published, in order).
+ * at /state/<Discord user id> (nickname and role names), /messages (messages published, in order) and /channels
+ * (channels the bot created and did not delete).
  */
 const API_PREFIX = "/api/v10";
 const discord = createFakeDiscord();
@@ -17,6 +18,10 @@ createServer((request, response) => {
     response.setHeader("Content-Type", "application/json");
     if (path === "/messages") {
       response.end(JSON.stringify(discord.messages()));
+      return;
+    }
+    if (path === "/channels") {
+      response.end(JSON.stringify(discord.channels()));
       return;
     }
     if (path.startsWith("/state/")) {

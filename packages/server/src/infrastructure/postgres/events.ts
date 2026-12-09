@@ -1,5 +1,5 @@
 import type { EventRepository } from "../../application/ports.ts";
-import type { EventKind, GuildEvent, RaidSummary } from "../../domain/events.ts";
+import type { EventChannel, EventKind, GuildEvent, RaidSummary } from "../../domain/events.ts";
 import type { SqlClient } from "../sql.ts";
 import { expectRow } from "./rows.ts";
 import { isUuid } from "./uuid.ts";
@@ -15,16 +15,29 @@ interface EventRow {
   role_id: string | null;
   role_name: string | null;
   discord_message_id: string | null;
+  channel_wanted: boolean;
+  discord_channel_id: string | null;
+  channel_closed_at: Date | null;
 }
 
 const SELECT_EVENTS = `
   select events.id, events.kind, events.title, events.starts_at, events.opens_at, events.soft_reserves_per_player, events.role_id, events.role_name,
-         events.discord_message_id,
+         events.discord_message_id, events.channel_wanted, events.discord_channel_id, events.channel_closed_at,
          coalesce(json_agg(json_build_object('id', raids.id, 'name', raids.name) order by raids.name)
                   filter (where raids.id is not null), '[]') as raids
   from events
   left join event_raids on event_raids.event_id = events.id
   left join raids on raids.id = event_raids.raid_id`;
+
+function toChannel(row: EventRow): EventChannel | undefined {
+  if (!row.channel_wanted) {
+    return undefined;
+  }
+  if (row.channel_closed_at !== null) {
+    return { status: "closed" };
+  }
+  return row.discord_channel_id === null ? { status: "wanted" } : { status: "open", id: row.discord_channel_id };
+}
 
 function toEvent(row: EventRow): GuildEvent {
   return {
@@ -37,6 +50,7 @@ function toEvent(row: EventRow): GuildEvent {
     raids: row.raids,
     role: row.role_id === null || row.role_name === null ? undefined : { id: row.role_id, name: row.role_name },
     discordMessageId: row.discord_message_id ?? undefined,
+    channel: toChannel(row),
   };
 }
 
@@ -45,8 +59,8 @@ export function eventRepository(sql: SqlClient): EventRepository {
     async create(event, createdBy) {
       const rows = await sql.query<{ id: string }>(
         `insert into events (kind, title, starts_at, opens_at, series_id, soft_reserves_per_player, role_id, role_name,
-                             created_by)
-         values ($1, $2, $3, $4, $5, $6, $7, $8, $9) returning id`,
+                             channel_wanted, created_by)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) returning id`,
         [
           event.kind,
           event.title ?? null,
@@ -56,6 +70,7 @@ export function eventRepository(sql: SqlClient): EventRepository {
           event.softReservesPerPlayer,
           event.role?.id ?? null,
           event.role?.name ?? null,
+          event.withChannel ?? false,
           createdBy,
         ],
       );
@@ -74,6 +89,27 @@ export function eventRepository(sql: SqlClient): EventRepository {
 
     async setDiscordMessage(eventId, messageId) {
       await sql.query("update events set discord_message_id = $2 where id = $1", [eventId, messageId]);
+    },
+
+    async setDiscordChannel(eventId, channelId) {
+      await sql.query("update events set discord_channel_id = $2 where id = $1", [eventId, channelId]);
+    },
+
+    async closeChannel(eventId, at) {
+      await sql.query(
+        "update events set discord_channel_id = null, channel_closed_at = $2 where id = $1 and channel_wanted",
+        [eventId, at],
+      );
+    },
+
+    async listChannelsToClose(startedBefore) {
+      const rows = await sql.query<EventRow>(
+        `${SELECT_EVENTS} where events.channel_wanted and events.channel_closed_at is null
+           and events.starts_at <= $1
+         group by events.id order by events.starts_at`,
+        [startedBefore],
+      );
+      return rows.map(toEvent);
     },
 
     async setOpensAt(eventId, opensAt) {

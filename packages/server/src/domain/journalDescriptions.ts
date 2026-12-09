@@ -77,7 +77,8 @@ function describeEvent(event: EventRecord): string {
     parts.push(`${softReserveCount(event.softReservesPerPlayer)} par joueur`);
   }
   const audience = event.audience === undefined ? "" : `. ${event.audience}`;
-  return `${parts.join(", ")}${audience}`;
+  const channel = event.channel === true ? ", avec son salon Discord" : "";
+  return `${parts.join(", ")}${audience}${channel}`;
 }
 
 function describeRaidSeries(series: RaidSeriesRecord): string {

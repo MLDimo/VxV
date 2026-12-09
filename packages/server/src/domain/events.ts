@@ -1,3 +1,4 @@
+import { instantToWallClock } from "./dateTime.ts";
 import type { EventRole } from "./eventRoles.ts";
 import { formatDateTime } from "./labels.ts";
 
@@ -29,6 +30,20 @@ export interface GuildEvent {
   role: EventRole | undefined;
   /** Sign-up message published by the bot on Discord, once it exists. */
   discordMessageId: string | undefined;
+  /** The event's own Discord channel, when the officer asked for one. */
+  channel: EventChannel | undefined;
+}
+
+/**
+ * A raid night's own Discord channel (owner's request of 8 December): asked for at the event's creation, opened with
+ * its Discord message, seen only by the event's role, closed (deleted from Discord) at the end of the raid.
+ */
+export type EventChannel = { status: "wanted" } | { status: "open"; id: string } | { status: "closed" };
+
+/** The name of the event's channel: "raid-DD-MM", its day and month in Paris (Discord drops a "/"). */
+export function eventChannelName(startsAt: Date): string {
+  const [, month = "", day = ""] = instantToWallClock(startsAt).slice(0, "YYYY-MM-DD".length).split("-");
+  return `raid-${day}-${month}`;
 }
 
 /** A raid night as an officer plans it, on the website, with Discord's /vxv_raid or in game. */
@@ -38,6 +53,8 @@ export interface NewRaidEvent {
   softReservesPerPlayer: number;
   /** The Discord role chosen among eventRoleChoices: its holders alone may sign up (@everyone: everybody). */
   roleId: string;
+  /** Whether the night has its own Discord channel (EventChannel); none: without. */
+  withChannel?: boolean;
 }
 
 /** A PvP outing as an officer plans it, on the website or with Discord's /vxv_pvp: its title instead of raids. */

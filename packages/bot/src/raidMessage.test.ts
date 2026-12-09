@@ -41,6 +41,7 @@ function raid(signups: Signup[]): AnnouncedEvent {
       title: undefined,
       role: undefined,
       discordMessageId: undefined,
+      channel: undefined,
     },
     signups,
   };
@@ -72,6 +73,14 @@ describe("raid sign-up message", () => {
     const reserved = raid([]);
     reserved.event.role = { id: "1194373648929263676", name: "Raideur R1" };
     expect(embedOf(reserved).description).toContain("\n👥 Réservé à <@&1194373648929263676>\n");
+  });
+
+  it("mentions the event's own channel once open", () => {
+    const withChannel = raid([]);
+    withChannel.event.channel = { status: "wanted" };
+    expect(embedOf(withChannel).description).not.toContain("💬");
+    withChannel.event.channel = { status: "open", id: "1194373648929263677" };
+    expect(embedOf(withChannel).description).toContain("\n💬 <#1194373648929263677>\n");
   });
 
   it("lists the tanks, then each class, under their spec's icon and number of arrival, then the other answers", () => {

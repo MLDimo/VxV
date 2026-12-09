@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { eventPath, newEventRefusal, newPvpEventRefusal, type NewRaidEvent } from "./events.ts";
+import { eventChannelName, eventPath, newEventRefusal, newPvpEventRefusal, type NewRaidEvent } from "./events.ts";
 
 const now = new Date("2026-12-01T12:00:00Z");
 const raids = new Set(["onyxia", "mont-hyjal"]);
@@ -53,5 +53,10 @@ describe("eventPath", () => {
   it("leads to a raid night's page, or to a PvP outing's under PvP", () => {
     expect(eventPath({ id: "e1", kind: "raid" })).toBe("/evenements/e1");
     expect(eventPath({ id: "e2", kind: "pvp" })).toBe("/pvp/evenements/e2");
+  });
+
+  it("names a raid night's channel after its day and month in Paris", () => {
+    expect(eventChannelName(new Date("2026-12-10T20:00:00Z"))).toBe("raid-10-12");
+    expect(eventChannelName(new Date("2026-12-31T23:30:00Z"))).toBe("raid-01-01");
   });
 });

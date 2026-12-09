@@ -302,6 +302,15 @@ describe("changes made in game", () => {
       expect(text.split("\n")).toContain("C;Ðéjà Vu#9#1;1;Événement du 15/12/2026 21:00 créé et annoncé sur Discord.");
     });
 
+    it("gives the event its own Discord channel when the officer asked for one in game", async () => {
+      await changes.receive(officer, [creation("Ðéjà Vu#9#4", "Ðéjà Vu", { channel: true })]);
+      await changes.receive(officer, [creation("Ðéjà Vu#9#5", "Ðéjà Vu", { date: "16/12" })]);
+      const created = await sql.query<{ channel_wanted: boolean }>(
+        "select channel_wanted from events where starts_at >= '2026-12-15T20:00:00Z' order by starts_at",
+      );
+      expect(created.map((event) => event.channel_wanted)).toEqual([true, false]);
+    });
+
     it("reserves the event to the role the officer chose", async () => {
       await changes.receive(officer, [creation("Ðéjà Vu#9#3", "Ðéjà Vu", { roleId: raiders })]);
       const created = await sql.query<{ role_name: string }>("select role_name from events where role_id = $1", [

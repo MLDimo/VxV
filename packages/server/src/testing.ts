@@ -27,6 +27,9 @@ export async function createTestDatabase(): Promise<{ database: PGliteInterface;
 
 export {
   createFakeDiscord,
+  FAKE_BOT_ID,
+  FAKE_CATEGORY_ID,
+  type FakeChannel,
   type FakeDiscord,
   type FakeDiscordReply,
   type FakeMessage,

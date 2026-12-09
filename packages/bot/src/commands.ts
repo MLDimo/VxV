@@ -56,6 +56,12 @@ export function integerOption(interaction: CommandInteraction, name: string): nu
     : undefined;
 }
 
+/** Value of a true-or-false option of the command, undefined when absent. */
+export function booleanOption(interaction: CommandInteraction, name: string): boolean | undefined {
+  const option = optionNamed(interaction, name);
+  return option?.type === ApplicationCommandOptionType.Boolean ? option.value : undefined;
+}
+
 /** Id of the Discord role picked for a role option of the command, empty when absent. */
 export function roleOption(interaction: CommandInteraction, name: string): string {
   const option = optionNamed(interaction, name);

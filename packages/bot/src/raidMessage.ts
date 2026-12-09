@@ -106,6 +106,7 @@ function eventEmbed({ event, signups }: AnnouncedEvent, url: string, icons: bool
         : []),
       // The role mentioned: Discord shows its name and colour, and a mention in an embed notifies nobody.
       `👥 ${eventAudience(event.role && { ...event.role, name: `<@&${event.role.id}>` })}`,
+      ...(event.channel?.status === "open" ? [`💬 <#${event.channel.id}>`] : []),
       SIGNUP_ROLES.map((role) => `${emoji(ROLE_EMOJIS[role])} ${String(byRole[role])}`).join(" · "),
     ].join("\n"),
     color: EMBED_COLORS[event.kind],

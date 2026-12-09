@@ -195,11 +195,11 @@ test("an officer opens a bet in game: the website opens it and announces it", as
   await expect(page.getByText("Qui tombe le premier ?").first()).toBeVisible();
 });
 
-test("the recap of the raids over is published every day", async ({ request }) => {
+test("the recap of the raids over is published every day, and their channels deleted", async ({ request }) => {
   expect((await request.get("/api/cron/recaps")).status()).toBe(401);
   const authorization = { authorization: `Bearer ${WEB_ENVIRONMENT.CRON_SECRET}` };
   const response = await request.get("/api/cron/recaps", { headers: authorization });
-  expect(await response.json()).toEqual({ published: 0 });
+  expect(await response.json()).toEqual({ published: 0, closed: 0 });
 });
 
 test("a visitor signs in first, then comes back to the link", async ({ page }) => {
