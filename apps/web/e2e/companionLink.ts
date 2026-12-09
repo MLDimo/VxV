@@ -31,6 +31,8 @@ export async function linkCompanion(
   await page.goto(linkPage(challenge));
   await page.getByRole("button", { name: "Relier le compagnon" }).click();
   await expect.poll(() => code).not.toBe("");
+  // The browser lands on the companion's page before the test goes on: a navigation of the test would cut it.
+  await page.waitForURL(`http://127.0.0.1:${String(PORT)}/**`);
   const exchange = await request.post("/api/compagnon/jeton", { data: { code, verifier } });
   return ((await exchange.json()) as { token: string }).token;
 }
