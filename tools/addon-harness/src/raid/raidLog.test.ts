@@ -1,6 +1,6 @@
 import { parseRaidLog } from "@vxv/server/domain/raidLog";
 import { describe, expect, it } from "vitest";
-import { startRaid, websiteText } from "./fixtures.ts";
+import { DURING_THE_NIGHT, startRaid, websiteText } from "./fixtures.ts";
 import { killAndOpen, link, LINKS, OFFICER, raidWithData, settle, type Guild } from "./raidGroup.ts";
 
 const LOG = `
@@ -288,6 +288,25 @@ describe("record of the raid", () => {
     const { raid, client, errors } = startRaid();
     client('Fire("ENCOUNTER_START", 1084, "Onyxia", 9, 40) Fire("ENCOUNTER_END", 1084, "Onyxia", 9, 40, 1)');
     expect(raid.run(LOG)).toBeUndefined();
+    expect(errors()).toEqual([]);
+  });
+
+  it("records only during the raid night, in a raid group: a boss killed before it or in a party stays out", () => {
+    const { raid, client, importText, errors } = startRaid();
+    importText(websiteText());
+    const onyxia = 'Fire("ENCOUNTER_START", 1084, "Onyxia", 9, 40) Fire("ENCOUNTER_END", 1084, "Onyxia", 9, 40, 1)';
+    // An empty Lua table comes back as an object.
+    const kills = () => Object.values((raid.run(LOG) as { kills: Record<string, string> } | undefined)?.kills ?? {});
+
+    // At noon, eight hours before the night, in a raid group: a raid of another evening.
+    client(`Group.members = { "Thom Leboss" } Group.raid = true ${onyxia}`);
+    expect(kills()).toEqual([]);
+    // During the night, in a party: a dungeon.
+    client(`Group.raid = false ${DURING_THE_NIGHT} ${onyxia}`);
+    expect(kills()).toEqual([]);
+    // During the night, in the raid group.
+    client(`Group.raid = true ${onyxia}`);
+    expect(kills()).toEqual(["1084 Onyxia"]);
     expect(errors()).toEqual([]);
   });
 

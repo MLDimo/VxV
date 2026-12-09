@@ -41,6 +41,9 @@ const reserver = (characterId: string, characterName: string, characterClass: st
   bonus,
 });
 
+/** Lua: the client's wall clock half an hour into the tests' raid night, when its log records. */
+export const DURING_THE_NIGHT = `Clock.epoch = ${String(Date.UTC(2026, 11, 10, 20, 30) / 1000)} - Clock.now`;
+
 /** An Onyxia night as the website knows it: Ðéjà Vu is an officer, Ciel Gris comes with a reroll. */
 export const ONYXIA_NIGHT: AddonEventFacts = {
   event: {

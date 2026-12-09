@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { startCore } from "../core.ts";
-import { websiteText } from "../raid/fixtures.ts";
+import { DURING_THE_NIGHT, websiteText } from "../raid/fixtures.ts";
 import { companionFiles } from "./fixtures.ts";
 
 const BUNDLES = ["Raid", "Sync"];
@@ -63,15 +63,15 @@ describe("what the companion takes to the website (VXV_SyncDB)", () => {
   });
 
   it("hands each raid's log over as the website imports it, from the first kill", () => {
-    // Alone, out of any group: nobody is counted present.
+    // During the night, in a raid group of one: nobody else is counted present.
     const { client } = startWithCompanion();
-    client('Fire("ENCOUNTER_START", 1084, "Onyxia", 9, 40)');
+    client(`Group.raid = true ${DURING_THE_NIGHT} Fire("ENCOUNTER_START", 1084, "Onyxia", 9, 40)`);
     expect(client("return VXV_SyncDB.raidLogs.e1")).toBeUndefined();
     client('AdvanceTime(120) Fire("ENCOUNTER_END", 1084, "Onyxia", 9, 40, 1)');
     expect(String(client("return VXV_SyncDB.raidLogs.e1")).split("\n")).toEqual([
       "VXV-LOG-3",
-      "R;e1;1796904000;1796904120",
-      "K;1084;1796904120",
+      "R;e1;1796934600;1796934720",
+      "K;1084;1796934720",
     ]);
   });
 

@@ -17,6 +17,9 @@ local HEADER = "VXV-LOG-3"
 local DEATH_CHECK_SECONDS = 1
 -- Older raids are forgotten: the website keeps them all.
 local MAX_LOGS = 20
+-- A raid night records from an hour before its start to six hours after (the website lists it that long).
+local RECORD_BEFORE_START_SECONDS = 60 * 60
+local RECORD_AFTER_START_SECONDS = 6 * 60 * 60
 
 local saved
 local inEncounter = false
@@ -80,6 +83,17 @@ function RaidLog.Current()
     return log
 end
 
+--- The current event's log while its raid night is on: in a raid group, around its start. The bosses killed elsewhere
+--- (a dungeon, another raid on another day) stay out of it. Nil otherwise.
+function RaidLog.Recording()
+    local event, now = RaidData.Current(), time()
+    if event == nil or not IsInRaid() or now < event.startsAt - RECORD_BEFORE_START_SECONDS
+        or now > event.startsAt + RECORD_AFTER_START_SECONDS then
+        return nil
+    end
+    return RaidLog.Current()
+end
+
 local function changed(log)
     upload(log)
     VXV.Emit("raid.log")
@@ -89,7 +103,7 @@ local function checkDeaths()
     if not inEncounter then
         return
     end
-    local log = RaidLog.Current()
+    local log = RaidLog.Recording()
     for _, member in ipairs(Group.Members()) do
         local dead = UnitIsDeadOrGhost(member.unit) == true
         if dead and not deadNow[member.name] and log ~= nil then
@@ -102,7 +116,7 @@ local function checkDeaths()
 end
 
 VXV.OnEvent("ENCOUNTER_START", function()
-    local log = RaidLog.Current()
+    local log = RaidLog.Recording()
     if log ~= nil and log.startedAt == nil then
         log.startedAt = time()
     end
@@ -115,7 +129,7 @@ end)
 
 VXV.OnEvent("ENCOUNTER_END", function(encounterId, boss, _, _, success)
     inEncounter = false
-    local log = RaidLog.Current()
+    local log = RaidLog.Recording()
     if log == nil or not (success == 1 or success == true) or VXV.IsSecret(boss) then
         return
     end
@@ -130,7 +144,7 @@ end)
 
 --- Kills heard from the group (KillSharing.lua): those the current event's log misses, by encounter, in kill order.
 function RaidLog.AddKills(eventId, kills)
-    local log = RaidLog.Current()
+    local log = RaidLog.Recording()
     if log == nil or log.eventId ~= eventId then
         return
     end
@@ -186,7 +200,7 @@ end
 
 --- The master looter's give, captured whether made from the panel or from the game's own menu.
 local function onGive(slot, candidateIndex)
-    local drop, log = BossLoot.Current(), RaidLog.Current()
+    local drop, log = BossLoot.Current(), RaidLog.Recording()
     local ok, winner = VXV.Compat.GetMasterLootCandidate(slot, candidateIndex)
     if drop == nil or log == nil or not ok or type(winner) ~= "string" then
         return

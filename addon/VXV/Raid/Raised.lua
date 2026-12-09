@@ -20,7 +20,7 @@ local function backAlive()
     local accepted = offeredAt ~= nil and GetTime() - offeredAt <= OFFER_SECONDS
     -- The offer is used up: accepted, or gone with the corpse when the player released.
     offeredAt = nil
-    local log = RaidLog.Current()
+    local log = RaidLog.Recording()
     if accepted and not UnitIsDeadOrGhost("player") and log ~= nil and IsInGroup() then
         VXV.Broadcast(RAISED, { eventId = log.eventId }, Group.Channel())
     end
