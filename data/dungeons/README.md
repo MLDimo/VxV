@@ -33,4 +33,4 @@ Les 26 donjons et ailes de Classic et les 9 nouveaux donjons de Forever, lus le 
 `DungeonEncounter` du client (1.60.1.71309), déchiffrées avec les clés de son cache pour les nouveaux donjons. Le
 dernier boss est celui du bout du donjon, pas toujours le dernier du journal des rencontres (boss rares, boss
 invoqués). À confirmer en jeu (`docs/tests-en-jeu.md`) : le Temple englouti, refait par Forever, dont l'ordre du journal
-n'est plus celui de Classic, et le nom de La Cité engloutie (carte encore chiffrée).
+n'est plus celui de Classic.
