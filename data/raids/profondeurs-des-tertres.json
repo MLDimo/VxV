@@ -1,4 +1,128 @@
 {
   "name": "Profondeurs des tertres",
-  "bosses": []
+  "instanceId": 3052,
+  "bosses": [
+    {
+      "encounterId": 3491,
+      "name": "Yéti",
+      "loot": [
+        {
+          "itemId": 278666,
+          "name": "Crystalstring Hornbow"
+        },
+        {
+          "itemId": 18204,
+          "name": "Fourrure d'Eskhandar"
+        },
+        {
+          "itemId": 278616,
+          "name": "Winterhide Cinch"
+        },
+        {
+          "itemId": 278611,
+          "name": "Legguards of Bitter Cold"
+        },
+        {
+          "itemId": 278656,
+          "name": "Snowrunners"
+        },
+        {
+          "itemId": 278657,
+          "name": "Deepwell Armguards"
+        }
+      ]
+    },
+    {
+      "encounterId": 3483,
+      "name": "Puits du chagrin",
+      "loot": [
+        {
+          "itemId": 278931,
+          "name": "Breastplate of the Drowned Moon"
+        }
+      ]
+    },
+    {
+      "encounterId": 3484,
+      "name": "Améthrax",
+      "loot": [
+        {
+          "itemId": 278921,
+          "name": "Ring of Violet Diamonds"
+        },
+        {
+          "itemId": 278662,
+          "name": "Garb of Endless Gleam"
+        }
+      ]
+    },
+    {
+      "encounterId": 3489,
+      "name": "Khalith la Tisseffroi",
+      "loot": [
+        {
+          "itemId": 278934,
+          "name": "Dreadspun Legwraps"
+        },
+        {
+          "itemId": 278938,
+          "name": "Venomclasp Gauntlets"
+        },
+        {
+          "itemId": 279496,
+          "name": "Broodweaver's Sabatons"
+        }
+      ]
+    },
+    {
+      "encounterId": 3486,
+      "name": "Chaman furbolg",
+      "loot": [
+        {
+          "itemId": 278669,
+          "name": "Blackmaw Chopper"
+        },
+        {
+          "itemId": 278668,
+          "name": "The Tangleclaw"
+        },
+        {
+          "itemId": 278963,
+          "name": "Totem of Elders"
+        },
+        {
+          "itemId": 278962,
+          "name": "Omenfur Pelt"
+        },
+        {
+          "itemId": 278947,
+          "name": "Hands of the Ancestors"
+        },
+        {
+          "itemId": 278961,
+          "name": "Earthshaker Sabatons"
+        }
+      ]
+    },
+    {
+      "encounterId": 3485,
+      "name": "Tourment des Sayaads",
+      "loot": []
+    },
+    {
+      "encounterId": 3487,
+      "name": "Del'lynar Chantebois",
+      "loot": []
+    },
+    {
+      "encounterId": 3490,
+      "name": "La gardienne déchue",
+      "loot": []
+    },
+    {
+      "encounterId": 3488,
+      "name": "Umbrinoth",
+      "loot": []
+    }
+  ]
 }
