@@ -10,7 +10,10 @@ interface LootRow {
   starts_at: Date;
   raids: string[];
   boss_name: string;
+  item_id: number;
   item_name: string;
+  icon: string | null;
+  quality: number | null;
   winner_name: string;
   winner_class: string;
   looted_at: Date;
@@ -31,7 +34,7 @@ const SELECT_LOOTS = `
   select loots.id::text as id, loots.event_id, events.starts_at,
          array(select raids.name from event_raids join raids on raids.id = event_raids.raid_id
                where event_raids.event_id = loots.event_id order by raids.name) as raids,
-         bosses.name as boss_name, items.name as item_name,
+         bosses.name as boss_name, items.id as item_id, items.name as item_name, items.icon, items.quality,
          winner.first_name || ' ' || winner.last_name as winner_name, winner.class as winner_class,
          loots.looted_at, loots.method,
          array(select characters.first_name || ' ' || characters.last_name from soft_reserves
@@ -51,7 +54,9 @@ function toRecord(row: LootRow): LootRecord {
     eventStartsAt: row.starts_at,
     raids: row.raids,
     bossName: row.boss_name,
+    itemId: row.item_id,
     itemName: row.item_name,
+    itemLook: { icon: row.icon ?? undefined, quality: row.quality ?? undefined },
     winnerName: row.winner_name,
     winnerClass: row.winner_class,
     lootedAt: row.looted_at,

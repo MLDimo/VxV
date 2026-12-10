@@ -71,15 +71,26 @@ export const COLORS = {
   "banner-ink": "#120A1C",
   "banner-title": "#5A0F3A",
   "avatar-ground": "#141828",
-  // Hall of Fame (mockup HallOfFame, 15 October): the paintings' qualities, their brass plaques, their frames' wood
+  // The game's item qualities, from poor to heirloom: an item's name, and the Hall of Fame's paintings (mockup
+  // HallOfFame, 15 October), their brass plaques, their frames' wood
+  "quality-poor": "#9D9D9D",
+  "quality-common": "#FFFFFF",
+  "quality-uncommon": "#1EFF00",
   "quality-rare": "#0070DD",
   "quality-epic": "#A335EE",
   "quality-legendary": "#FF8000",
+  "quality-artifact": "#E6CC80",
+  "quality-heirloom": "#00CCFF",
   brass: "#B8862F",
   "brass-shade": "#7A5418",
   "brass-ink": "#1E1004",
   "frame-wood": "#6B4423",
   "frame-wood-light": "#A0742C",
+  // An item's tooltip on the website, as the game draws it: its ground, its edge and its yellow lines (its green and
+  // grey ones are those of the uncommon and poor qualities)
+  "tooltip-ground": "rgba(4, 6, 22, 0.95)",
+  "tooltip-edge": "#7C7C8C",
+  "tooltip-yellow": "#FFD100",
 } as const;
 
 export type ColorToken = keyof typeof COLORS;

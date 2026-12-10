@@ -7,6 +7,7 @@ import { overrideSoftReserves } from "@/app/actions/softReserves";
 import { ActionMessages } from "./ActionMessages";
 import { IDLE } from "./actionState";
 import { Options, ReasonField } from "./Field";
+import { ItemName } from "./ItemName";
 
 interface SignedUpCharacter {
   characterId: string;
@@ -65,7 +66,7 @@ export function SoftReserveOverrideForm({
                   value={item.itemId}
                   defaultChecked={item.reservedBy.some((reserver) => reserver.characterId === characterId)}
                 />
-                {item.name}
+                <ItemName itemId={item.itemId} name={item.name} look={item.look} />
               </label>
             ))}
         </div>

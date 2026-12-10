@@ -3,9 +3,32 @@ import { z } from "zod";
 const positiveId = z.number().int().positive();
 const label = z.string().trim().min(1);
 
+/** How the game colours a line of an item's tooltip: white unless said otherwise. */
+export const TOOLTIP_TONES = ["yellow", "green", "grey"] as const;
+
+const tooltipLineSchema = z.strictObject({
+  text: label,
+  /** Shown on the right of the same line, as the game does for a slot and its armour type. */
+  right: label.optional(),
+  tone: z.enum(TOOLTIP_TONES).optional(),
+});
+
+/** The game's item qualities, from poor (0) to heirloom (7). */
+const MAX_QUALITY = 7;
+
+/**
+ * An item, with what the website shows of it as the game does once known: its icon (file name of the game's icon, as
+ * Wowhead names it), its quality and the lines of its tooltip under its name.
+ */
 const itemSchema = z.strictObject({
   itemId: positiveId,
   name: label,
+  icon: z
+    .string()
+    .regex(/^[a-z0-9_]+$/)
+    .optional(),
+  quality: z.number().int().min(0).max(MAX_QUALITY).optional(),
+  tooltip: z.array(tooltipLineSchema).optional(),
 });
 
 const bossSchema = z.strictObject({
@@ -26,6 +49,7 @@ export const raidFileSchema = z.strictObject({
 });
 
 export type Item = z.infer<typeof itemSchema>;
+export type TooltipLine = z.infer<typeof tooltipLineSchema>;
 export type Boss = z.infer<typeof bossSchema>;
 export type RaidFile = z.infer<typeof raidFileSchema>;
 

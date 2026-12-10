@@ -9,6 +9,7 @@ import { setMySoftReserves } from "@/app/actions/softReserves";
 import { ActionMessages } from "./ActionMessages";
 import { IDLE } from "./actionState";
 import { CharacterName } from "./CharacterName";
+import { ItemName } from "./ItemName";
 import { groupByBoss } from "./softReserveGroups";
 
 /**
@@ -99,9 +100,12 @@ export function SoftReserveBoardForm({
                           onChange={(event) => toggle(item.itemId, event.target.checked)}
                         />
                       )}
-                      <span className={item.excluded || unfit ? "text-muted line-through" : "text-epic"}>
-                        {item.name}
-                      </span>
+                      <ItemName
+                        itemId={item.itemId}
+                        name={item.name}
+                        look={item.look}
+                        className={item.excluded || unfit ? "text-muted line-through" : ""}
+                      />
                     </label>
                     {item.excluded && <span className="text-xs text-gold">exclu par les officiers</span>}
                     {unfit && <span className="text-xs text-muted">ne s&apos;équipe pas avec ta classe</span>}

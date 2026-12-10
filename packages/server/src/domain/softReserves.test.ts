@@ -19,6 +19,7 @@ const lootItem = (itemId: number, name: string, kind?: LootItem["kind"]): LootIt
   raidName: "Thanes",
   bossName: "Durgen",
   kind,
+  look: { icon: undefined, quality: undefined },
 });
 const context = {
   allowance: 2,
@@ -67,8 +68,22 @@ const MISSED: PastEventForItem = { dropsItem: true, present: true, reserved: tru
 
 describe("buildBoard", () => {
   const loot: LootItem[] = [
-    { itemId: 1, name: "Croc de Magmatus", raidName: "Thanes", bossName: "Infurnus", kind: undefined },
-    { itemId: 2, name: "Brassards brindecieux", raidName: "Thanes", bossName: "Faldrim", kind: undefined },
+    {
+      itemId: 1,
+      name: "Croc de Magmatus",
+      raidName: "Thanes",
+      bossName: "Infurnus",
+      kind: undefined,
+      look: { icon: undefined, quality: undefined },
+    },
+    {
+      itemId: 2,
+      name: "Brassards brindecieux",
+      raidName: "Thanes",
+      bossName: "Faldrim",
+      kind: undefined,
+      look: { icon: undefined, quality: undefined },
+    },
   ];
   const reserve = (itemId: number, characterId: string, characterName: string): SoftReserve => ({
     itemId,

@@ -69,6 +69,31 @@ describe("renderSeedSql applied to a migrated database", () => {
     });
   });
 
+  it("keeps an item's icon, quality and tooltip, apostrophes included, and nothing for an item without them", async () => {
+    const tooltip = [
+      { text: "Lié quand ramassé" },
+      { text: "Deux mains", right: "Armes d'hast" },
+      { text: "Équipé : Augmente la puissance d'attaque de 20.", tone: "green" as const },
+    ];
+    const head: Raid = {
+      ...onyxia,
+      bosses: [
+        {
+          encounterId: 1084,
+          name: "Onyxia",
+          loot: [{ itemId: 18423, name: "Tête d'Onyxia", icon: "inv_misc_head_dragon_01", quality: 4, tooltip }],
+        },
+      ],
+    };
+    await sync([head, salleDesThanes]);
+    expect(
+      await select("select id, icon, quality, tooltip from items where id in (18423, 271095) order by id"),
+    ).toEqual([
+      { id: 18423, icon: "inv_misc_head_dragon_01", quality: 4, tooltip },
+      { id: 271095, icon: null, quality: null, tooltip: null },
+    ]);
+  });
+
   it("can run twice with the same result", async () => {
     await sync([onyxia, salleDesThanes]);
     const first = await snapshot();

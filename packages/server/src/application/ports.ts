@@ -9,6 +9,7 @@ import type { EventKind, GuildEvent, PlannedEvent, RaidSummary } from "../domain
 import type { GameChangeOutcome } from "../domain/gameChanges.ts";
 import type { LootMethod, LootRecord } from "../domain/history.ts";
 import type { ItemKindReading } from "../domain/itemKinds.ts";
+import type { ItemTooltip } from "../domain/itemLooks.ts";
 import type { JournalEntry, NewJournalEntry } from "../domain/journal.ts";
 import type {
   ExploitImage,
@@ -218,6 +219,8 @@ export interface SchedulerRepository {
 export interface ItemRepository {
   /** Keeps the kinds of the known items not read yet; returns how many were new. */
   saveKinds(readings: readonly ItemKindReading[]): Promise<number>;
+  /** An item's tooltip as the raid files give it; undefined for an item the raids do not drop. */
+  tooltip(itemId: number): Promise<ItemTooltip | undefined>;
 }
 
 export interface BossLootRepository {

@@ -10,6 +10,8 @@ interface LootRow {
   item_class: number | null;
   item_subclass: number | null;
   equip_slot: string | null;
+  icon: string | null;
+  quality: number | null;
 }
 
 export function bossLootRepository(sql: SqlClient): BossLootRepository {
@@ -17,9 +19,10 @@ export function bossLootRepository(sql: SqlClient): BossLootRepository {
     async listForRaids(raidIds) {
       // An item dropped by several bosses is listed once, under its first boss.
       const rows = await sql.query<LootRow>(
-        `select item_id, name, raid_name, boss_name, item_class, item_subclass, equip_slot from (
+        `select item_id, name, raid_name, boss_name, item_class, item_subclass, equip_slot, icon, quality from (
            select distinct on (items.id) items.id as item_id, items.name, raids.name as raid_name,
-                  bosses.name as boss_name, bosses.position, items.item_class, items.item_subclass, items.equip_slot
+                  bosses.name as boss_name, bosses.position, items.item_class, items.item_subclass, items.equip_slot,
+                  items.icon, items.quality
            from boss_loot
            join bosses on bosses.encounter_id = boss_loot.encounter_id
            join raids on raids.id = bosses.raid_id
@@ -39,6 +42,7 @@ export function bossLootRepository(sql: SqlClient): BossLootRepository {
           row.item_class === null || row.item_subclass === null
             ? undefined
             : { itemClass: row.item_class, itemSubclass: row.item_subclass, equipSlot: row.equip_slot ?? "" },
+        look: { icon: row.icon ?? undefined, quality: row.quality ?? undefined },
       }));
     },
   };

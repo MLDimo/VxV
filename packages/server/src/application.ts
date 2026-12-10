@@ -128,6 +128,7 @@ export function createApplication({
   const artisans = createArtisans({ unitOfWork });
   const deathrolls = createDeathrolls({ unitOfWork, clock, announcer: deathrollAnnouncer });
   const chifoumis = createChifoumis({ unitOfWork, clock });
+  const items = createItems({ unitOfWork });
   return {
     auth: createAuth({ unitOfWork, clock, discordRoles }),
     companion: createCompanion({ unitOfWork, clock, discordRoles, guild }),
@@ -142,10 +143,11 @@ export function createApplication({
       deathrolls,
       chifoumis,
       bossFights: createBossFights({ unitOfWork, clock }),
-      items: createItems({ unitOfWork }),
+      items,
     }),
     roster,
     characters,
+    items,
     discordProfiles: createDiscordProfiles({ unitOfWork, guild }),
     raidAnnouncements,
     eventChannels: channels,

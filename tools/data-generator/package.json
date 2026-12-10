@@ -1,13 +1,14 @@
 {
   "name": "@vxv/data-generator",
   "private": true,
-  "description": "Generates the addon data packs and the database sync script from data/raids.",
+  "description": "Generates the addon data packs and the database sync script from data/raids, and fetches the items' icons and tooltips.",
   "type": "module",
   "exports": {
     "./seedSql": "./src/seedSql.ts"
   },
   "scripts": {
     "generate": "tsx src/cli.ts",
+    "fetch-items": "tsx src/fetchItems.ts",
     "typecheck": "tsc --noEmit -p .",
     "test": "vitest run --maxWorkers=2 --hookTimeout=30000 --testTimeout=30000"
   },

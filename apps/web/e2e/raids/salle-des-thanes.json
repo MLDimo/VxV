@@ -10,7 +10,19 @@
     {
       "encounterId": 3495,
       "name": "Infurnus",
-      "loot": [{ "itemId": 271095, "name": "Croc de Magmatus" }]
+      "loot": [
+        {
+          "itemId": 271095,
+          "name": "Croc de Magmatus",
+          "icon": "inv_axe_09",
+          "quality": 4,
+          "tooltip": [
+            { "text": "Lié quand ramassé" },
+            { "text": "À une main", "right": "Hache" },
+            { "text": "Équipé : Augmente la puissance d'attaque de 20.", "tone": "green" }
+          ]
+        }
+      ]
     },
     {
       "encounterId": 3494,

@@ -1,3 +1,5 @@
+import type { ItemLook } from "./itemLooks.ts";
+
 /** How an item was given: soft reserve, soft reserve with its bonus, free roll or loot council. */
 export const LOOT_METHODS = ["soft_reserve", "soft_reserve_plus", "free_roll", "loot_council"] as const;
 
@@ -13,7 +15,9 @@ export interface LootRecord {
   eventStartsAt: Date;
   raids: string[];
   bossName: string;
+  itemId: number;
   itemName: string;
+  itemLook: ItemLook;
   winnerName: string;
   winnerClass: string;
   lootedAt: Date;
