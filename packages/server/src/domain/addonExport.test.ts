@@ -36,6 +36,7 @@ function item(itemId: number, name: string, extra: Partial<BoardItem> = {}): Boa
     raidName: "Onyxia",
     bossName: "Onyxia",
     kind: undefined,
+    look: { icon: undefined, quality: undefined },
     reservedBy: [],
     alreadyOwnedBy: 0,
     excluded: false,

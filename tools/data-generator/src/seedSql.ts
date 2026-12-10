@@ -14,6 +14,11 @@ function integer(value: number): string {
   return String(value);
 }
 
+/** A value that may be missing from the raid files: null then. */
+function optional<T>(value: T | undefined, render: (value: T) => string): string {
+  return value === undefined ? "null" : render(value);
+}
+
 function rows(values: readonly string[][]): string {
   return values.map((row) => `(${row.join(", ")})`).join(",\n  ");
 }
@@ -26,24 +31,27 @@ function insert(into: string, values: readonly string[][], conflict: string): st
 function syncStatements(raids: readonly Raid[]): string[] {
   const raidIds = raids.map((raid) => text(raid.id)).join(", ");
   const bosses = raids.flatMap((raid) => raid.bosses.map((boss, index) => ({ raid, boss, position: index + 1 })));
-  const items = new Map(bosses.flatMap(({ boss }) => boss.loot.map((item) => [item.itemId, item.name] as const)));
+  const items = new Map(bosses.flatMap(({ boss }) => boss.loot.map((item) => [item.itemId, item] as const)));
   const loot = bosses.flatMap(({ boss }) => boss.loot.map((item) => [integer(boss.encounterId), integer(item.itemId)]));
   const kept = bosses.map(({ boss }) => integer(boss.encounterId));
 
   return [
     ...insert(
       "raids (id, name, instance_id)",
-      raids.map((raid) => [
-        text(raid.id),
-        text(raid.name),
-        raid.instanceId === undefined ? "null" : integer(raid.instanceId),
-      ]),
+      raids.map((raid) => [text(raid.id), text(raid.name), optional(raid.instanceId, integer)]),
       "\non conflict (id) do update set name = excluded.name, instance_id = excluded.instance_id",
     ),
     ...insert(
-      "items (id, name)",
-      [...items].map(([id, name]) => [integer(id), text(name)]),
-      "\non conflict (id) do update set name = excluded.name",
+      "items (id, name, icon, quality, tooltip)",
+      [...items.values()].map((item) => [
+        integer(item.itemId),
+        text(item.name),
+        optional(item.icon, text),
+        optional(item.quality, integer),
+        optional(item.tooltip, (lines) => `${text(JSON.stringify(lines))}::jsonb`),
+      ]),
+      "\non conflict (id) do update set name = excluded.name, icon = excluded.icon, quality = excluded.quality," +
+        " tooltip = excluded.tooltip",
     ),
     `delete from bosses where raid_id in (${raidIds})${kept.length === 0 ? "" : ` and encounter_id not in (${kept.join(", ")})`};`,
     ...insert(

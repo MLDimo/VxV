@@ -8,6 +8,7 @@ import {
 } from "@vxv/server";
 import Link from "next/link";
 import { CharacterName } from "@/components/CharacterName";
+import { ItemName } from "@/components/ItemName";
 import { LootCorrectionForm } from "@/components/LootCorrectionForm";
 import { RaidNav } from "@/components/RaidNav";
 import { ScreenHeader } from "@/components/ScreenHeader";
@@ -115,7 +116,9 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
               {event.loots.map((loot) => (
                 <li key={`${loot.itemName}-${loot.lootedAt.toISOString()}`} className="px-4 py-2">
                   <p className="flex flex-wrap items-center gap-3">
-                    <span className="font-semibold text-epic">{loot.itemName}</span>
+                    <span className="font-semibold">
+                      <ItemName itemId={loot.itemId} name={loot.itemName} look={loot.itemLook} />
+                    </span>
                     <span className="text-sm text-muted">{loot.bossName}</span>
                     <span className="text-sm">
                       reçu par <CharacterName name={loot.winnerName} characterClass={loot.winnerClass} />

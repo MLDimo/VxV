@@ -45,6 +45,20 @@ test.describe.serial("soft reserves", () => {
     }
   });
 
+  test("an item shows its icon and, on hover, its tooltip as the game draws it", async ({ page, context }) => {
+    await signInAs(context, "member");
+    await page.goto(eventPage());
+    const item = itemRow(page, "Croc de Magmatus").getByText("Croc de Magmatus", { exact: true });
+    await expect(itemRow(page, "Croc de Magmatus").locator('img[src="/images/objets/inv_axe_09.jpg"]')).toBeVisible();
+    await item.hover();
+    const tooltip = page.getByRole("tooltip");
+    await expect(tooltip).toContainText("Croc de Magmatus");
+    await expect(tooltip).toContainText("Hache");
+    await expect(tooltip).toContainText("Équipé : Augmente la puissance d'attaque de 20.");
+    await page.mouse.move(0, 0);
+    await expect(tooltip).toHaveCount(0);
+  });
+
   test("a member who is not signed up sees the reserves but cannot reserve", async ({ page, context }) => {
     await signInAs(context, "member");
     await page.goto(eventPage());

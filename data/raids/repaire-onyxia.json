@@ -8,67 +8,711 @@
       "loot": [
         {
           "itemId": 228166,
-          "name": "Clé du royaume"
+          "name": "Clé du royaume",
+          "icon": "inv_misc_key_15",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Deux mains",
+              "right": "Bâton"
+            },
+            {
+              "text": "Dégâts : 120 - 181",
+              "right": "Vitesse 3.30"
+            },
+            {
+              "text": "(45.61 dégâts par seconde)"
+            },
+            {
+              "text": "+27 Endurance"
+            },
+            {
+              "text": "+20 Intelligence"
+            },
+            {
+              "text": "+17 Esprit"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 94 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : vos sorts pénètrent 5 de la résistance magique.",
+              "tone": "green"
+            },
+            {
+              "text": "Utilise: Ouvre une serrure difficile. (2 Jours Recharge)",
+              "tone": "green"
+            },
+            {
+              "text": "\"[Lady Prestor made good use of this.]\"",
+              "tone": "yellow"
+            },
+            {
+              "text": "Prix de vente : 10 po 18 pa 71 pc"
+            }
+          ]
         },
         {
           "itemId": 17075,
-          "name": "Vis'kag le Saigneur"
+          "name": "Vis'kag le Saigneur",
+          "icon": "inv_sword_18",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Unique - Équipé"
+            },
+            {
+              "text": "À une main",
+              "right": "Epée"
+            },
+            {
+              "text": "Dégâts : 86 - 160",
+              "right": "Vitesse 2.60"
+            },
+            {
+              "text": "(47.31 dégâts par seconde)"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Chances quand vous touchez : Assène une blessure fatale qui inflige 197 à 275 points de dégâts physiques. Inflige 75 % de dégâts supplémentaires aux cibles ayant moins de 25 % de leurs points de vie.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 8 po 46 pa 46 pc"
+            }
+          ]
         },
         {
           "itemId": 17068,
-          "name": "Porte-mort"
+          "name": "Porte-mort",
+          "icon": "inv_axe_09",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "À une main",
+              "right": "Hache"
+            },
+            {
+              "text": "Dégâts : 96 - 178",
+              "right": "Vitesse 2.90"
+            },
+            {
+              "text": "(47.24 dégâts par seconde)"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Chances quand vous touchez : Lance un éclair de l’ombre sur l’adversaire et lui inflige 105 à 175 points de dégâts d’ombre.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 8 po 46 pa 46 pc"
+            }
+          ]
         },
         {
           "itemId": 278551,
-          "name": "Appel de la matrone"
+          "name": "Appel de la matrone",
+          "icon": "inv_mace_08",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Main droite",
+              "right": "Masse"
+            },
+            {
+              "text": "Dégâts : 50 - 94",
+              "right": "Vitesse 2.30"
+            },
+            {
+              "text": "(31.30 dégâts par seconde)"
+            },
+            {
+              "text": "+11 Endurance"
+            },
+            {
+              "text": "+10 Esprit"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente les soins d’un maximum de 176 et les dégâts d’un maximum de 58 pour tous les sorts et effets magiques.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : Vos sorts de soins ont une chance d’invoquer un jeune dragonnet onyxien qui vous protège pendant 15 sec. (45sec de recharge)",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 8 po 11 pa 58 pc"
+            }
+          ]
         },
         {
           "itemId": 228162,
-          "name": "Tromperie"
+          "name": "Tromperie",
+          "icon": "inv_sword_13",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Main droite",
+              "right": "Dague"
+            },
+            {
+              "text": "Dégâts : 53 - 98",
+              "right": "Vitesse 1.60"
+            },
+            {
+              "text": "(47.19 dégâts par seconde)"
+            },
+            {
+              "text": "+7 Endurance"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équiper : augmente vos chances d’esquiver une attaque de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Utilise: Berne les adversaires à l’aide d’un sosie que les créatures proches attaquent pendant 15 sec. (10 Min Recharge)",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 8 po 87 pa 26 pc"
+            }
+          ]
         },
         {
           "itemId": 228165,
-          "name": "Javelot du tueur de dragon"
+          "name": "Javelot du tueur de dragon",
+          "icon": "inv_spear_07",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Armes de jet",
+              "right": "Armes de jet"
+            },
+            {
+              "text": "Dégâts : 77 - 144",
+              "right": "Vitesse 2.60"
+            },
+            {
+              "text": "(42.50 dégâts par seconde)"
+            },
+            {
+              "text": "+8 Endurance"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 0.5%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équiper : +12 de puissance d’attaque.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : +12 à la puissance d’attaque contre les draconiens.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 6 po 34 pa 84 pc"
+            }
+          ]
         },
         {
           "itemId": 17067,
-          "name": "Ancien Grimoire de Cornerstone"
+          "name": "Ancien Grimoire de Cornerstone",
+          "icon": "inv_misc_book_07",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Tenu(e) en main gauche"
+            },
+            {
+              "text": "+8 Endurance"
+            },
+            {
+              "text": "+14 Intelligence"
+            },
+            {
+              "text": "+7 Esprit"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 20 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Utilise: Invoque un Squelette qui vous protège pendant 1 min. (15 Min Recharge)",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 3 po 38 pa 58 pc"
+            }
+          ]
         },
         {
           "itemId": 17064,
-          "name": "Eclat de l'Ecaille"
+          "name": "Eclat de l'Ecaille",
+          "icon": "inv_misc_monsterscales_15",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Unique - Équipé"
+            },
+            {
+              "text": "Bijou"
+            },
+            {
+              "text": "Rend +10 points de mana toutes les 5 secondes.",
+              "tone": "green"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : Rend 235 points de mana lorsque vous tuez une cible draconienne qui rapporte de l’expérience. Cet effet ne peut pas se produire plus d’une fois toutes les 10 s. (10sec de recharge)",
+              "tone": "green"
+            },
+            {
+              "text": "Écaille des dieux (0/2)",
+              "tone": "yellow"
+            },
+            {
+              "text": "[Bark of the Scale]"
+            },
+            {
+              "text": "[Shard of the Scale]"
+            },
+            {
+              "text": "(2) Set : +10 à toutes les résistances.",
+              "tone": "grey"
+            },
+            {
+              "text": "(2) Set : Augmente les dégâts infligés aux draconiens par les sorts et effets magiques de 53 au maximum.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 3 po 38 pa 58 pc"
+            }
+          ]
         },
         {
           "itemId": 18813,
-          "name": "Anneau de lien"
+          "name": "Anneau de lien",
+          "icon": "inv_jewelry_ring_13",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Unique - Équipé"
+            },
+            {
+              "text": "Doigt"
+            },
+            {
+              "text": "+Armure : 50"
+            },
+            {
+              "text": "+8 à toutes les résistances"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équiper : Défense augmentée de +4.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 3 po 38 pa 58 pc"
+            }
+          ]
         },
         {
           "itemId": 18205,
-          "name": "Collier d'Eskhandar"
+          "name": "Collier d'Eskhandar",
+          "icon": "inv_belt_12",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Cou"
+            },
+            {
+              "text": "+14 Endurance"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équiper : augmente vos chances d’esquiver une attaque de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Esprit d'Eskhandar (0/4)",
+              "tone": "yellow"
+            },
+            {
+              "text": "[Eskhandar's Right Claw]"
+            },
+            {
+              "text": "[Eskhandar's Left Claw]"
+            },
+            {
+              "text": "[Eskhandar's Pelt]"
+            },
+            {
+              "text": "[Eskhandar's Collar]"
+            },
+            {
+              "text": "(2) Set : +30 de puissance d’attaque contre les humanoïdes.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : Augmente vos chances de coup critique de 1.0 %. Cet effet est doublé la nuit.",
+              "tone": "grey"
+            },
+            {
+              "text": "(4) Set : Sur un coup en mêlée, 1 % de chances d’appeler l’esprit d’Eskhandar qui vous protégera au combat pendant 2 min. (Chance d'occurence :1%, 2min de recharge)",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 3 po 38 pa 58 pc"
+            }
+          ]
         },
         {
           "itemId": 17078,
-          "name": "Drapé de Saphiron"
+          "name": "Drapé de Saphiron",
+          "icon": "inv_misc_cape_16",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Dos"
+            },
+            {
+              "text": "Armure : 50"
+            },
+            {
+              "text": "+9 Endurance"
+            },
+            {
+              "text": "+11 Intelligence"
+            },
+            {
+              "text": "+6 à la résistance Arcane"
+            },
+            {
+              "text": "+6 à la résistance Givre"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 0.5%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 16 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 53 pa 93 pc"
+            }
+          ]
         },
         {
           "itemId": 278550,
-          "name": "Voile de la régente"
+          "name": "Voile de la régente",
+          "icon": "inv_cape_plate_raidpaladinhyjalc60_d_01",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Dos"
+            },
+            {
+              "text": "Armure : 50"
+            },
+            {
+              "text": "+7 Force"
+            },
+            {
+              "text": "+20 Endurance"
+            },
+            {
+              "text": "Rend +15 points de vie toutes les 5 secondes.",
+              "tone": "green"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équiper : Défense augmentée de +4.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 42 pa 53 pc"
+            }
+          ]
         },
         {
           "itemId": 279047,
-          "name": "Liens de la cour noire"
+          "name": "Liens de la cour noire",
+          "icon": "inv_bracer_cloth_raidwarlockhyjalc60_d_01",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 75",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Poignets",
+              "right": "Tissu"
+            },
+            {
+              "text": "Armure : 50"
+            },
+            {
+              "text": "+10 Endurance"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente les dégâts des sorts et effets magiques de feu d’un maximum de 33.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 75 pa 67 pc"
+            }
+          ]
         },
         {
           "itemId": 278548,
-          "name": "Écharpe de la mère des couvées"
+          "name": "Écharpe de la mère des couvées",
+          "icon": "inv_belt_30",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Taille",
+              "right": "Tissu"
+            },
+            {
+              "text": "Armure : 56"
+            },
+            {
+              "text": "+16 Endurance"
+            },
+            {
+              "text": "+15 Esprit"
+            },
+            {
+              "text": "+10 à la résistance Feu"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente les soins d’un maximum de 42 et les dégâts d’un maximum de 14 pour tous les sorts et effets magiques.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 1 po 77 pa 40 pc"
+            }
+          ]
         },
         {
           "itemId": 278552,
-          "name": "Poignes d'influence"
+          "name": "Poignes d'influence",
+          "icon": "inv_glove_leather_skybornec60_b_02",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Mains",
+              "right": "Cuir"
+            },
+            {
+              "text": "Armure : 123"
+            },
+            {
+              "text": "+17 Endurance"
+            },
+            {
+              "text": "+14 Intelligence"
+            },
+            {
+              "text": "+5 à la résistance Ombre"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : vos sorts pénètrent 8 de la résistance magique.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 5 pa 28 pc"
+            }
+          ]
         },
         {
           "itemId": 278549,
-          "name": "Brassards d'autorité royale"
+          "name": "Brassards d'autorité royale",
+          "icon": "inv_bracer_14",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Poignets",
+              "right": "Plaques"
+            },
+            {
+              "text": "Armure : 323"
+            },
+            {
+              "text": "+22 Force"
+            },
+            {
+              "text": "+10 Endurance"
+            },
+            {
+              "text": "+5 Esprit"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Prix de vente : 2 po 83 pa 47 pc"
+            }
+          ]
         }
       ]
     }

@@ -32,8 +32,15 @@ Exemple tiré de La salle des Thanes, le donjon de la bêta, devenu le raid de t
 | `encounterId` | Identifiant de la rencontre | Événement `ENCOUNTER_START` dans le journal de la sonde |
 | `loot` | Objets que le boss peut donner (vide tant qu'ils ne sont pas connus : pas de SR sur ce boss) | Lignes « butin attribué » de la sonde, ou objets donnés du journal du raid (le journal d'aventure est vide sur Forever) |
 | `itemId` | Identifiant de l'objet | Nombre après `item:` dans un lien d'objet |
+| `icon`, `quality`, `tooltip` | Icône, qualité (0 médiocre à 7 héritage) et lignes de l'infobulle, montrées par le site comme dans le jeu (facultatifs) | `npm run fetch-items -w @vxv/data-generator` |
 
 Règles vérifiées : champs obligatoires et sans faute de frappe, identifiants uniques entre tous les raids, et un même objet toujours sous le même nom.
+
+L'icône, la qualité et l'infobulle de chaque objet viennent des infobulles françaises de Wowhead :
+`npm run fetch-items -w @vxv/data-generator` les ajoute aux objets qui n'en ont pas (tous avec `-- --refresh`) et
+copie les icônes dans `apps/web/public/images/objets`. Le nom reste celui du fichier, lu dans le client : Wowhead
+n'a pas encore les noms français des objets de Forever. Ce qu'il ajoute à ses infobulles (où l'objet tombe, sa
+chance) est laissé de côté.
 
 Le type des objets (tissu, mailles, dague, arme à deux mains…) ne s'écrit pas ici : l'addon de chaque membre le lit
 dans le jeu et l'envoie au site par le compagnon, qui en déduit les classes qui peuvent les équiper.

@@ -8,23 +8,241 @@
       "loot": [
         {
           "itemId": 12926,
-          "name": "Anneau enflammé"
+          "name": "Anneau enflammé",
+          "icon": "spell_holy_innerfire",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 61",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Doigt"
+            },
+            {
+              "text": "<Enchantement aléatoire>",
+              "tone": "green"
+            },
+            {
+              "text": "Niveau 56 requis"
+            },
+            {
+              "text": "Équipé : augmente les dégâts des sorts et effets magiques de feu d’un maximum de 24.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 8 pa 91 pc"
+            }
+          ]
         },
         {
           "itemId": 12905,
-          "name": "Cape du feu de brousse"
+          "name": "Cape du feu de brousse",
+          "icon": "inv_chest_cloth_16",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 61",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Dos"
+            },
+            {
+              "text": "Armure : 43"
+            },
+            {
+              "text": "+20 à la résistance Feu"
+            },
+            {
+              "text": "Niveau 56 requis"
+            },
+            {
+              "text": "Prix de vente : 1 po 56 pa 68 pc"
+            }
+          ]
         },
         {
           "itemId": 16672,
-          "name": "Gantelets des éléments"
+          "name": "Gantelets des éléments",
+          "icon": "inv_gauntlets_11",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 59",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand équipé"
+            },
+            {
+              "text": "Mains",
+              "right": "Mailles"
+            },
+            {
+              "text": "Armure : 218"
+            },
+            {
+              "text": "+4 Endurance"
+            },
+            {
+              "text": "+10 Intelligence"
+            },
+            {
+              "text": "+16 Esprit"
+            },
+            {
+              "text": "Durabilité 40 / 40"
+            },
+            {
+              "text": "Niveau 54 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 0.9%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 6 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Les Eléments (0/8)",
+              "tone": "yellow"
+            },
+            {
+              "text": "Corde des éléments"
+            },
+            {
+              "text": "Bottes des éléments"
+            },
+            {
+              "text": "Manchettes des éléments"
+            },
+            {
+              "text": "Coiffe des éléments"
+            },
+            {
+              "text": "Gantelets des éléments"
+            },
+            {
+              "text": "Kilt des éléments"
+            },
+            {
+              "text": "Espauliers des éléments"
+            },
+            {
+              "text": "Haubergeon des éléments"
+            },
+            {
+              "text": "(2) Set : +8 à toutes les résistances.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : Augmente les dégâts et les soins produits par les sorts et effets magiques de 18 au maximum.",
+              "tone": "grey"
+            },
+            {
+              "text": "(4) Set : Un coup qui vous touche en combat en mêlée a 5 % de chances d’infliger l’effet Désarmement au personnage assaillant pendant 4 sec. Ne peut se produire qu’une fois toutes les 60 s. (Chance d'occurence :5%, 1min de recharge)",
+              "tone": "grey"
+            },
+            {
+              "text": "(5) Set : Vous confère une chance lors des attaques automatiques de mêlée et des incantations d’augmenter vos dégâts et vos soins produits par les sorts et effets magiques de 65 au maximum pendant 10 sec.",
+              "tone": "grey"
+            },
+            {
+              "text": "(6) Set : Rend 8 points de mana toutes les 5 secondes.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 1 po 42 pa 11 pc"
+            }
+          ]
         },
         {
           "itemId": 12929,
-          "name": "Talisman Emberfury"
+          "name": "Talisman Emberfury",
+          "icon": "inv_jewelry_necklace_05",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 61",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Cou"
+            },
+            {
+              "text": "+8 Endurance"
+            },
+            {
+              "text": "+7 à la résistance Feu"
+            },
+            {
+              "text": "Niveau 56 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 6 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 8 pa 91 pc"
+            }
+          ]
         },
         {
           "itemId": 12927,
-          "name": "Epaulières de précision"
+          "name": "Epaulières de précision",
+          "icon": "inv_shoulder_10",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 61",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Epaule",
+              "right": "Cuir"
+            },
+            {
+              "text": "Armure : 129"
+            },
+            {
+              "text": "+10 Endurance"
+            },
+            {
+              "text": "Durabilité 60 / 60"
+            },
+            {
+              "text": "Niveau 56 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 1.5%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équiper : +24 de puissance d’attaque.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 1 po 96 pa 38 pc"
+            }
+          ]
         }
       ]
     },
@@ -34,23 +252,268 @@
       "loot": [
         {
           "itemId": 12589,
-          "name": "Echarpe de Dustfeather"
+          "name": "Echarpe de Dustfeather",
+          "icon": "inv_belt_11",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 61",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Taille",
+              "right": "Tissu"
+            },
+            {
+              "text": "Armure : 49"
+            },
+            {
+              "text": "+10 Endurance"
+            },
+            {
+              "text": "+17 Intelligence"
+            },
+            {
+              "text": "Durabilité 30 / 30"
+            },
+            {
+              "text": "Niveau 56 requis"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 9 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : vos sorts pénètrent 3 de la résistance magique.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 1 po 4 pa 45 pc"
+            }
+          ]
         },
         {
           "itemId": 16695,
-          "name": "Mantelet de dévot"
+          "name": "Mantelet de dévot",
+          "icon": "inv_shoulder_02",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 60",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Epaule",
+              "right": "Tissu"
+            },
+            {
+              "text": "Armure : 64"
+            },
+            {
+              "text": "+4 Endurance"
+            },
+            {
+              "text": "+21 Intelligence"
+            },
+            {
+              "text": "+9 Esprit"
+            },
+            {
+              "text": "Durabilité 50 / 50"
+            },
+            {
+              "text": "Niveau 55 requis"
+            },
+            {
+              "text": "Équipé : augmente les soins d’un maximum de 11 et les dégâts d’un maximum de 4 pour tous les sorts et effets magiques.",
+              "tone": "green"
+            },
+            {
+              "text": "Habits du dévot (0/8)",
+              "tone": "yellow"
+            },
+            {
+              "text": "Ceinture de dévot"
+            },
+            {
+              "text": "Sandales de dévot"
+            },
+            {
+              "text": "Brassards de dévot"
+            },
+            {
+              "text": "Collerette de dévot"
+            },
+            {
+              "text": "Gants de dévot"
+            },
+            {
+              "text": "Mantelet de dévot"
+            },
+            {
+              "text": "Pantalon de dévot"
+            },
+            {
+              "text": "Robe de dévot"
+            },
+            {
+              "text": "(2) Set : +8 à toutes les résistances.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : Augmente les dégâts et les soins produits par les sorts et effets magiques de 18 au maximum.",
+              "tone": "grey"
+            },
+            {
+              "text": "(4) Set : Un coup qui vous touche en combat vous confère 2 % de chances de bénéficier d’un bouclier protecteur qui absorbe 488 points de dégâts. Ne peut se produire plus d’une fois toutes les 60 s. (Chance d'occurence :2%, 1min de recharge)",
+              "tone": "grey"
+            },
+            {
+              "text": "(5) Set : Vos incantations de sorts ont 5 % de chances de vous donner 200 points de mana. (Chance d'occurence :5%)",
+              "tone": "grey"
+            },
+            {
+              "text": "(6) Set : Rend 8 points de mana toutes les 5 secondes.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 1 po 49 pa 22 pc"
+            }
+          ]
         },
         {
           "itemId": 12609,
-          "name": "Echarpe de vision polychromatique"
+          "name": "Echarpe de vision polychromatique",
+          "icon": "inv_chest_cloth_17",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 61",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Torse",
+              "right": "Tissu"
+            },
+            {
+              "text": "Armure : 87"
+            },
+            {
+              "text": "+14 Endurance"
+            },
+            {
+              "text": "+20 à toutes les résistances"
+            },
+            {
+              "text": "Durabilité 80 / 80"
+            },
+            {
+              "text": "Niveau 56 requis"
+            },
+            {
+              "text": "Prix de vente : 2 po 8 pa 91 pc"
+            }
+          ]
         },
         {
           "itemId": 12603,
-          "name": "Tunique de l'étreinte nocturne"
+          "name": "Tunique de l'étreinte nocturne",
+          "icon": "inv_chest_plate06",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 61",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Torse",
+              "right": "Cuir"
+            },
+            {
+              "text": "Armure : 172"
+            },
+            {
+              "text": "+6 Agilité"
+            },
+            {
+              "text": "+10 Endurance"
+            },
+            {
+              "text": "+10 à la résistance Feu"
+            },
+            {
+              "text": "+10 à la résistance Ombre"
+            },
+            {
+              "text": "Durabilité 100 / 100"
+            },
+            {
+              "text": "Niveau 56 requis"
+            },
+            {
+              "text": "Équiper : +50 de puissance d’attaque.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 61 pa 14 pc"
+            }
+          ]
         },
         {
           "itemId": 12606,
-          "name": "Ceinturon cristallisé"
+          "name": "Ceinturon cristallisé",
+          "icon": "inv_belt_10",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 61",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Taille",
+              "right": "Cuir"
+            },
+            {
+              "text": "Armure : 97"
+            },
+            {
+              "text": "+6 Endurance"
+            },
+            {
+              "text": "+19 Intelligence"
+            },
+            {
+              "text": "+6 Esprit"
+            },
+            {
+              "text": "Durabilité 35 / 35"
+            },
+            {
+              "text": "Niveau 56 requis"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 13 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 1 po 31 pa 61 pc"
+            }
+          ]
         }
       ]
     },
@@ -60,75 +523,868 @@
       "loot": [
         {
           "itemId": 12953,
-          "name": "Camail de Dragoneye"
+          "name": "Camail de Dragoneye",
+          "icon": "inv_helmet_39",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 60",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Tête",
+              "right": "Mailles"
+            },
+            {
+              "text": "Armure : 288"
+            },
+            {
+              "text": "<Enchantement aléatoire>",
+              "tone": "green"
+            },
+            {
+              "text": "+17 Endurance"
+            },
+            {
+              "text": "Durabilité 70 / 70"
+            },
+            {
+              "text": "Niveau 55 requis"
+            },
+            {
+              "text": "Équiper : +38 de puissance d’attaque.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 24 pa 83 pc"
+            }
+          ]
         },
         {
           "itemId": 12960,
-          "name": "Coiffure de plumes tribale"
+          "name": "Coiffure de plumes tribale",
+          "icon": "inv_helmet_24",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 60",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Tête",
+              "right": "Cuir"
+            },
+            {
+              "text": "Armure : 137"
+            },
+            {
+              "text": "<Enchantement aléatoire>",
+              "tone": "green"
+            },
+            {
+              "text": "+12 Endurance"
+            },
+            {
+              "text": "+15 Intelligence"
+            },
+            {
+              "text": "Durabilité 60 / 60"
+            },
+            {
+              "text": "Niveau 55 requis"
+            },
+            {
+              "text": "Équipé : augmente les soins d’un maximum de 33 et les dégâts d’un maximum de 11 pour tous les sorts et effets magiques.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 1 po 87 pa 3 pc"
+            }
+          ]
         },
         {
           "itemId": 12952,
-          "name": "Crâne de Gyth"
+          "name": "Crâne de Gyth",
+          "icon": "inv_helmet_23",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 60",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Tête",
+              "right": "Plaques"
+            },
+            {
+              "text": "Armure : 509"
+            },
+            {
+              "text": "<Enchantement aléatoire>",
+              "tone": "green"
+            },
+            {
+              "text": "+20 Endurance"
+            },
+            {
+              "text": "Durabilité 80 / 80"
+            },
+            {
+              "text": "Niveau 55 requis"
+            },
+            {
+              "text": "Équiper : Défense augmentée de +9.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 60 pa 64 pc"
+            }
+          ]
         },
         {
           "itemId": 16669,
-          "name": "Espauliers des éléments"
+          "name": "Espauliers des éléments",
+          "icon": "inv_shoulder_29",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 60",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Epaule",
+              "right": "Mailles"
+            },
+            {
+              "text": "Armure : 266"
+            },
+            {
+              "text": "+5 Force"
+            },
+            {
+              "text": "+14 Endurance"
+            },
+            {
+              "text": "+15 Intelligence"
+            },
+            {
+              "text": "+6 Esprit"
+            },
+            {
+              "text": "Durabilité 70 / 70"
+            },
+            {
+              "text": "Niveau 55 requis"
+            },
+            {
+              "text": "Équipé : vos sorts pénètrent 2 de la résistance magique.",
+              "tone": "green"
+            },
+            {
+              "text": "Les Eléments (0/8)",
+              "tone": "yellow"
+            },
+            {
+              "text": "Corde des éléments"
+            },
+            {
+              "text": "Bottes des éléments"
+            },
+            {
+              "text": "Manchettes des éléments"
+            },
+            {
+              "text": "Coiffe des éléments"
+            },
+            {
+              "text": "Gantelets des éléments"
+            },
+            {
+              "text": "Kilt des éléments"
+            },
+            {
+              "text": "Espauliers des éléments"
+            },
+            {
+              "text": "Haubergeon des éléments"
+            },
+            {
+              "text": "(2) Set : +8 à toutes les résistances.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : Augmente les dégâts et les soins produits par les sorts et effets magiques de 18 au maximum.",
+              "tone": "grey"
+            },
+            {
+              "text": "(4) Set : Un coup qui vous touche en combat en mêlée a 5 % de chances d’infliger l’effet Désarmement au personnage assaillant pendant 4 sec. Ne peut se produire qu’une fois toutes les 60 s. (Chance d'occurence :5%, 1min de recharge)",
+              "tone": "grey"
+            },
+            {
+              "text": "(5) Set : Vous confère une chance lors des attaques automatiques de mêlée et des incantations d’augmenter vos dégâts et vos soins produits par les sorts et effets magiques de 65 au maximum pendant 10 sec.",
+              "tone": "grey"
+            },
+            {
+              "text": "(6) Set : Rend 8 points de mana toutes les 5 secondes.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 2 po 24 pa 83 pc"
+            }
+          ]
         },
         {
           "itemId": 22225,
-          "name": "Capuche en peau de dragon"
+          "name": "Capuche en peau de dragon",
+          "icon": "inv_helmet_27",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 60",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Tête",
+              "right": "Tissu"
+            },
+            {
+              "text": "Armure : 69"
+            },
+            {
+              "text": "<Enchantement aléatoire>",
+              "tone": "green"
+            },
+            {
+              "text": "+12 Endurance"
+            },
+            {
+              "text": "+15 Intelligence"
+            },
+            {
+              "text": "Durabilité 50 / 50"
+            },
+            {
+              "text": "Niveau 55 requis"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 18 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 1 po 49 pa 22 pc"
+            }
+          ]
         },
         {
           "itemId": 12871,
-          "name": "Carapace chromatique"
+          "name": "Carapace chromatique",
+          "icon": "inv_shield_21",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 1",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Prix de vente : 80 pa 48 pc"
+            }
+          ]
         },
         {
           "itemId": 12935,
-          "name": "Jambières du Chef de guerre"
+          "name": "Jambières du Chef de guerre",
+          "icon": "inv_pants_04",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Jambes",
+              "right": "Plaques"
+            },
+            {
+              "text": "Armure : 575"
+            },
+            {
+              "text": "+13 Force"
+            },
+            {
+              "text": "+16 Endurance"
+            },
+            {
+              "text": "Durabilité 100 / 100"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équiper : augmente vos chances d’esquiver une attaque de 2.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équiper : augmente vos chances de parer une attaque de 0.4%.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 4 po 3 pa 7 pc"
+            }
+          ]
         },
         {
           "itemId": 18102,
-          "name": "Bottes de monteur de dragon"
+          "name": "Bottes de monteur de dragon",
+          "icon": "inv_boots_05",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Pieds",
+              "right": "Tissu"
+            },
+            {
+              "text": "Armure : 61"
+            },
+            {
+              "text": "+5 Endurance"
+            },
+            {
+              "text": "+16 Intelligence"
+            },
+            {
+              "text": "+8 à la résistance Feu"
+            },
+            {
+              "text": "Durabilité 40 / 40"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 18 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 1 po 72 pa 74 pc"
+            }
+          ]
         },
         {
           "itemId": 12587,
-          "name": "Oeil de Rend"
+          "name": "Oeil de Rend",
+          "icon": "inv_helmet_46",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Tête",
+              "right": "Cuir"
+            },
+            {
+              "text": "Armure : 143"
+            },
+            {
+              "text": "+15 Force"
+            },
+            {
+              "text": "+17 Endurance"
+            },
+            {
+              "text": "Durabilité 60 / 60"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 0.5%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 1.5%.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 16 pa 51 pc"
+            }
+          ]
         },
         {
           "itemId": 18103,
-          "name": "Anneau de rumination"
+          "name": "Anneau de rumination",
+          "icon": "inv_jewelry_ring_16",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Doigt"
+            },
+            {
+              "text": "Rend +5 points de mana toutes les 5 secondes.",
+              "tone": "green"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 30 pa 33 pc"
+            }
+          ]
         },
         {
           "itemId": 18104,
-          "name": "Ceinturon de sauvagerie"
+          "name": "Ceinturon de sauvagerie",
+          "icon": "inv_belt_03",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Taille",
+              "right": "Mailles"
+            },
+            {
+              "text": "Armure : 208"
+            },
+            {
+              "text": "+9 Force"
+            },
+            {
+              "text": "+11 Intelligence"
+            },
+            {
+              "text": "Rend +8 points de mana toutes les 5 secondes.",
+              "tone": "green"
+            },
+            {
+              "text": "Durabilité 40 / 40"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Prix de vente : 1 po 72 pa 74 pc"
+            }
+          ]
         },
         {
           "itemId": 16733,
-          "name": "Spallières de vaillance"
+          "name": "Spallières de vaillance",
+          "icon": "inv_shoulder_30",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 60",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Epaule",
+              "right": "Plaques"
+            },
+            {
+              "text": "Armure : 470"
+            },
+            {
+              "text": "+11 Force"
+            },
+            {
+              "text": "+9 Agilité"
+            },
+            {
+              "text": "+17 Endurance"
+            },
+            {
+              "text": "Durabilité 80 / 80"
+            },
+            {
+              "text": "Niveau 55 requis"
+            },
+            {
+              "text": "Équiper : Défense augmentée de +4.",
+              "tone": "green"
+            },
+            {
+              "text": "Tenue de combat de vaillance (0/8)",
+              "tone": "yellow"
+            },
+            {
+              "text": "Ceinture de vaillance"
+            },
+            {
+              "text": "Bottes de vaillance"
+            },
+            {
+              "text": "Brassards de vaillance"
+            },
+            {
+              "text": "Cuirasse de vaillance"
+            },
+            {
+              "text": "Gantelets de vaillance"
+            },
+            {
+              "text": "Casque de vaillance"
+            },
+            {
+              "text": "Jambières de vaillance"
+            },
+            {
+              "text": "Spallières de vaillance"
+            },
+            {
+              "text": "(2) Set : +8 à toutes les résistances.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : +15 en Force.",
+              "tone": "grey"
+            },
+            {
+              "text": "(4) Set : Un coup qui vous touche en combat a 10 % de chances de dissiper un effet de désarmement qui vous affecte. Ne peut se produire qu’une fois toutes les 60 s. (Chance d'occurence :10%, 1min de recharge)",
+              "tone": "grey"
+            },
+            {
+              "text": "(5) Set : Vous confère une chance lors des attaques de mêlée de vous rendre 88 à 132 points de vie et de générer 10 points de rage.",
+              "tone": "grey"
+            },
+            {
+              "text": "(6) Set : Rend 15 points de vie toutes les 5 sec.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 2 po 60 pa 64 pc"
+            }
+          ]
         },
         {
           "itemId": 12936,
-          "name": "Bracières du champ d'honneur"
+          "name": "Bracières du champ d'honneur",
+          "icon": "inv_bracer_17",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Poignets",
+              "right": "Plaques"
+            },
+            {
+              "text": "Armure : 287"
+            },
+            {
+              "text": "+7 Esprit"
+            },
+            {
+              "text": "Durabilité 45 / 45"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 2 pa 69 pc"
+            }
+          ]
         },
         {
           "itemId": 22247,
-          "name": "Bottes de guérisseur miraculeux"
+          "name": "Bottes de guérisseur miraculeux",
+          "icon": "inv_boots_cloth_03",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Pieds",
+              "right": "Tissu"
+            },
+            {
+              "text": "Armure : 61"
+            },
+            {
+              "text": "+10 Endurance"
+            },
+            {
+              "text": "+12 Intelligence"
+            },
+            {
+              "text": "+12 Esprit"
+            },
+            {
+              "text": "Durabilité 40 / 40"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente les soins d’un maximum de 24 et les dégâts d’un maximum de 8 pour tous les sorts et effets magiques.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 1 po 72 pa 74 pc"
+            }
+          ]
         },
         {
           "itemId": 12583,
-          "name": "Massacreuse Blackhand"
+          "name": "Massacreuse Blackhand",
+          "icon": "inv_weapon_halberd_04",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Deux mains",
+              "right": "Armes d'hast"
+            },
+            {
+              "text": "Dégâts : 151 - 227",
+              "right": "Vitesse 3.50"
+            },
+            {
+              "text": "(54.00 dégâts par seconde)"
+            },
+            {
+              "text": "Durabilité 100 / 100"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Chances quand vous touchez : Assène une blessure fatale qui inflige 373 à 523 points de dégâts physiques. Inflige 50 % de dégâts supplémentaires aux cibles ayant moins de 25 % de leurs points de vie.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 7 po 19 pa 78 pc"
+            }
+          ]
         },
         {
           "itemId": 12939,
-          "name": "Gardienne tribale de Dal'Rend"
+          "name": "Gardienne tribale de Dal'Rend",
+          "icon": "inv_sword_40",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Main gauche",
+              "right": "Epée"
+            },
+            {
+              "text": "Dégâts : 52 - 97",
+              "right": "Vitesse 1.80"
+            },
+            {
+              "text": "(41.39 dégâts par seconde)"
+            },
+            {
+              "text": "+Armure : 100"
+            },
+            {
+              "text": "Durabilité 90 / 90"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équiper : Défense augmentée de +7.",
+              "tone": "green"
+            },
+            {
+              "text": "Armes de Dal'Rend (0/2)",
+              "tone": "yellow"
+            },
+            {
+              "text": "[Dal'Rend's Sacred Charge]"
+            },
+            {
+              "text": "[Dal'Rend's Tribal Guardian]"
+            },
+            {
+              "text": "(2) Set : +50 à la puissance d'attaque.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 5 po 75 pa 82 pc"
+            }
+          ]
         },
         {
           "itemId": 12940,
-          "name": "Charge sacrée de Dal'Rend"
+          "name": "Charge sacrée de Dal'Rend",
+          "icon": "inv_sword_43",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Main droite",
+              "right": "Epée"
+            },
+            {
+              "text": "Dégâts : 81 - 151",
+              "right": "Vitesse 2.80"
+            },
+            {
+              "text": "(41.43 dégâts par seconde)"
+            },
+            {
+              "text": "+4 Force"
+            },
+            {
+              "text": "Durabilité 90 / 90"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Armes de Dal'Rend (0/2)",
+              "tone": "yellow"
+            },
+            {
+              "text": "[Dal'Rend's Sacred Charge]"
+            },
+            {
+              "text": "[Dal'Rend's Tribal Guardian]"
+            },
+            {
+              "text": "(2) Set : +50 à la puissance d'attaque.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 5 po 75 pa 82 pc"
+            }
+          ]
         },
         {
           "itemId": 12590,
-          "name": "Trucidante"
+          "name": "Trucidante",
+          "icon": "inv_weapon_shortblade_25",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Unique - Équipé"
+            },
+            {
+              "text": "À une main",
+              "right": "Dague"
+            },
+            {
+              "text": "Dégâts : 54 - 101",
+              "right": "Vitesse 1.70"
+            },
+            {
+              "text": "(45.59 dégâts par seconde)"
+            },
+            {
+              "text": "Durabilité 75 / 75"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Chances quand vous touchez : Toutes vos attaques touchent et sont des coups critiques pendant 3 sec.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 7 po 67 pa 76 pc"
+            }
+          ]
         }
       ]
     },
@@ -138,51 +1394,602 @@
       "loot": [
         {
           "itemId": 12964,
-          "name": "Jambières de Tristam"
+          "name": "Jambières de Tristam",
+          "icon": "inv_pants_04",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Jambes",
+              "right": "Mailles"
+            },
+            {
+              "text": "Armure : 324"
+            },
+            {
+              "text": "+18 Endurance"
+            },
+            {
+              "text": "Durabilité 90 / 90"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équiper : augmente vos chances d’esquiver une attaque de 1.5%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équiper : +38 de puissance d’attaque.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 3 po 45 pa 49 pc"
+            }
+          ]
         },
         {
           "itemId": 12967,
-          "name": "Cape de la lune sanguine"
+          "name": "Cape de la lune sanguine",
+          "icon": "inv_misc_cape_05",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Dos"
+            },
+            {
+              "text": "Armure : 45"
+            },
+            {
+              "text": "+17 Endurance"
+            },
+            {
+              "text": "+5 à la résistance Arcane"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équiper : Défense augmentée de +3.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 1 po 72 pa 74 pc"
+            }
+          ]
         },
         {
           "itemId": 12965,
-          "name": "Jambières des voiles spirituels"
+          "name": "Jambières des voiles spirituels",
+          "icon": "inv_pants_06",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Jambes",
+              "right": "Tissu"
+            },
+            {
+              "text": "Armure : 78"
+            },
+            {
+              "text": "+13 Endurance"
+            },
+            {
+              "text": "+16 Intelligence"
+            },
+            {
+              "text": "+16 Esprit"
+            },
+            {
+              "text": "Durabilité 65 / 65"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 19 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 30 pa 33 pc"
+            }
+          ]
         },
         {
           "itemId": 12966,
-          "name": "Garde-bras de la brume noire"
+          "name": "Garde-bras de la brume noire",
+          "icon": "inv_bracer_07",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Poignets",
+              "right": "Cuir"
+            },
+            {
+              "text": "Armure : 77"
+            },
+            {
+              "text": "+5 Force"
+            },
+            {
+              "text": "+13 Endurance"
+            },
+            {
+              "text": "+7 à la résistance Ombre"
+            },
+            {
+              "text": "Durabilité 35 / 35"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 1 po 45 pa 10 pc"
+            }
+          ]
         },
         {
           "itemId": 12963,
-          "name": "Jambières de maître-lames"
+          "name": "Jambières de maître-lames",
+          "icon": "inv_pants_06",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Jambes",
+              "right": "Cuir"
+            },
+            {
+              "text": "Armure : 154"
+            },
+            {
+              "text": "Durabilité 75 / 75"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équiper : augmente vos chances d’esquiver une attaque de 2.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équiper : +24 de puissance d’attaque.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 87 pa 91 pc"
+            }
+          ]
         },
         {
           "itemId": 12968,
-          "name": "Cape de tisseur de givre"
+          "name": "Cape de tisseur de givre",
+          "icon": "inv_misc_cape_18",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Dos"
+            },
+            {
+              "text": "Armure : 45"
+            },
+            {
+              "text": "+13 Intelligence"
+            },
+            {
+              "text": "+10 à la résistance Givre"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente les dégâts des sorts et effets magiques de givre d’un maximum de 13.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 1 po 72 pa 74 pc"
+            }
+          ]
         },
         {
           "itemId": 16729,
-          "name": "Spallières de Sancteforge"
+          "name": "Spallières de Sancteforge",
+          "icon": "inv_shoulder_10",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 60",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Epaule",
+              "right": "Plaques"
+            },
+            {
+              "text": "Armure : 470"
+            },
+            {
+              "text": "+9 Force"
+            },
+            {
+              "text": "+5 Agilité"
+            },
+            {
+              "text": "+15 Endurance"
+            },
+            {
+              "text": "+10 Intelligence"
+            },
+            {
+              "text": "Durabilité 80 / 80"
+            },
+            {
+              "text": "Niveau 55 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 0.9%.",
+              "tone": "green"
+            },
+            {
+              "text": "Armure de Sancteforge (0/8)",
+              "tone": "yellow"
+            },
+            {
+              "text": "Ceinture de Sancteforge"
+            },
+            {
+              "text": "Bottes de Sancteforge"
+            },
+            {
+              "text": "Brassards de Sancteforge"
+            },
+            {
+              "text": "Cuirasse de Sancteforge"
+            },
+            {
+              "text": "Gantelets de Sancteforge"
+            },
+            {
+              "text": "Jambières de Sancteforge"
+            },
+            {
+              "text": "Spallières de Sancteforge"
+            },
+            {
+              "text": "Casque de Sancteforge"
+            },
+            {
+              "text": "(2) Set : +8 à toutes les résistances.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : Augmente les dégâts et les soins produits par les sorts et effets magiques de 18 au maximum.",
+              "tone": "grey"
+            },
+            {
+              "text": "(4) Set : Un sort néfaste qui vous touche a 7 % de chances de réduire au silence le lanceur ou la lanceuse pendant 3 sec. Ne peut se produire qu’une fois toutes les 60 s. (Chance d'occurence :7%, 1min de recharge)",
+              "tone": "grey"
+            },
+            {
+              "text": "(5) Set : Vous confère une chance lors des attaques automatiques de mêlée et des incantations d’augmenter vos dégâts et vos soins produits par les sorts et effets magiques de 65 au maximum pendant 10 sec.",
+              "tone": "grey"
+            },
+            {
+              "text": "(6) Set : Rend 8 points de mana toutes les 5 secondes.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 2 po 60 pa 64 pc"
+            }
+          ]
         },
         {
           "itemId": 22311,
-          "name": "Bottes Tisse-fer"
+          "name": "Bottes Tisse-fer",
+          "icon": "inv_boots_cloth_05",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 61",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Pieds",
+              "right": "Tissu"
+            },
+            {
+              "text": "Armure : 60"
+            },
+            {
+              "text": "+17 Endurance"
+            },
+            {
+              "text": "+11 Intelligence"
+            },
+            {
+              "text": "+Armure : 90"
+            },
+            {
+              "text": "Durabilité 40 / 40"
+            },
+            {
+              "text": "Classes : Prêtre, Mage, Démoniste"
+            },
+            {
+              "text": "Niveau 56 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Tenue de bataille Tisse-fer (0/8)",
+              "tone": "yellow"
+            },
+            {
+              "text": "[Ironweave Belt]"
+            },
+            {
+              "text": "[Ironweave Boots]"
+            },
+            {
+              "text": "[Ironweave Bracers]"
+            },
+            {
+              "text": "[Ironweave Cowl]"
+            },
+            {
+              "text": "[Ironweave Gloves]"
+            },
+            {
+              "text": "[Ironweave Mantle]"
+            },
+            {
+              "text": "[Ironweave Pants]"
+            },
+            {
+              "text": "[Ironweave Robe]"
+            },
+            {
+              "text": "(2) Set : +200 à l'Armure.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : Diminue les résistances magiques des cibles de vos sorts de 5.",
+              "tone": "grey"
+            },
+            {
+              "text": "(4) Set : Réduit les chances de toucher des effets de silence et d’interruption dont vous êtes la cible de 10 %.",
+              "tone": "grey"
+            },
+            {
+              "text": "(5) Set : Augmente les dégâts et les soins produits par les sorts et effets magiques de 23 au maximum.",
+              "tone": "grey"
+            },
+            {
+              "text": "(6) Set : Le tisse-fer se durcit sous l’effet de la tension, ce qui réduit de 15 % les dégâts subis pendant un étourdissement.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 1 po 56 pa 68 pc"
+            }
+          ]
         },
         {
           "itemId": 12969,
-          "name": "Masse suintante"
+          "name": "Masse suintante",
+          "icon": "inv_hammer_17",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Deux mains",
+              "right": "Masse"
+            },
+            {
+              "text": "Dégâts : 155 - 233",
+              "right": "Vitesse 3.60"
+            },
+            {
+              "text": "(53.89 dégâts par seconde)"
+            },
+            {
+              "text": "Durabilité 100 / 100"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Chances quand vous touchez : Inflige 51points de dégâts de nature toutes les 2 s. aux adversaires à moins de 8 m du lanceur ou de la lanceuse pendant 10 sec.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 7 po 19 pa 78 pc"
+            }
+          ]
         },
         {
           "itemId": 12709,
-          "name": "Dépeceuse de Pépin"
+          "name": "Dépeceuse de Pépin",
+          "icon": "inv_sword_33",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Main droite",
+              "right": "Dague"
+            },
+            {
+              "text": "Dégâts : 37 - 70",
+              "right": "Vitesse 1.30"
+            },
+            {
+              "text": "(41.15 dégâts par seconde)"
+            },
+            {
+              "text": "Durabilité 65 / 65"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équiper : dépeçage augmenté de 10.",
+              "tone": "green"
+            },
+            {
+              "text": "Équiper : +20 de puissance d’attaque.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : +30 à la puissance d’attaque contre les bêtes.",
+              "tone": "green"
+            },
+            {
+              "text": "\"[Also serves as a skinning knife.]\"",
+              "tone": "yellow"
+            },
+            {
+              "text": "Prix de vente : 5 po 75 pa 82 pc"
+            }
+          ]
         },
         {
           "itemId": 19227,
-          "name": "As de Fauves"
+          "name": "As de Fauves",
+          "icon": "inv_misc_ticket_tarot_beasts_01",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 1",
+              "tone": "yellow"
+            },
+            {
+              "text": "Utilise: Rassemblez les cartes de l'As au Huit de Fauves pour compléter la suite.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 1 po 25 pa"
+            }
+          ]
         },
         {
           "itemId": 24101,
-          "name": "Livre de Morsure féroce V"
+          "name": "Livre de Morsure féroce V",
+          "icon": "inv_misc_book_02",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 60",
+              "tone": "yellow"
+            },
+            {
+              "text": "Classes : Druide"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Utilise: Vous apprend Morsure féroce (Rang 5).",
+              "tone": "green"
+            },
+            {
+              "text": "Coup de grâce qui inflige des dégâts en fonction du nombre de points de combo et convertit chaque point d’énergie supplémentaire en 3.3 points de dégâts. Les dégâts sont augmentés par votre puissance d’attaque :",
+              "tone": "green"
+            },
+            {
+              "text": "1 point : 245-321 points de dégâts",
+              "tone": "green"
+            },
+            {
+              "text": "2 points : 426-502 points de dégâts",
+              "tone": "green"
+            },
+            {
+              "text": "3 points : 607-683 points de dégâts",
+              "tone": "green"
+            },
+            {
+              "text": "4 points : 788-864 points de dégâts",
+              "tone": "green"
+            },
+            {
+              "text": "5 points : 969-1045 points de dégâts",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 10 po"
+            }
+          ]
         }
       ]
     },
@@ -192,79 +1999,1242 @@
       "loot": [
         {
           "itemId": 13141,
-          "name": "Dent de Gnarr"
+          "name": "Dent de Gnarr",
+          "icon": "inv_jewelry_necklace_09",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Cou"
+            },
+            {
+              "text": "+7 Endurance"
+            },
+            {
+              "text": "+11 Intelligence"
+            },
+            {
+              "text": "Rend +3 points de mana toutes les 5 secondes.",
+              "tone": "green"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente les soins d’un maximum de 15 et les dégâts d’un maximum de 5 pour tous les sorts et effets magiques.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 30 pa 33 pc"
+            }
+          ]
         },
         {
           "itemId": 13098,
-          "name": "Anneau de puissance mortelle"
+          "name": "Anneau de puissance mortelle",
+          "icon": "inv_jewelry_ring_18",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Doigt"
+            },
+            {
+              "text": "+9 Endurance"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équiper : +12 de puissance d’attaque.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 30 pa 33 pc"
+            }
+          ]
         },
         {
           "itemId": 13142,
-          "name": "Ceinturon de Brigam"
+          "name": "Ceinturon de Brigam",
+          "icon": "inv_belt_33",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Taille",
+              "right": "Plaques"
+            },
+            {
+              "text": "Armure : 369"
+            },
+            {
+              "text": "+14 Force"
+            },
+            {
+              "text": "+18 Endurance"
+            },
+            {
+              "text": "Durabilité 45 / 45"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 2 pa 69 pc"
+            }
+          ]
         },
         {
           "itemId": 12602,
-          "name": "Déflecteur draconien"
+          "name": "Déflecteur draconien",
+          "icon": "inv_shield_20",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Main gauche",
+              "right": "Bouclier"
+            },
+            {
+              "text": "Armure : 2153"
+            },
+            {
+              "text": "Bloquer : 40"
+            },
+            {
+              "text": "+7 Endurance"
+            },
+            {
+              "text": "+8 à la résistance Feu"
+            },
+            {
+              "text": "Durabilité 100 / 100"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équiper : Défense augmentée de +10.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 3 po 68 pa 52 pc"
+            }
+          ]
         },
         {
           "itemId": 22253,
-          "name": "Tome des Egarés"
+          "name": "Tome des Egarés",
+          "icon": "inv_misc_book_06",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Tenu(e) en main gauche"
+            },
+            {
+              "text": "+8 Endurance"
+            },
+            {
+              "text": "+7 Intelligence"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 18 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "\"[The title reads \"The Brode to Nowhere\"]\"",
+              "tone": "yellow"
+            },
+            {
+              "text": "Prix de vente : 2 po 30 pa 33 pc"
+            }
+          ]
         },
         {
           "itemId": 22267,
-          "name": "Turban de tisse-sort"
+          "name": "Turban de tisse-sort",
+          "icon": "inv_helmet_62",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Tête",
+              "right": "Tissu"
+            },
+            {
+              "text": "Armure : 73"
+            },
+            {
+              "text": "+13 Esprit"
+            },
+            {
+              "text": "Durabilité 50 / 50"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 33 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 1 po 72 pa 74 pc"
+            }
+          ]
         },
         {
           "itemId": 22269,
-          "name": "Cape de rôdeur des ombres"
+          "name": "Cape de rôdeur des ombres",
+          "icon": "inv_misc_cape_20",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Dos"
+            },
+            {
+              "text": "Armure : 45"
+            },
+            {
+              "text": "+16 Agilité"
+            },
+            {
+              "text": "+9 Endurance"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Prix de vente : 1 po 72 pa 74 pc"
+            }
+          ]
         },
         {
           "itemId": 16700,
-          "name": "Robe de Brume-funeste"
+          "name": "Robe de Brume-funeste",
+          "icon": "inv_chest_cloth_49",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Torse",
+              "right": "Tissu"
+            },
+            {
+              "text": "Armure : 89"
+            },
+            {
+              "text": "+20 Endurance"
+            },
+            {
+              "text": "+21 Intelligence"
+            },
+            {
+              "text": "+10 Esprit"
+            },
+            {
+              "text": "Durabilité 80 / 80"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : vos sorts pénètrent 3 de la résistance magique.",
+              "tone": "green"
+            },
+            {
+              "text": "Grande tenue de Brume-funeste (0/8)",
+              "tone": "yellow"
+            },
+            {
+              "text": "Ceinture de Brume-funeste"
+            },
+            {
+              "text": "Brassards de Brume-funeste"
+            },
+            {
+              "text": "Jambières de Brume-funeste"
+            },
+            {
+              "text": "Mantelet de Brume-funeste"
+            },
+            {
+              "text": "Robe de Brume-funeste"
+            },
+            {
+              "text": "Sandales de Brume-funeste"
+            },
+            {
+              "text": "Masque de Brume-funeste"
+            },
+            {
+              "text": "Protège-mains de Brume-funeste"
+            },
+            {
+              "text": "(2) Set : +8 à toutes les résistances.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : Augmente les dégâts et les soins produits par les sorts et effets magiques de 18 au maximum.",
+              "tone": "grey"
+            },
+            {
+              "text": "(4) Set : Un coup qui vous touche en combat a 2 % de chances de faire fuir le personnage assaillant sous l’effet de la peur pendant 2 sec. Ne peut se produire plus d’une fois toutes les 60 s. (Chance d'occurence :2%, 1min de recharge)",
+              "tone": "grey"
+            },
+            {
+              "text": "(5) Set : Vos incantations ont 5 % de chances de vous rendre 270 à 330 points de vie. (Chance d'occurence :5%)",
+              "tone": "grey"
+            },
+            {
+              "text": "(6) Set : Rend 8 points de mana toutes les 5 secondes.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 2 po 30 pa 33 pc"
+            }
+          ]
         },
         {
           "itemId": 16730,
-          "name": "Cuirasse de vaillance"
+          "name": "Cuirasse de vaillance",
+          "icon": "inv_chest_plate03",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Torse",
+              "right": "Plaques"
+            },
+            {
+              "text": "Armure : 657"
+            },
+            {
+              "text": "+15 Force"
+            },
+            {
+              "text": "+10 Agilité"
+            },
+            {
+              "text": "+24 Endurance"
+            },
+            {
+              "text": "+12 Esprit"
+            },
+            {
+              "text": "Durabilité 135 / 135"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Tenue de combat de vaillance (0/8)",
+              "tone": "yellow"
+            },
+            {
+              "text": "Ceinture de vaillance"
+            },
+            {
+              "text": "Bottes de vaillance"
+            },
+            {
+              "text": "Brassards de vaillance"
+            },
+            {
+              "text": "Cuirasse de vaillance"
+            },
+            {
+              "text": "Gantelets de vaillance"
+            },
+            {
+              "text": "Casque de vaillance"
+            },
+            {
+              "text": "Jambières de vaillance"
+            },
+            {
+              "text": "Spallières de vaillance"
+            },
+            {
+              "text": "(2) Set : +8 à toutes les résistances.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : +15 en Force.",
+              "tone": "grey"
+            },
+            {
+              "text": "(4) Set : Un coup qui vous touche en combat a 10 % de chances de dissiper un effet de désarmement qui vous affecte. Ne peut se produire qu’une fois toutes les 60 s. (Chance d'occurence :10%, 1min de recharge)",
+              "tone": "grey"
+            },
+            {
+              "text": "(5) Set : Vous confère une chance lors des attaques de mêlée de vous rendre 88 à 132 points de vie et de générer 10 points de rage.",
+              "tone": "grey"
+            },
+            {
+              "text": "(6) Set : Rend 15 points de vie toutes les 5 sec.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 4 po 3 pa 7 pc"
+            }
+          ]
         },
         {
           "itemId": 16706,
-          "name": "Gilet du Coeur-sauvage"
+          "name": "Gilet du Coeur-sauvage",
+          "icon": "inv_chest_plate06",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Torse",
+              "right": "Cuir"
+            },
+            {
+              "text": "Armure : 176"
+            },
+            {
+              "text": "+13 Endurance"
+            },
+            {
+              "text": "+20 Intelligence"
+            },
+            {
+              "text": "+20 Esprit"
+            },
+            {
+              "text": "Durabilité 100 / 100"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente les soins d’un maximum de 11 et les dégâts d’un maximum de 4 pour tous les sorts et effets magiques.",
+              "tone": "green"
+            },
+            {
+              "text": "Grande tenue du Cœur-sauvage (0/8)",
+              "tone": "yellow"
+            },
+            {
+              "text": "Ceinture du Coeur-sauvage"
+            },
+            {
+              "text": "Bottes du Coeur-sauvage"
+            },
+            {
+              "text": "Brassards du Coeur-sauvage"
+            },
+            {
+              "text": "Coiffe du Coeur-sauvage"
+            },
+            {
+              "text": "Gilet du Coeur-sauvage"
+            },
+            {
+              "text": "Spallières du Coeur-sauvage"
+            },
+            {
+              "text": "Kilt du Coeur-sauvage"
+            },
+            {
+              "text": "Gants du Coeur-sauvage"
+            },
+            {
+              "text": "(2) Set : +8 à toutes les résistances.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : Augmente les dégâts et les soins produits par les sorts et effets magiques de 18 au maximum.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : +30 à la puissance d'attaque.",
+              "tone": "grey"
+            },
+            {
+              "text": "(4) Set : Un coup qui vous touche en combat a 5 % de chances d’augmenter votre vitesse de déplacement de 10 % pendant 8 sec. Ne peut se produire qu’une fois toutes les 60 s. (Chance d'occurence :5%, 1min de recharge)",
+              "tone": "grey"
+            },
+            {
+              "text": "(5) Set : Les incantations ont une chance de rendre 200 points de mana et les attaques en mêlée de régénérer 20 points d’énergie en 5 sec. Subir une attaque en mêlée a également une chance de générer 10 points de rage.",
+              "tone": "grey"
+            },
+            {
+              "text": "(6) Set : Rend 8 points de mana toutes les 5 secondes.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 2 po 87 pa 91 pc"
+            }
+          ]
         },
         {
           "itemId": 16674,
-          "name": "Tunique de bestiaire"
+          "name": "Tunique de bestiaire",
+          "icon": "inv_chest_chain_03",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Torse",
+              "right": "Mailles"
+            },
+            {
+              "text": "Armure : 370"
+            },
+            {
+              "text": "+8 Force"
+            },
+            {
+              "text": "+21 Agilité"
+            },
+            {
+              "text": "+16 Endurance"
+            },
+            {
+              "text": "+13 Intelligence"
+            },
+            {
+              "text": "+6 Esprit"
+            },
+            {
+              "text": "Durabilité 120 / 120"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Armure du bestiaire (0/8)",
+              "tone": "yellow"
+            },
+            {
+              "text": "Ceinture de bestiaire"
+            },
+            {
+              "text": "Bottes de bestiaire"
+            },
+            {
+              "text": "Manchettes de bestiaire"
+            },
+            {
+              "text": "Coiffe de bestiaire"
+            },
+            {
+              "text": "Tunique de bestiaire"
+            },
+            {
+              "text": "Pantalon de bestiaire"
+            },
+            {
+              "text": "Mantelet de bestiaire"
+            },
+            {
+              "text": "Gants de bestiaire"
+            },
+            {
+              "text": "(2) Set : +8 à toutes les résistances.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : +30 à la puissance d'attaque.",
+              "tone": "grey"
+            },
+            {
+              "text": "(4) Set : Un coup qui vous touche en combat a 8 % de chances de dissiper un effet d’immobilisation qui vous affecte. Ne peut se produire qu’une fois toutes les 60 s. (Chance d'occurence :8%, 1min de recharge)",
+              "tone": "grey"
+            },
+            {
+              "text": "(5) Set : Vos attaques automatiques en mêlée et à distance ont 5 % de chances de vous donner 200 points de mana. (Chance d'occurence :5%)",
+              "tone": "grey"
+            },
+            {
+              "text": "(6) Set : Rend 8 points de mana toutes les 5 secondes.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 3 po 45 pa 49 pc"
+            }
+          ]
         },
         {
           "itemId": 16688,
-          "name": "Robe de magistère"
+          "name": "Robe de magistère",
+          "icon": "inv_chest_cloth_25",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Torse",
+              "right": "Tissu"
+            },
+            {
+              "text": "Armure : 89"
+            },
+            {
+              "text": "+9 Endurance"
+            },
+            {
+              "text": "+28 Intelligence"
+            },
+            {
+              "text": "+8 Esprit"
+            },
+            {
+              "text": "Durabilité 80 / 80"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 12 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Tenue de parade de magistère (0/8)",
+              "tone": "yellow"
+            },
+            {
+              "text": "Ceinture de magistère"
+            },
+            {
+              "text": "Manchettes de magistère"
+            },
+            {
+              "text": "Collerette de magistère"
+            },
+            {
+              "text": "Gants de magistère"
+            },
+            {
+              "text": "Jambières de magistère"
+            },
+            {
+              "text": "Mantelet de magistère"
+            },
+            {
+              "text": "Robe de magistère"
+            },
+            {
+              "text": "Bottes de magistère"
+            },
+            {
+              "text": "(2) Set : +8 à toutes les résistances.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : Augmente les dégâts et les soins produits par les sorts et effets magiques de 18 au maximum.",
+              "tone": "grey"
+            },
+            {
+              "text": "(4) Set : Un coup qui vous touche en combat a 2 % de chances d’immobiliser le personnage assaillant pendant 3 sec. Ne peut se produire plus d’une fois toutes les 60 s. (Chance d'occurence :2%, 1min de recharge)",
+              "tone": "grey"
+            },
+            {
+              "text": "(5) Set : Vos incantations de sorts ont 5 % de chances de vous donner 200 points de mana. (Chance d'occurence :5%)",
+              "tone": "grey"
+            },
+            {
+              "text": "(6) Set : Rend 8 points de mana toutes les 5 secondes.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 2 po 30 pa 33 pc"
+            }
+          ]
         },
         {
           "itemId": 16690,
-          "name": "Robe de dévot"
+          "name": "Robe de dévot",
+          "icon": "inv_chest_cloth_11",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Torse",
+              "right": "Tissu"
+            },
+            {
+              "text": "Armure : 89"
+            },
+            {
+              "text": "+13 Endurance"
+            },
+            {
+              "text": "+24 Intelligence"
+            },
+            {
+              "text": "+15 Esprit"
+            },
+            {
+              "text": "Durabilité 80 / 80"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente les soins d’un maximum de 20 et les dégâts d’un maximum de 7 pour tous les sorts et effets magiques.",
+              "tone": "green"
+            },
+            {
+              "text": "Habits du dévot (0/8)",
+              "tone": "yellow"
+            },
+            {
+              "text": "Ceinture de dévot"
+            },
+            {
+              "text": "Sandales de dévot"
+            },
+            {
+              "text": "Brassards de dévot"
+            },
+            {
+              "text": "Collerette de dévot"
+            },
+            {
+              "text": "Gants de dévot"
+            },
+            {
+              "text": "Mantelet de dévot"
+            },
+            {
+              "text": "Pantalon de dévot"
+            },
+            {
+              "text": "Robe de dévot"
+            },
+            {
+              "text": "(2) Set : +8 à toutes les résistances.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : Augmente les dégâts et les soins produits par les sorts et effets magiques de 18 au maximum.",
+              "tone": "grey"
+            },
+            {
+              "text": "(4) Set : Un coup qui vous touche en combat vous confère 2 % de chances de bénéficier d’un bouclier protecteur qui absorbe 488 points de dégâts. Ne peut se produire plus d’une fois toutes les 60 s. (Chance d'occurence :2%, 1min de recharge)",
+              "tone": "grey"
+            },
+            {
+              "text": "(5) Set : Vos incantations de sorts ont 5 % de chances de vous donner 200 points de mana. (Chance d'occurence :5%)",
+              "tone": "grey"
+            },
+            {
+              "text": "(6) Set : Rend 8 points de mana toutes les 5 secondes.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 2 po 30 pa 33 pc"
+            }
+          ]
         },
         {
           "itemId": 16721,
-          "name": "Tunique Sombreruse"
+          "name": "Tunique Sombreruse",
+          "icon": "inv_chest_leather_07",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Torse",
+              "right": "Cuir"
+            },
+            {
+              "text": "Armure : 176"
+            },
+            {
+              "text": "+26 Agilité"
+            },
+            {
+              "text": "+13 Endurance"
+            },
+            {
+              "text": "+12 Esprit"
+            },
+            {
+              "text": "Durabilité 100 / 100"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 0.8%.",
+              "tone": "green"
+            },
+            {
+              "text": "Armure Sombreruse (0/8)",
+              "tone": "yellow"
+            },
+            {
+              "text": "Ceinture Sombreruse"
+            },
+            {
+              "text": "Bottes Sombreruse"
+            },
+            {
+              "text": "Brassards Sombreruse"
+            },
+            {
+              "text": "Tunique Sombreruse"
+            },
+            {
+              "text": "Spallières Sombreruse"
+            },
+            {
+              "text": "Pantalon Sombreruse"
+            },
+            {
+              "text": "Gants Sombreruse"
+            },
+            {
+              "text": "Cagoule Sombreruse"
+            },
+            {
+              "text": "(2) Set : +8 à toutes les résistances.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : +30 à la puissance d'attaque.",
+              "tone": "grey"
+            },
+            {
+              "text": "(4) Set : Un coup qui vous touche en combat a 5 % de chances de dissiper un effet de ralentissement qui vous affecte. Ne peut se produire qu’une fois toutes les 60 s. (Chance d'occurence :5%, 1min de recharge)",
+              "tone": "grey"
+            },
+            {
+              "text": "(5) Set : Confère une chance de récupérer 20 points d’énergie lors d’une attaque en mêlée.",
+              "tone": "grey"
+            },
+            {
+              "text": "(6) Set : Rend 15 points de vie toutes les 5 sec.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 2 po 87 pa 91 pc"
+            }
+          ]
         },
         {
           "itemId": 22268,
-          "name": "Emblème draconique imprégné"
+          "name": "Emblème draconique imprégné",
+          "icon": "inv_jewelry_talisman_09",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Bijou"
+            },
+            {
+              "text": "+15 à la résistance Feu"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : Lorsque vous lancez un sort néfaste, vous avez une chance d’augmenter les dégâts et soins des sorts de nature de 35 au maximum pendant 10 sec. Les dégâts de ce sort sont doublés contre les cibles draconiennes.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 30 pa 33 pc"
+            }
+          ]
         },
         {
           "itemId": 16726,
-          "name": "Cuirasse de Sancteforge"
+          "name": "Cuirasse de Sancteforge",
+          "icon": "inv_chest_plate03",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Torse",
+              "right": "Plaques"
+            },
+            {
+              "text": "Armure : 657"
+            },
+            {
+              "text": "+13 Force"
+            },
+            {
+              "text": "+21 Endurance"
+            },
+            {
+              "text": "+16 Intelligence"
+            },
+            {
+              "text": "+8 Esprit"
+            },
+            {
+              "text": "Durabilité 135 / 135"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 0.5%.",
+              "tone": "green"
+            },
+            {
+              "text": "Armure de Sancteforge (0/8)",
+              "tone": "yellow"
+            },
+            {
+              "text": "Ceinture de Sancteforge"
+            },
+            {
+              "text": "Bottes de Sancteforge"
+            },
+            {
+              "text": "Brassards de Sancteforge"
+            },
+            {
+              "text": "Cuirasse de Sancteforge"
+            },
+            {
+              "text": "Gantelets de Sancteforge"
+            },
+            {
+              "text": "Jambières de Sancteforge"
+            },
+            {
+              "text": "Spallières de Sancteforge"
+            },
+            {
+              "text": "Casque de Sancteforge"
+            },
+            {
+              "text": "(2) Set : +8 à toutes les résistances.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : Augmente les dégâts et les soins produits par les sorts et effets magiques de 18 au maximum.",
+              "tone": "grey"
+            },
+            {
+              "text": "(4) Set : Un sort néfaste qui vous touche a 7 % de chances de réduire au silence le lanceur ou la lanceuse pendant 3 sec. Ne peut se produire qu’une fois toutes les 60 s. (Chance d'occurence :7%, 1min de recharge)",
+              "tone": "grey"
+            },
+            {
+              "text": "(5) Set : Vous confère une chance lors des attaques automatiques de mêlée et des incantations d’augmenter vos dégâts et vos soins produits par les sorts et effets magiques de 65 au maximum pendant 10 sec.",
+              "tone": "grey"
+            },
+            {
+              "text": "(6) Set : Rend 8 points de mana toutes les 5 secondes.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 4 po 3 pa 7 pc"
+            }
+          ]
         },
         {
           "itemId": 16666,
-          "name": "Haubergeon des éléments"
+          "name": "Haubergeon des éléments",
+          "icon": "inv_chest_chain_11",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Torse",
+              "right": "Mailles"
+            },
+            {
+              "text": "Armure : 370"
+            },
+            {
+              "text": "+13 Endurance"
+            },
+            {
+              "text": "+20 Intelligence"
+            },
+            {
+              "text": "Durabilité 120 / 120"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 23 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : vos sorts pénètrent 2 de la résistance magique.",
+              "tone": "green"
+            },
+            {
+              "text": "Les Eléments (0/8)",
+              "tone": "yellow"
+            },
+            {
+              "text": "Corde des éléments"
+            },
+            {
+              "text": "Bottes des éléments"
+            },
+            {
+              "text": "Manchettes des éléments"
+            },
+            {
+              "text": "Coiffe des éléments"
+            },
+            {
+              "text": "Gantelets des éléments"
+            },
+            {
+              "text": "Kilt des éléments"
+            },
+            {
+              "text": "Espauliers des éléments"
+            },
+            {
+              "text": "Haubergeon des éléments"
+            },
+            {
+              "text": "(2) Set : +8 à toutes les résistances.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : Augmente les dégâts et les soins produits par les sorts et effets magiques de 18 au maximum.",
+              "tone": "grey"
+            },
+            {
+              "text": "(4) Set : Un coup qui vous touche en combat en mêlée a 5 % de chances d’infliger l’effet Désarmement au personnage assaillant pendant 4 sec. Ne peut se produire qu’une fois toutes les 60 s. (Chance d'occurence :5%, 1min de recharge)",
+              "tone": "grey"
+            },
+            {
+              "text": "(5) Set : Vous confère une chance lors des attaques automatiques de mêlée et des incantations d’augmenter vos dégâts et vos soins produits par les sorts et effets magiques de 65 au maximum pendant 10 sec.",
+              "tone": "grey"
+            },
+            {
+              "text": "(6) Set : Rend 8 points de mana toutes les 5 secondes.",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 3 po 45 pa 49 pc"
+            }
+          ]
         },
         {
           "itemId": 15730,
-          "name": "Patron : Cuirasse en écailles de dragon rouge"
+          "name": "Patron : Cuirasse en écailles de dragon rouge",
+          "icon": "inv_scroll_03",
+          "quality": 3,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 61",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Travail du cuir (290) requis"
+            },
+            {
+              "text": "Requiert Travail du cuir d'écailles de dragon"
+            },
+            {
+              "text": "Utilise: Vous apprend à confectionner une Cuirasse en écailles de dragon rouge.",
+              "tone": "green"
+            },
+            {
+              "text": "Cuirasse en écailles de dragon rouge"
+            },
+            {
+              "text": "Niveau d'objet 61",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand équipé"
+            },
+            {
+              "text": "Torse",
+              "right": "Mailles"
+            },
+            {
+              "text": "Armure : 360"
+            },
+            {
+              "text": "+20 à la résistance Feu"
+            },
+            {
+              "text": "Durabilité 120 / 120"
+            },
+            {
+              "text": "Niveau 56 requis"
+            },
+            {
+              "text": "Équipé : augmente les soins d’un maximum de 57 et les dégâts d’un maximum de 19 pour tous les sorts et effets magiques.",
+              "tone": "green"
+            },
+            {
+              "text": "Requiert Cuir robuste (40), Ecaille de dragon rouge (30), Fil runique"
+            },
+            {
+              "text": "Prix de vente : 30 pa"
+            }
+          ]
         },
         {
           "itemId": 12592,
-          "name": "Lame noire de Shahram"
+          "name": "Lame noire de Shahram",
+          "icon": "inv_sword_29",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 63",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Deux mains",
+              "right": "Epée"
+            },
+            {
+              "text": "Dégâts : 166 - 250",
+              "right": "Vitesse 3.50"
+            },
+            {
+              "text": "(59.43 dégâts par seconde)"
+            },
+            {
+              "text": "Durabilité 120 / 120"
+            },
+            {
+              "text": "Niveau 58 requis"
+            },
+            {
+              "text": "Chances quand vous touchez : Invoque l'Esprit Infernal de Shahram.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 9 po 59 pa 71 pc"
+            }
+          ]
         }
       ]
     }

@@ -1,5 +1,6 @@
 import { classLabel } from "./characterClasses.ts";
 import { canEquip, type ItemKind } from "./equipment.ts";
+import type { ItemLook } from "./itemLooks.ts";
 
 /** An item that a boss of the event's raids can drop. */
 export interface LootItem {
@@ -9,6 +10,7 @@ export interface LootItem {
   bossName: string;
   /** What the game says of it, once an addon read it: who may equip it. */
   kind: ItemKind | undefined;
+  look: ItemLook;
 }
 
 /** A soft reserve made with the character of a sign-up. */

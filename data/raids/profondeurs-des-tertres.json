@@ -8,27 +8,277 @@
       "loot": [
         {
           "itemId": 278666,
-          "name": "Arc en corne à corde de cristal"
+          "name": "Arc en corne à corde de cristal",
+          "icon": "inv_bow_1h_raidbarrowc60_d_01",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "À distance",
+              "right": "Arc"
+            },
+            {
+              "text": "Dégâts : 69 - 130",
+              "right": "Vitesse 2.70"
+            },
+            {
+              "text": "(36.85 dégâts par seconde)"
+            },
+            {
+              "text": "+6 Endurance"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équiper : +14 de puissance d’attaque.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 6 po 13 pa 32 pc"
+            }
+          ]
         },
         {
           "itemId": 18204,
-          "name": "Fourrure d'Eskhandar"
+          "name": "Fourrure d'Eskhandar",
+          "icon": "inv_misc_cape_07",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Dos"
+            },
+            {
+              "text": "Armure : 50"
+            },
+            {
+              "text": "+15 Endurance"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Esprit d'Eskhandar (0/4)",
+              "tone": "yellow"
+            },
+            {
+              "text": "[Eskhandar's Right Claw]"
+            },
+            {
+              "text": "[Eskhandar's Left Claw]"
+            },
+            {
+              "text": "[Eskhandar's Pelt]"
+            },
+            {
+              "text": "[Eskhandar's Collar]"
+            },
+            {
+              "text": "(2) Set : +30 de puissance d’attaque contre les humanoïdes.",
+              "tone": "grey"
+            },
+            {
+              "text": "(3) Set : Augmente vos chances de coup critique de 1.0 %. Cet effet est doublé la nuit.",
+              "tone": "grey"
+            },
+            {
+              "text": "(4) Set : Sur un coup en mêlée, 1 % de chances d’appeler l’esprit d’Eskhandar qui vous protégera au combat pendant 2 min. (Chance d'occurence :1%, 2min de recharge)",
+              "tone": "grey"
+            },
+            {
+              "text": "Prix de vente : 2 po 53 pa 93 pc"
+            }
+          ]
         },
         {
           "itemId": 278616,
-          "name": "Cordelière en peau-d'hiver"
+          "name": "Cordelière en peau-d'hiver",
+          "icon": "inv_belt_03",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Taille",
+              "right": "Cuir"
+            },
+            {
+              "text": "Armure : 111"
+            },
+            {
+              "text": "+14 Force"
+            },
+            {
+              "text": "+13 Agilité"
+            },
+            {
+              "text": "+14 Endurance"
+            },
+            {
+              "text": "+13 Intelligence"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : réduit les chances que vos attaques soient esquivées ou parées de 0.9%.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 13 pa 99 pc"
+            }
+          ]
         },
         {
           "itemId": 278611,
-          "name": "Garde-jambes du froid cinglant"
+          "name": "Garde-jambes du froid cinglant",
+          "icon": "inv_pants_mail_15",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Jambes",
+              "right": "Mailles"
+            },
+            {
+              "text": "Armure : 364"
+            },
+            {
+              "text": "+26 Force"
+            },
+            {
+              "text": "+18 Endurance"
+            },
+            {
+              "text": "+17 Intelligence"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : Augmente vos chances de coup critique de 1.0 %. Cet effet est doublé dans les zones enneigées.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 5 po 20 pc"
+            }
+          ]
         },
         {
           "itemId": 278656,
-          "name": "Bottes de neige"
+          "name": "Bottes de neige",
+          "icon": "inv_boots_cloth_16",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Pieds",
+              "right": "Mailles"
+            },
+            {
+              "text": "Armure : 286"
+            },
+            {
+              "text": "+16 Endurance"
+            },
+            {
+              "text": "+13 Intelligence"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : Augmente de 21 au maximum les dégâts et les soins produits par les sorts et effets magiques. Cet effet est doublé dans les zones enneigées.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 3 po 93 pa 88 pc"
+            }
+          ]
         },
         {
           "itemId": 278657,
-          "name": "Garde-bras du puits profond"
+          "name": "Garde-bras du puits profond",
+          "icon": "inv_misc_desecrated_platebracer",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Poignets",
+              "right": "Plaques"
+            },
+            {
+              "text": "Armure : 323"
+            },
+            {
+              "text": "+13 Endurance"
+            },
+            {
+              "text": "+10 Intelligence"
+            },
+            {
+              "text": "Rend +4 points de mana toutes les 5 secondes.",
+              "tone": "green"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente les soins d’un maximum de 26 et les dégâts d’un maximum de 9 pour tous les sorts et effets magiques.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 3 po 7 pa 84 pc"
+            }
+          ]
         }
       ]
     },
@@ -38,7 +288,45 @@
       "loot": [
         {
           "itemId": 278931,
-          "name": "Cuirasse de la lune noyée"
+          "name": "Cuirasse de la lune noyée",
+          "icon": "inv_chest_chain_11",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Torse",
+              "right": "Mailles"
+            },
+            {
+              "text": "Armure : 416"
+            },
+            {
+              "text": "+23 Endurance"
+            },
+            {
+              "text": "+23 Intelligence"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 0.5%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 27 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 5 po 2 pa 13 pc"
+            }
+          ]
         }
       ]
     },
@@ -48,15 +336,135 @@
       "loot": [
         {
           "itemId": 278921,
-          "name": "Anneau des diamants pourpres"
+          "name": "Anneau des diamants pourpres",
+          "icon": "inv_jewelry_ring_09",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Unique - Équipé"
+            },
+            {
+              "text": "Doigt"
+            },
+            {
+              "text": "+16 Force"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : réduit les chances que vos attaques soient esquivées ou parées de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 19 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 3 po 47 pa 21 pc"
+            }
+          ]
         },
         {
           "itemId": 278662,
-          "name": "Atours à l'éclat infini"
+          "name": "Atours à l'éclat infini",
+          "icon": "inv_chest_cloth_12",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Torse",
+              "right": "Tissu"
+            },
+            {
+              "text": "Armure : 100"
+            },
+            {
+              "text": "+26 Endurance"
+            },
+            {
+              "text": "+18 Esprit"
+            },
+            {
+              "text": "+12 à la résistance Arcane"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente les soins d’un maximum de 29 et les dégâts d’un maximum de 10 pour tous les sorts et effets magiques.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 3 po 22 pa 12 pc"
+            }
+          ]
         },
         {
           "itemId": 278614,
-          "name": "Stratactite"
+          "name": "Stratactite",
+          "icon": "inv_polearm_2h_raidbarrowc60_d_01",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Deux mains",
+              "right": "Armes d'hast"
+            },
+            {
+              "text": "Dégâts : 177 - 266",
+              "right": "Vitesse 3.60"
+            },
+            {
+              "text": "(61.53 dégâts par seconde)"
+            },
+            {
+              "text": "+24 Agilité"
+            },
+            {
+              "text": "+16 Endurance"
+            },
+            {
+              "text": "+23 Intelligence"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : +21 à la puissance d’attaque contre les géants.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 10 po 53 pa 74 pc"
+            }
+          ]
         }
       ]
     },
@@ -66,15 +474,129 @@
       "loot": [
         {
           "itemId": 278934,
-          "name": "Jambards tissés d'effroi"
+          "name": "Jambards tissés d'effroi",
+          "icon": "inv_pants_13",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Jambes",
+              "right": "Tissu"
+            },
+            {
+              "text": "Armure : 88"
+            },
+            {
+              "text": "+20 Endurance"
+            },
+            {
+              "text": "+20 Esprit"
+            },
+            {
+              "text": "+12 à la résistance Ombre"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 21 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 3 po 38 pa 48 pc"
+            }
+          ]
         },
         {
           "itemId": 278938,
-          "name": "Gantelets de poigne-venin"
+          "name": "Gantelets de poigne-venin",
+          "icon": "inv_gauntlets_10",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Mains",
+              "right": "Plaques"
+            },
+            {
+              "text": "Armure : 461"
+            },
+            {
+              "text": "+18 Endurance"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente les soins d’un maximum de 31 et les dégâts d’un maximum de 10 pour tous les sorts et effets magiques.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : Vos sorts de soins ont 7 % de chances de dissiper 1 effet de poison affectant la cible. (Chance d'occurence :7%, 100ms de recharge)",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 3 po 2 pa 24 pc"
+            }
+          ]
         },
         {
           "itemId": 279496,
-          "name": "Solerets de tisse-couvée"
+          "name": "Solerets de tisse-couvée",
+          "icon": "inv_boots_plate_02",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 75",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Pieds",
+              "right": "Plaques"
+            },
+            {
+              "text": "Armure : 581"
+            },
+            {
+              "text": "+15 Endurance"
+            },
+            {
+              "text": "+14 Intelligence"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente les soins d’un maximum de 66 et les dégâts d’un maximum de 22 pour tous les sorts et effets magiques.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 7 po 14 pa 32 pc"
+            }
+          ]
         }
       ]
     },
@@ -84,27 +606,246 @@
       "loot": [
         {
           "itemId": 278669,
-          "name": "Couperet noiregueule"
+          "name": "Couperet noiregueule",
+          "icon": "inv_axe_2h_raidbarrowc60_d_01",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Deux mains",
+              "right": "Hache"
+            },
+            {
+              "text": "Dégâts : 157 - 236",
+              "right": "Vitesse 3.20"
+            },
+            {
+              "text": "(61.41 dégâts par seconde)"
+            },
+            {
+              "text": "+31 Agilité"
+            },
+            {
+              "text": "+22 Endurance"
+            },
+            {
+              "text": "+14 Intelligence"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 1.4%.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 10 po 61 pa 88 pc"
+            }
+          ]
         },
         {
           "itemId": 278668,
-          "name": "La griffe nouée"
+          "name": "La griffe nouée",
+          "icon": "inv_misc_monsterclaw_03",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Main droite",
+              "right": "Arme de pugilat"
+            },
+            {
+              "text": "Dégâts : 53 - 98",
+              "right": "Vitesse 2.40"
+            },
+            {
+              "text": "(31.46 dégâts par seconde)"
+            },
+            {
+              "text": "+10 Endurance"
+            },
+            {
+              "text": "+8 Intelligence"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 94 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : vos sorts pénètrent 3 de la résistance magique.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente les dégâts des sorts et effets magiques contre les bêtes d’un maximum de 14.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 8 po 24 pa 3 pc"
+            }
+          ]
         },
         {
           "itemId": 278963,
-          "name": "Totem des anciens"
+          "name": "Totem des anciens",
+          "icon": "inv_relics_totemofrebirth",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Relique",
+              "right": "Totem"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : Les dégâts de Nova de feu prolongent les effets de Horion de flamme sur la cible de 1 s. Lorsque la cible est une bête, les effets sont prolongés de 2 s de plus.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 43 pa 52 pc"
+            }
+          ]
         },
         {
           "itemId": 278962,
-          "name": "Pelage du présage"
+          "name": "Pelage du présage",
+          "icon": "inv_cape_mail_raidhunterhyjalc60_d_01",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Dos"
+            },
+            {
+              "text": "Armure : 50"
+            },
+            {
+              "text": "+18 Agilité"
+            },
+            {
+              "text": "+16 Endurance"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 0.5%.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 42 pa 61 pc"
+            }
+          ]
         },
         {
           "itemId": 278947,
-          "name": "Mains des ancêtres"
+          "name": "Mains des ancêtres",
+          "icon": "inv_gauntlets_07",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Mains",
+              "right": "Cuir"
+            },
+            {
+              "text": "Armure : 123"
+            },
+            {
+              "text": "+16 Intelligence"
+            },
+            {
+              "text": "+16 Esprit"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente les soins d’un maximum de 53 et les dégâts d’un maximum de 18 pour tous les sorts et effets magiques.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 7 pa 74 pc"
+            }
+          ]
         },
         {
           "itemId": 278961,
-          "name": "Solerets de trembleterre"
+          "name": "Solerets de trembleterre",
+          "icon": "inv_boots_plate_04",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Pieds",
+              "right": "Plaques"
+            },
+            {
+              "text": "Armure : 507"
+            },
+            {
+              "text": "+18 Force"
+            },
+            {
+              "text": "+19 Endurance"
+            },
+            {
+              "text": "+8 à la résistance Feu"
+            },
+            {
+              "text": "+9 à la résistance Nature"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : réduit les chances que vos attaques soient esquivées ou parées de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 4 po 22 pa 12 pc"
+            }
+          ]
         }
       ]
     },

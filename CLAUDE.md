@@ -88,6 +88,10 @@ Raids et soft reserves (SR), attribution et suivi du loot, paris, missions, titr
   appelle `/api/cron/calendrier` toutes les 5 minutes : soirées à garder, annonces des soirées ouvertes
   (`publishOpened`, qui republie aussi un événement que Discord a manqué). Seule l'heure de début s'affiche (décision
   du propriétaire).
+  Sur le site, un objet des raids s'affiche comme dans le jeu (demande du propriétaire du 10 décembre ; tableau des
+  SR, correction des SR, historique du butin) : son icône, son nom dans la couleur de sa qualité et, au survol, son
+  infobulle (`ItemName`, `/api/objets/<id>`), tirées des données des raids (`npm run fetch-items`, infobulles
+  françaises de Wowhead, `data/raids/README.md`).
   En jeu : inscrits (icône de rôle, couleur de classe), mes SR, SR du raid avec SR+, invitations (Rejoindre invite les
   inscrits attendus avec leur personnage principal, Inviter tout le roster, passage en raid à la première
   acceptation).

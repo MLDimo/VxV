@@ -8,6 +8,7 @@ const item = (itemId: number, raidName: string, bossName: string): BoardItem => 
   raidName,
   bossName,
   kind: undefined,
+  look: { icon: undefined, quality: undefined },
   reservedBy: [],
   alreadyOwnedBy: 0,
   excluded: false,

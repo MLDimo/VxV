@@ -1,7 +1,8 @@
 import { parseItemKinds } from "../domain/itemKinds.ts";
+import type { ItemTooltip } from "../domain/itemLooks.ts";
 import type { UnitOfWork } from "./ports.ts";
 
-/** The raids' items as the members' addons read them in game: what the game says of each, who may equip it. */
+/** The raids' items: what the game says of each as the members' addons read it, and their tooltips. */
 export function createItems({ unitOfWork }: { unitOfWork: UnitOfWork }) {
   return {
     /**
@@ -11,6 +12,11 @@ export function createItems({ unitOfWork }: { unitOfWork: UnitOfWork }) {
     recordKindsFromGame(texts: readonly string[]): Promise<number> {
       const readings = texts.flatMap(parseItemKinds);
       return unitOfWork.run(({ items }) => items.saveKinds(readings));
+    },
+
+    /** An item's tooltip, shown to members as the game draws it; undefined for an item the raids do not drop. */
+    tooltip(itemId: number): Promise<ItemTooltip | undefined> {
+      return unitOfWork.run(({ items }) => items.tooltip(itemId));
     },
   };
 }
