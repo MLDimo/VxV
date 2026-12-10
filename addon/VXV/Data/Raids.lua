@@ -32,6 +32,22 @@ VXV_RaidData["profondeurs-des-tertres"] = {
                     itemId = 278657,
                     name = "Garde-bras du puits profond",
                 },
+                {
+                    itemId = 278555,
+                    name = "Casse-phalange de Balafre-Profonde",
+                },
+                {
+                    itemId = 278607,
+                    name = "Épaulettes aurorales",
+                },
+                {
+                    itemId = 278615,
+                    name = "Couronne de la reine terne",
+                },
+                {
+                    itemId = 279493,
+                    name = "Domination de Froidhurle",
+                },
             },
         },
         {
@@ -41,6 +57,14 @@ VXV_RaidData["profondeurs-des-tertres"] = {
                 {
                     itemId = 278931,
                     name = "Cuirasse de la lune noyée",
+                },
+                {
+                    itemId = 278661,
+                    name = "Malexcalibur",
+                },
+                {
+                    itemId = 278933,
+                    name = "Pendentif du contre-courant",
                 },
             },
         },
@@ -60,6 +84,14 @@ VXV_RaidData["profondeurs-des-tertres"] = {
                     itemId = 278614,
                     name = "Stratactite",
                 },
+                {
+                    itemId = 278658,
+                    name = "Rempart cristallin",
+                },
+                {
+                    itemId = 278919,
+                    name = "Bottes de pulsations marcheuses",
+                },
             },
         },
         {
@@ -77,6 +109,26 @@ VXV_RaidData["profondeurs-des-tertres"] = {
                 {
                     itemId = 279496,
                     name = "Solerets de tisse-couvée",
+                },
+                {
+                    itemId = 278660,
+                    name = "Mantelet des crocs jumeaux",
+                },
+                {
+                    itemId = 278664,
+                    name = "Ramée de potence",
+                },
+                {
+                    itemId = 278935,
+                    name = "Gilet des chélicères écarlates",
+                },
+                {
+                    itemId = 278939,
+                    name = "Le fil suspendu",
+                },
+                {
+                    itemId = 278942,
+                    name = "Mantelet en soie tombale",
                 },
             },
         },
@@ -107,6 +159,18 @@ VXV_RaidData["profondeurs-des-tertres"] = {
                 {
                     itemId = 278961,
                     name = "Solerets de trembleterre",
+                },
+                {
+                    itemId = 278958,
+                    name = "Garde-jambes du grand ours",
+                },
+                {
+                    itemId = 278960,
+                    name = "Couronne des Noiregueules",
+                },
+                {
+                    itemId = 279497,
+                    name = "Ceinture de guerre du seigneur sauvage",
                 },
             },
         },
@@ -204,6 +268,22 @@ VXV_RaidData["repaire-onyxia"] = {
                     itemId = 278549,
                     name = "Brassards d'autorité royale",
                 },
+                {
+                    itemId = 278553,
+                    name = "Foulé de Prestor",
+                },
+                {
+                    itemId = 279031,
+                    name = "Heaume corrompu du gardien",
+                },
+                {
+                    itemId = 279032,
+                    name = "Heaume corrompu de la sentinelle",
+                },
+                {
+                    itemId = 279033,
+                    name = "Heaume corrompu du messager",
+                },
             },
         },
     },
@@ -284,6 +364,10 @@ VXV_RaidData["sommet-hyjal"] = {
                     itemId = 278214,
                     name = "Bottes brise-racines",
                 },
+                {
+                    itemId = 278496,
+                    name = "Gantelets brise-astres",
+                },
             },
         },
         {
@@ -354,6 +438,14 @@ VXV_RaidData["sommet-hyjal"] = {
                     itemId = 278424,
                     name = "Ceinturon des noyés",
                 },
+                {
+                    itemId = 278226,
+                    name = "Baguette des plaintes oubliées",
+                },
+                {
+                    itemId = 278422,
+                    name = "Corselet en triste-peau",
+                },
             },
         },
         {
@@ -398,6 +490,22 @@ VXV_RaidData["sommet-hyjal"] = {
                     itemId = 278275,
                     name = "Thorax du serment rompu",
                 },
+                {
+                    itemId = 278272,
+                    name = "Ceinture des tramontanes revigorantes",
+                },
+                {
+                    itemId = 278273,
+                    name = "Roostkeeper's Visage",
+                },
+                {
+                    itemId = 278278,
+                    name = "Libram du ciel sauvage",
+                },
+                {
+                    itemId = 278294,
+                    name = "Salopette de Chandelaube",
+                },
             },
         },
         {
@@ -432,6 +540,34 @@ VXV_RaidData["sommet-hyjal"] = {
                     itemId = 278303,
                     name = "Ceinturon d'étoile fracassante",
                 },
+                {
+                    itemId = 278300,
+                    name = "Manchettes astrales",
+                },
+                {
+                    itemId = 278301,
+                    name = "Marche-phases",
+                },
+                {
+                    itemId = 278302,
+                    name = "Couronne de la chasse du croissant",
+                },
+                {
+                    itemId = 278306,
+                    name = "Mules pasélène",
+                },
+                {
+                    itemId = 278307,
+                    name = "Habits de sculpte-astre",
+                },
+                {
+                    itemId = 278309,
+                    name = "Jambières de pluie d'étoiles",
+                },
+                {
+                    itemId = 278310,
+                    name = "Gantelets de détermination lunaire",
+                },
             },
         },
         {
@@ -462,6 +598,18 @@ VXV_RaidData["sommet-hyjal"] = {
                     itemId = 278480,
                     name = "Bottines de traque-forêt",
                 },
+                {
+                    itemId = 278318,
+                    name = "Headdress of Enduring Faith",
+                },
+                {
+                    itemId = 278320,
+                    name = "Baudrier d'Ala'ro",
+                },
+                {
+                    itemId = 278542,
+                    name = "Garde-poignets sape-rêves",
+                },
             },
         },
         {
@@ -483,6 +631,14 @@ VXV_RaidData["sommet-hyjal"] = {
                 {
                     itemId = 279041,
                     name = "Bottes corrompues de la sentinelle",
+                },
+                {
+                    itemId = 278389,
+                    name = "Pantalon trame-sauvage",
+                },
+                {
+                    itemId = 279040,
+                    name = "Bottes corrompues du gardien",
                 },
             },
         },
@@ -546,6 +702,22 @@ VXV_RaidData["sommet-hyjal"] = {
                     itemId = 272403,
                     name = "Sangle des vaillants",
                 },
+                {
+                    itemId = 278217,
+                    name = "Wyr'raendor, le Fendoir à pourriture",
+                },
+                {
+                    itemId = 278237,
+                    name = "Masque de folie suppurante",
+                },
+                {
+                    itemId = 278239,
+                    name = "Poignes de fin de vie",
+                },
+                {
+                    itemId = 278250,
+                    name = "Brassards de mycéfleur",
+                },
             },
         },
         {
@@ -584,6 +756,30 @@ VXV_RaidData["sommet-hyjal"] = {
                     itemId = 278432,
                     name = "Heaume du réceptacle vide",
                 },
+                {
+                    itemId = 278431,
+                    name = "Espauliers du dieu vide",
+                },
+                {
+                    itemId = 278434,
+                    name = "Brassards en peau spectrale",
+                },
+                {
+                    itemId = 278439,
+                    name = "Solerets monolithiques",
+                },
+                {
+                    itemId = 278504,
+                    name = "Cauchemar de Gharalis",
+                },
+                {
+                    itemId = 278545,
+                    name = "Brassards de fleur-de-l'aube",
+                },
+                {
+                    itemId = 279492,
+                    name = "Bottes de pluie fine",
+                },
             },
         },
         {
@@ -614,6 +810,14 @@ VXV_RaidData["sommet-hyjal"] = {
                     itemId = 279029,
                     name = "Espauliers corrompus de la sentinelle",
                 },
+                {
+                    itemId = 278445,
+                    name = "Protège-bras de l'esprit lié",
+                },
+                {
+                    itemId = 278453,
+                    name = "Amulette murmechaîne",
+                },
             },
         },
         {
@@ -635,6 +839,34 @@ VXV_RaidData["sommet-hyjal"] = {
                 {
                     itemId = 278443,
                     name = "Jambières du conseil antique",
+                },
+                {
+                    itemId = 278218,
+                    name = "Rumination",
+                },
+                {
+                    itemId = 278256,
+                    name = "Ceinture des marches infinies",
+                },
+                {
+                    itemId = 278257,
+                    name = "Garde-poignets liés par les esprits",
+                },
+                {
+                    itemId = 278260,
+                    name = "Couteaux crocs d'âme en peine",
+                },
+                {
+                    itemId = 278264,
+                    name = "Étreintes de Vaelorian",
+                },
+                {
+                    itemId = 278267,
+                    name = "Garde-jambes de baroud d'honneur",
+                },
+                {
+                    itemId = 278526,
+                    name = "Espauliers de Zin-Azshari",
                 },
             },
         },
@@ -671,6 +903,18 @@ VXV_RaidData["sommet-hyjal"] = {
                 {
                     itemId = 280213,
                     name = "Chevalière d'apothéose assombrie",
+                },
+                {
+                    itemId = 279024,
+                    name = "Corselet corrompu du gardien",
+                },
+                {
+                    itemId = 279025,
+                    name = "Corselet corrompu de la sentinelle",
+                },
+                {
+                    itemId = 279026,
+                    name = "Corselet corrompu du messager",
                 },
             },
         },
