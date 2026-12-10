@@ -10,7 +10,7 @@ VXV_RaidData["profondeurs-des-tertres"] = {
             loot = {
                 {
                     itemId = 278666,
-                    name = "Crystalstring Hornbow",
+                    name = "Arc en corne à corde de cristal",
                 },
                 {
                     itemId = 18204,
@@ -18,19 +18,19 @@ VXV_RaidData["profondeurs-des-tertres"] = {
                 },
                 {
                     itemId = 278616,
-                    name = "Winterhide Cinch",
+                    name = "Cordelière en peau-d'hiver",
                 },
                 {
                     itemId = 278611,
-                    name = "Legguards of Bitter Cold",
+                    name = "Garde-jambes du froid cinglant",
                 },
                 {
                     itemId = 278656,
-                    name = "Snowrunners",
+                    name = "Bottes de neige",
                 },
                 {
                     itemId = 278657,
-                    name = "Deepwell Armguards",
+                    name = "Garde-bras du puits profond",
                 },
             },
         },
@@ -40,7 +40,7 @@ VXV_RaidData["profondeurs-des-tertres"] = {
             loot = {
                 {
                     itemId = 278931,
-                    name = "Breastplate of the Drowned Moon",
+                    name = "Cuirasse de la lune noyée",
                 },
             },
         },
@@ -50,11 +50,15 @@ VXV_RaidData["profondeurs-des-tertres"] = {
             loot = {
                 {
                     itemId = 278921,
-                    name = "Ring of Violet Diamonds",
+                    name = "Anneau des diamants pourpres",
                 },
                 {
                     itemId = 278662,
-                    name = "Garb of Endless Gleam",
+                    name = "Atours à l'éclat infini",
+                },
+                {
+                    itemId = 278614,
+                    name = "Stratactite",
                 },
             },
         },
@@ -64,15 +68,15 @@ VXV_RaidData["profondeurs-des-tertres"] = {
             loot = {
                 {
                     itemId = 278934,
-                    name = "Dreadspun Legwraps",
+                    name = "Jambards tissés d'effroi",
                 },
                 {
                     itemId = 278938,
-                    name = "Venomclasp Gauntlets",
+                    name = "Gantelets de poigne-venin",
                 },
                 {
                     itemId = 279496,
-                    name = "Broodweaver's Sabatons",
+                    name = "Solerets de tisse-couvée",
                 },
             },
         },
@@ -82,27 +86,27 @@ VXV_RaidData["profondeurs-des-tertres"] = {
             loot = {
                 {
                     itemId = 278669,
-                    name = "Blackmaw Chopper",
+                    name = "Couperet noiregueule",
                 },
                 {
                     itemId = 278668,
-                    name = "The Tangleclaw",
+                    name = "La griffe nouée",
                 },
                 {
                     itemId = 278963,
-                    name = "Totem of Elders",
+                    name = "Totem des anciens",
                 },
                 {
                     itemId = 278962,
-                    name = "Omenfur Pelt",
+                    name = "Pelage du présage",
                 },
                 {
                     itemId = 278947,
-                    name = "Hands of the Ancestors",
+                    name = "Mains des ancêtres",
                 },
                 {
                     itemId = 278961,
-                    name = "Earthshaker Sabatons",
+                    name = "Solerets de trembleterre",
                 },
             },
         },
@@ -138,7 +142,7 @@ VXV_RaidData["repaire-onyxia"] = {
             loot = {
                 {
                     itemId = 228166,
-                    name = "Clé de la ville",
+                    name = "Clé du royaume",
                 },
                 {
                     itemId = 17075,
@@ -150,7 +154,7 @@ VXV_RaidData["repaire-onyxia"] = {
                 },
                 {
                     itemId = 278551,
-                    name = "Matron's Call",
+                    name = "Appel de la matrone",
                 },
                 {
                     itemId = 228162,
@@ -182,23 +186,23 @@ VXV_RaidData["repaire-onyxia"] = {
                 },
                 {
                     itemId = 278550,
-                    name = "Regent's Veil",
+                    name = "Voile de la régente",
                 },
                 {
                     itemId = 279047,
-                    name = "Black Court Bindings",
+                    name = "Liens de la cour noire",
                 },
                 {
                     itemId = 278548,
-                    name = "Sash of the Broodmother",
+                    name = "Écharpe de la mère des couvées",
                 },
                 {
                     itemId = 278552,
-                    name = "Grips of Influence",
+                    name = "Poignes d'influence",
                 },
                 {
                     itemId = 278549,
-                    name = "Bracers of Royal Authority",
+                    name = "Brassards d'autorité royale",
                 },
             },
         },
@@ -214,71 +218,71 @@ VXV_RaidData["sommet-hyjal"] = {
             loot = {
                 {
                     itemId = 278202,
-                    name = "Dreampiercer",
+                    name = "Perce-rêves",
                 },
                 {
                     itemId = 278209,
-                    name = "Bandalar's Grasp",
+                    name = "Emprise de Bandalar",
                 },
                 {
                     itemId = 278208,
-                    name = "Seed of Eternity",
+                    name = "Graine d'éternité",
                 },
                 {
                     itemId = 278519,
-                    name = "Votive Ring",
+                    name = "Anneau votif",
                 },
                 {
                     itemId = 278215,
-                    name = "Drape of the Black Thorn",
+                    name = "Drapé de l'épine noire",
                 },
                 {
                     itemId = 278210,
-                    name = "Moonwake Bands",
+                    name = "Poignets de veillée sélène",
                 },
                 {
                     itemId = 278203,
-                    name = "Moonwoven Leggings",
+                    name = "Jambières trame-lune",
                 },
                 {
                     itemId = 278212,
-                    name = "Mantle of the Greatstag",
+                    name = "Mantelet du grand cerf",
                 },
                 {
                     itemId = 278509,
-                    name = "Vest of the Lightless Sky",
+                    name = "Gilet du ciel enténébré",
                 },
                 {
                     itemId = 278204,
-                    name = "Wildkeeper's Cord",
+                    name = "Corde de gardien sauvage",
                 },
                 {
                     itemId = 278211,
-                    name = "Grovewalker Treads",
+                    name = "Bottines de marcheur du bosquet",
                 },
                 {
                     itemId = 278206,
-                    name = "Dreamcaller's Visage",
+                    name = "Visage de mande-rêves",
                 },
                 {
                     itemId = 278213,
-                    name = "Stormroot Bindings",
+                    name = "Manchettes racinorages",
                 },
                 {
                     itemId = 278205,
-                    name = "Longwatch Handguards",
+                    name = "Garde-mains longue-veille",
                 },
                 {
                     itemId = 278207,
-                    name = "Ironoak Breastplate",
+                    name = "Cuirasse en chênefer",
                 },
                 {
                     itemId = 278513,
-                    name = "Belt of Fallen Kingdoms",
+                    name = "Ceinture des royaumes déchus",
                 },
                 {
                     itemId = 278214,
-                    name = "Rootbreaker Boots",
+                    name = "Bottes brise-racines",
                 },
             },
         },
@@ -288,67 +292,67 @@ VXV_RaidData["sommet-hyjal"] = {
             loot = {
                 {
                     itemId = 278227,
-                    name = "Dreadmire Hatchet",
+                    name = "Hachette du Noir bourbier",
                 },
                 {
                     itemId = 278419,
-                    name = "Old Gloomlurker Eye",
+                    name = "Œil du vieux Sombrerôdeur",
                 },
                 {
                     itemId = 278426,
-                    name = "Gloomrunner's Ring",
+                    name = "Anneau de tristecourse",
                 },
                 {
                     itemId = 278514,
-                    name = "Shroud of Bygone Thrones",
+                    name = "Voile des trônes d'antan",
                 },
                 {
                     itemId = 278420,
-                    name = "Robe of Unseen Whispers",
+                    name = "Robe des murmures indicibles",
                 },
                 {
                     itemId = 278413,
-                    name = "Mirewoven Mitts",
+                    name = "Mitaines trame-bourbier",
                 },
                 {
                     itemId = 278508,
-                    name = "Last Seer's Handwraps",
+                    name = "Protège-mains du dernier devin",
                 },
                 {
                     itemId = 278421,
-                    name = "Spaulders of Lost Paths",
+                    name = "Spallières des chemins perdus",
                 },
                 {
                     itemId = 278414,
-                    name = "Miststalker Leggings",
+                    name = "Jambières de traqueur des brumes",
                 },
                 {
                     itemId = 278503,
-                    name = "Boots of Hidden Tracks",
+                    name = "Bottes des chemins cachés",
                 },
                 {
                     itemId = 278417,
-                    name = "Helm of the Murkwatch",
+                    name = "Heaume de la morne sentinelle",
                 },
                 {
                     itemId = 278510,
-                    name = "Thunderwake Handguards",
+                    name = "Garde-mains éveille-tonnerre",
                 },
                 {
                     itemId = 278416,
-                    name = "Belt of Faded Steps",
+                    name = "Ceinture des traces effacées",
                 },
                 {
                     itemId = 278425,
-                    name = "Patient Terror Pauldrons",
+                    name = "Espauliers de terreur inlassable",
                 },
                 {
                     itemId = 278418,
-                    name = "Suffocating Gauntlets",
+                    name = "Gantelets suffocants",
                 },
                 {
                     itemId = 278424,
-                    name = "Girdle of the Drowned",
+                    name = "Ceinturon des noyés",
                 },
             },
         },
@@ -358,15 +362,15 @@ VXV_RaidData["sommet-hyjal"] = {
             loot = {
                 {
                     itemId = 278520,
-                    name = "Moonscribe Trousers",
+                    name = "Chausses scribe-lune",
                 },
                 {
                     itemId = 278254,
-                    name = "Footwraps of the Fallen Watch",
+                    name = "Bottillons de la vigie déchue",
                 },
                 {
                     itemId = 278266,
-                    name = "Legionstriders",
+                    name = "Foulées de la légion",
                 },
             },
         },
@@ -376,23 +380,23 @@ VXV_RaidData["sommet-hyjal"] = {
             loot = {
                 {
                     itemId = 278220,
-                    name = "Stormwraith's Talon",
+                    name = "Serre de Voltombre",
                 },
                 {
                     itemId = 278219,
-                    name = "Featherstorm Longbow",
+                    name = "Arc long tempête-de-plumes",
                 },
                 {
                     itemId = 278546,
-                    name = "Shockseed Amulet",
+                    name = "Amulette de graine de choc",
                 },
                 {
                     itemId = 278280,
-                    name = "Tempestwing Circlet",
+                    name = "Diadème aile-de-tempête",
                 },
                 {
                     itemId = 278275,
-                    name = "Cuirass of the Broken Oath",
+                    name = "Thorax du serment rompu",
                 },
             },
         },
@@ -402,31 +406,31 @@ VXV_RaidData["sommet-hyjal"] = {
             loot = {
                 {
                     itemId = 278221,
-                    name = "Eventide Blade",
+                    name = "Lame de la nuit tombante",
                 },
                 {
                     itemId = 278305,
-                    name = "Wand of Pale Light",
+                    name = "Baguette de la pâle lueur",
                 },
                 {
                     itemId = 278304,
-                    name = "Prism of Duality",
+                    name = "Prisme de dualité",
                 },
                 {
                     itemId = 278311,
-                    name = "Ring of Last Light",
+                    name = "Anneau de la dernière lueur",
                 },
                 {
                     itemId = 278299,
-                    name = "Robe of Veiled Stars",
+                    name = "Robe des astres voilés",
                 },
                 {
                     itemId = 278524,
-                    name = "Moon Guard Warhelm",
+                    name = "Heaume de guerre de garde de la Lune",
                 },
                 {
                     itemId = 278303,
-                    name = "Shattering Star Girdle",
+                    name = "Ceinturon d'étoile fracassante",
                 },
             },
         },
@@ -436,27 +440,27 @@ VXV_RaidData["sommet-hyjal"] = {
             loot = {
                 {
                     itemId = 278317,
-                    name = "Shroud of Vitality",
+                    name = "Voile de vitalité",
                 },
                 {
                     itemId = 278312,
-                    name = "Frozen Shoulderpads",
+                    name = "Protège-épaules glacés",
                 },
                 {
                     itemId = 278541,
-                    name = "Vest of Unshackled Beasts",
+                    name = "Gilet des bêtes désenchaînées",
                 },
                 {
                     itemId = 278313,
-                    name = "Cowl of Winter's Grace",
+                    name = "Capuche de grâce de l'hiver",
                 },
                 {
                     itemId = 278319,
-                    name = "Leggings of the White Summit",
+                    name = "Jambières du sommet blanc",
                 },
                 {
                     itemId = 278480,
-                    name = "Foreststalker Treads",
+                    name = "Bottines de traque-forêt",
                 },
             },
         },
@@ -466,11 +470,11 @@ VXV_RaidData["sommet-hyjal"] = {
             loot = {
                 {
                     itemId = 278412,
-                    name = "Cloak of the Unerring",
+                    name = "Cape de l'infaillible",
                 },
                 {
                     itemId = 278390,
-                    name = "Godhunter Grips",
+                    name = "Poignes de chasse-dieux",
                 },
                 {
                     itemId = 279042,
@@ -488,55 +492,55 @@ VXV_RaidData["sommet-hyjal"] = {
             loot = {
                 {
                     itemId = 278271,
-                    name = "Seed of Unreason",
+                    name = "Graine de déraison",
                 },
                 {
                     itemId = 278270,
-                    name = "Decayer's Drape",
+                    name = "Drapé de décomposition",
                 },
                 {
                     itemId = 278247,
-                    name = "Hood of Twisted Renewal",
+                    name = "Chaperon du renouveau distordu",
                 },
                 {
                     itemId = 279484,
-                    name = "Shawl of the Seventh Vision",
+                    name = "Châle de la septième vision",
                 },
                 {
                     itemId = 278236,
-                    name = "Robe of Withered Boughs",
+                    name = "Robe des rameaux flétris",
                 },
                 {
                     itemId = 279485,
-                    name = "Gloves of Unbound Thought",
+                    name = "Gants de réflexion déliée",
                 },
                 {
                     itemId = 278248,
-                    name = "Leggings of Forgotten Duty",
+                    name = "Jambières de devoir oublié",
                 },
                 {
                     itemId = 278251,
-                    name = "Blightbark Hauberk",
+                    name = "Haubert chancrécorce",
                 },
                 {
                     itemId = 278511,
-                    name = "Kaldorei Resistance Leggings",
+                    name = "Jambières de la résistance kaldorei",
                 },
                 {
                     itemId = 278238,
-                    name = "Thornrot Treads",
+                    name = "Bottines putrépines",
                 },
                 {
                     itemId = 279486,
-                    name = "Dynastic Breastplate",
+                    name = "Cuirasse dynastique",
                 },
                 {
                     itemId = 278240,
-                    name = "Rootbound Girdle",
+                    name = "Ceinturon ligeracine",
                 },
                 {
                     itemId = 278253,
-                    name = "Fallen Grove Sabatons",
+                    name = "Solerets du bosquet tombé",
                 },
                 {
                     itemId = 272403,
@@ -550,35 +554,35 @@ VXV_RaidData["sommet-hyjal"] = {
             loot = {
                 {
                     itemId = 278228,
-                    name = "Halberd of Regret",
+                    name = "Hallebarde du regret",
                 },
                 {
                     itemId = 280206,
-                    name = "Abysswalker Greathammer",
+                    name = "Grand marteau de marche-abîme",
                 },
                 {
                     itemId = 279491,
-                    name = "Stagspeaker Sash",
+                    name = "Écharpe parlecerf",
                 },
                 {
                     itemId = 278428,
-                    name = "Cincture of Possession",
+                    name = "Cordelette de possession",
                 },
                 {
                     itemId = 278442,
-                    name = "Sunken Spaulders",
+                    name = "Spallières englouties",
                 },
                 {
                     itemId = 278435,
-                    name = "Bands of the Abyss",
+                    name = "Poignets des abysses",
                 },
                 {
                     itemId = 278436,
-                    name = "Leggings of Borrowed Flesh",
+                    name = "Jambières de chair empruntée",
                 },
                 {
                     itemId = 278432,
-                    name = "Helm of the Empty Vessel",
+                    name = "Heaume du réceptacle vide",
                 },
             },
         },
@@ -588,15 +592,15 @@ VXV_RaidData["sommet-hyjal"] = {
             loot = {
                 {
                     itemId = 278229,
-                    name = "Soulrip Staff",
+                    name = "Bâton d'arrachage d'âme",
                 },
                 {
                     itemId = 278449,
-                    name = "Tunic of the Restless",
+                    name = "Tunique de sans-repos",
                 },
                 {
                     itemId = 278450,
-                    name = "Phantomspeaker Mask",
+                    name = "Masque de parle-fantôme",
                 },
                 {
                     itemId = 279030,
@@ -618,19 +622,19 @@ VXV_RaidData["sommet-hyjal"] = {
             loot = {
                 {
                     itemId = 278269,
-                    name = "Basaltus' Seal",
+                    name = "Sceau de Basaltus",
                 },
                 {
                     itemId = 278259,
-                    name = "Phantom Commander Cloak",
+                    name = "Cape de commandement fantôme",
                 },
                 {
                     itemId = 278456,
-                    name = "Rootbinder's Boots",
+                    name = "Bottes de lieur de racines",
                 },
                 {
                     itemId = 278443,
-                    name = "Leggings of Ancient Council",
+                    name = "Jambières du conseil antique",
                 },
             },
         },
@@ -640,19 +644,19 @@ VXV_RaidData["sommet-hyjal"] = {
             loot = {
                 {
                     itemId = 278405,
-                    name = "Despair's End",
+                    name = "Fin du désespoir",
                 },
                 {
                     itemId = 278475,
-                    name = "Gorget of Remorse",
+                    name = "Gorgerin de remords",
                 },
                 {
                     itemId = 278429,
-                    name = "Dreambound Husk",
+                    name = "Carcasse ligerêve",
                 },
                 {
                     itemId = 278473,
-                    name = "Sky-Shorn Bracers",
+                    name = "Brassards rase-ciel",
                 },
             },
         },
@@ -662,11 +666,11 @@ VXV_RaidData["sommet-hyjal"] = {
             loot = {
                 {
                     itemId = 278477,
-                    name = "Sorlandris, Branch of a Thousand Shapes",
+                    name = "Sorlandris, branche aux mille formes",
                 },
                 {
                     itemId = 280213,
-                    name = "Darkened Apotheosis Signet",
+                    name = "Chevalière d'apothéose assombrie",
                 },
             },
         },

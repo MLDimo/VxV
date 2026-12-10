@@ -8,7 +8,7 @@
       "loot": [
         {
           "itemId": 278666,
-          "name": "Crystalstring Hornbow"
+          "name": "Arc en corne à corde de cristal"
         },
         {
           "itemId": 18204,
@@ -16,19 +16,19 @@
         },
         {
           "itemId": 278616,
-          "name": "Winterhide Cinch"
+          "name": "Cordelière en peau-d'hiver"
         },
         {
           "itemId": 278611,
-          "name": "Legguards of Bitter Cold"
+          "name": "Garde-jambes du froid cinglant"
         },
         {
           "itemId": 278656,
-          "name": "Snowrunners"
+          "name": "Bottes de neige"
         },
         {
           "itemId": 278657,
-          "name": "Deepwell Armguards"
+          "name": "Garde-bras du puits profond"
         }
       ]
     },
@@ -38,7 +38,7 @@
       "loot": [
         {
           "itemId": 278931,
-          "name": "Breastplate of the Drowned Moon"
+          "name": "Cuirasse de la lune noyée"
         }
       ]
     },
@@ -48,11 +48,15 @@
       "loot": [
         {
           "itemId": 278921,
-          "name": "Ring of Violet Diamonds"
+          "name": "Anneau des diamants pourpres"
         },
         {
           "itemId": 278662,
-          "name": "Garb of Endless Gleam"
+          "name": "Atours à l'éclat infini"
+        },
+        {
+          "itemId": 278614,
+          "name": "Stratactite"
         }
       ]
     },
@@ -62,15 +66,15 @@
       "loot": [
         {
           "itemId": 278934,
-          "name": "Dreadspun Legwraps"
+          "name": "Jambards tissés d'effroi"
         },
         {
           "itemId": 278938,
-          "name": "Venomclasp Gauntlets"
+          "name": "Gantelets de poigne-venin"
         },
         {
           "itemId": 279496,
-          "name": "Broodweaver's Sabatons"
+          "name": "Solerets de tisse-couvée"
         }
       ]
     },
@@ -80,27 +84,27 @@
       "loot": [
         {
           "itemId": 278669,
-          "name": "Blackmaw Chopper"
+          "name": "Couperet noiregueule"
         },
         {
           "itemId": 278668,
-          "name": "The Tangleclaw"
+          "name": "La griffe nouée"
         },
         {
           "itemId": 278963,
-          "name": "Totem of Elders"
+          "name": "Totem des anciens"
         },
         {
           "itemId": 278962,
-          "name": "Omenfur Pelt"
+          "name": "Pelage du présage"
         },
         {
           "itemId": 278947,
-          "name": "Hands of the Ancestors"
+          "name": "Mains des ancêtres"
         },
         {
           "itemId": 278961,
-          "name": "Earthshaker Sabatons"
+          "name": "Solerets de trembleterre"
         }
       ]
     },

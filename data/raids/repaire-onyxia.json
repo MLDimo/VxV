@@ -8,7 +8,7 @@
       "loot": [
         {
           "itemId": 228166,
-          "name": "Clé de la ville"
+          "name": "Clé du royaume"
         },
         {
           "itemId": 17075,
@@ -20,7 +20,7 @@
         },
         {
           "itemId": 278551,
-          "name": "Matron's Call"
+          "name": "Appel de la matrone"
         },
         {
           "itemId": 228162,
@@ -52,23 +52,23 @@
         },
         {
           "itemId": 278550,
-          "name": "Regent's Veil"
+          "name": "Voile de la régente"
         },
         {
           "itemId": 279047,
-          "name": "Black Court Bindings"
+          "name": "Liens de la cour noire"
         },
         {
           "itemId": 278548,
-          "name": "Sash of the Broodmother"
+          "name": "Écharpe de la mère des couvées"
         },
         {
           "itemId": 278552,
-          "name": "Grips of Influence"
+          "name": "Poignes d'influence"
         },
         {
           "itemId": 278549,
-          "name": "Bracers of Royal Authority"
+          "name": "Brassards d'autorité royale"
         }
       ]
     }
