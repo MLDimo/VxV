@@ -45,13 +45,16 @@ dans le jeu et l'envoie au site par le compagnon, qui en déduit les classes qui
   tables de Wowhead Classic, sans ceux de Season of Discovery (absents de Forever) ; ceux de Gyth avec Rend, de la même
   rencontre. Jed Runewatcher et Goraluk Brisenclume n'y sont pas : sans identifiant de rencontre connu.
 
-- `profondeurs-des-tertres.json`, `sommet-hyjal.json` et `repaire-onyxia.json`, les raids qui ouvrent le 9 décembre
-  (raids de 10, 20 et 40), nommés avant leur ouverture (décision du propriétaire du 30 novembre) pour programmer les
-  soirées. Instances et rencontres lues dans le client (8 décembre) : Onyxia 249 (rencontre 1084), Sommet d'Hyjal 2981 ;
-  les boss d'Hyjal et des Profondeurs, chiffrés dans le client, s'ajoutent à l'ouverture des raids. Butin vide
-  (décision du propriétaire du 9 décembre ; le journal d'aventure du client est vide) : pas de SR ni de rappel des SR
-  tant qu'il manque, il se remplit des objets donnés aux premières soirées. Le client nomme « Les profondeurs des
-  Saisons » la seule autre carte de raid neuve (3052), à confirmer comme celle des Profondeurs des tertres.
+- `profondeurs-des-tertres.json`, `sommet-hyjal.json` et `repaire-onyxia.json`, les raids ouverts le 9 décembre
+  (raids de 10, 20 et 40). Instances, rencontres et leur ordre lus dans le client le 10 décembre, après l'ouverture :
+  Onyxia 249 (rencontre 1084), Sommet d'Hyjal 2981 (13 boss), Profondeurs des tertres 3052 (9 rencontres, que le
+  client nomme « Les profondeurs des Saisons » ; Umbrinoth n'a pas encore de butin connu). Butin d'après les tables
+  par boss de Wowhead (guides du butin d'Hyjal, des Profondeurs et d'Onyxia, 10 décembre), relié aux rencontres par
+  leurs noms : celles d'Hyjal « Chevaucheur d'hippogryphe » (Sylvestris Dusksong, liée à sa monture Stormwraith),
+  « Prêtresse de l'éclipse » (Anara Chillwind) et « Restaurer le dieu polaire » (Elder Minderel) sont déduites du
+  butin, à confirmer par le premier journal de raid ; la Stratactite d'Améthrax vient de son infobulle sur Wowhead
+  (« Dropped by »). Un boss sans butin connu n'a pas de SR. Noms français de tous les objets lus dans le client le
+  10 décembre, une fois vus en jeu (`ItemSparse` et son cache).
 
 La salle des Thanes, donjon de la bêta, n'est pas un raid : elle ne sert plus qu'aux tests de
 bout en bout.

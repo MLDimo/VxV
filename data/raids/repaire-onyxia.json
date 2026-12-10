@@ -5,7 +5,72 @@
     {
       "encounterId": 1084,
       "name": "Onyxia",
-      "loot": []
+      "loot": [
+        {
+          "itemId": 228166,
+          "name": "Clé du royaume"
+        },
+        {
+          "itemId": 17075,
+          "name": "Vis'kag le Saigneur"
+        },
+        {
+          "itemId": 17068,
+          "name": "Porte-mort"
+        },
+        {
+          "itemId": 278551,
+          "name": "Appel de la matrone"
+        },
+        {
+          "itemId": 228162,
+          "name": "Tromperie"
+        },
+        {
+          "itemId": 228165,
+          "name": "Javelot du tueur de dragon"
+        },
+        {
+          "itemId": 17067,
+          "name": "Ancien Grimoire de Cornerstone"
+        },
+        {
+          "itemId": 17064,
+          "name": "Eclat de l'Ecaille"
+        },
+        {
+          "itemId": 18813,
+          "name": "Anneau de lien"
+        },
+        {
+          "itemId": 18205,
+          "name": "Collier d'Eskhandar"
+        },
+        {
+          "itemId": 17078,
+          "name": "Drapé de Saphiron"
+        },
+        {
+          "itemId": 278550,
+          "name": "Voile de la régente"
+        },
+        {
+          "itemId": 279047,
+          "name": "Liens de la cour noire"
+        },
+        {
+          "itemId": 278548,
+          "name": "Écharpe de la mère des couvées"
+        },
+        {
+          "itemId": 278552,
+          "name": "Poignes d'influence"
+        },
+        {
+          "itemId": 278549,
+          "name": "Brassards d'autorité royale"
+        }
+      ]
     }
   ]
 }

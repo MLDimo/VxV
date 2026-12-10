@@ -2,7 +2,135 @@
 VXV_RaidData = VXV_RaidData or {}
 VXV_RaidData["profondeurs-des-tertres"] = {
     name = "Profondeurs des tertres",
-    bosses = {},
+    instanceId = 3052,
+    bosses = {
+        {
+            encounterId = 3491,
+            name = "Yéti",
+            loot = {
+                {
+                    itemId = 278666,
+                    name = "Arc en corne à corde de cristal",
+                },
+                {
+                    itemId = 18204,
+                    name = "Fourrure d'Eskhandar",
+                },
+                {
+                    itemId = 278616,
+                    name = "Cordelière en peau-d'hiver",
+                },
+                {
+                    itemId = 278611,
+                    name = "Garde-jambes du froid cinglant",
+                },
+                {
+                    itemId = 278656,
+                    name = "Bottes de neige",
+                },
+                {
+                    itemId = 278657,
+                    name = "Garde-bras du puits profond",
+                },
+            },
+        },
+        {
+            encounterId = 3483,
+            name = "Puits du chagrin",
+            loot = {
+                {
+                    itemId = 278931,
+                    name = "Cuirasse de la lune noyée",
+                },
+            },
+        },
+        {
+            encounterId = 3484,
+            name = "Améthrax",
+            loot = {
+                {
+                    itemId = 278921,
+                    name = "Anneau des diamants pourpres",
+                },
+                {
+                    itemId = 278662,
+                    name = "Atours à l'éclat infini",
+                },
+                {
+                    itemId = 278614,
+                    name = "Stratactite",
+                },
+            },
+        },
+        {
+            encounterId = 3489,
+            name = "Khalith la Tisseffroi",
+            loot = {
+                {
+                    itemId = 278934,
+                    name = "Jambards tissés d'effroi",
+                },
+                {
+                    itemId = 278938,
+                    name = "Gantelets de poigne-venin",
+                },
+                {
+                    itemId = 279496,
+                    name = "Solerets de tisse-couvée",
+                },
+            },
+        },
+        {
+            encounterId = 3486,
+            name = "Chaman furbolg",
+            loot = {
+                {
+                    itemId = 278669,
+                    name = "Couperet noiregueule",
+                },
+                {
+                    itemId = 278668,
+                    name = "La griffe nouée",
+                },
+                {
+                    itemId = 278963,
+                    name = "Totem des anciens",
+                },
+                {
+                    itemId = 278962,
+                    name = "Pelage du présage",
+                },
+                {
+                    itemId = 278947,
+                    name = "Mains des ancêtres",
+                },
+                {
+                    itemId = 278961,
+                    name = "Solerets de trembleterre",
+                },
+            },
+        },
+        {
+            encounterId = 3485,
+            name = "Tourment des Sayaads",
+            loot = {},
+        },
+        {
+            encounterId = 3487,
+            name = "Del'lynar Chantebois",
+            loot = {},
+        },
+        {
+            encounterId = 3490,
+            name = "La gardienne déchue",
+            loot = {},
+        },
+        {
+            encounterId = 3488,
+            name = "Umbrinoth",
+            loot = {},
+        },
+    },
 }
 VXV_RaidData["repaire-onyxia"] = {
     name = "Repaire d'Onyxia",
@@ -11,14 +139,542 @@ VXV_RaidData["repaire-onyxia"] = {
         {
             encounterId = 1084,
             name = "Onyxia",
-            loot = {},
+            loot = {
+                {
+                    itemId = 228166,
+                    name = "Clé du royaume",
+                },
+                {
+                    itemId = 17075,
+                    name = "Vis'kag le Saigneur",
+                },
+                {
+                    itemId = 17068,
+                    name = "Porte-mort",
+                },
+                {
+                    itemId = 278551,
+                    name = "Appel de la matrone",
+                },
+                {
+                    itemId = 228162,
+                    name = "Tromperie",
+                },
+                {
+                    itemId = 228165,
+                    name = "Javelot du tueur de dragon",
+                },
+                {
+                    itemId = 17067,
+                    name = "Ancien Grimoire de Cornerstone",
+                },
+                {
+                    itemId = 17064,
+                    name = "Eclat de l'Ecaille",
+                },
+                {
+                    itemId = 18813,
+                    name = "Anneau de lien",
+                },
+                {
+                    itemId = 18205,
+                    name = "Collier d'Eskhandar",
+                },
+                {
+                    itemId = 17078,
+                    name = "Drapé de Saphiron",
+                },
+                {
+                    itemId = 278550,
+                    name = "Voile de la régente",
+                },
+                {
+                    itemId = 279047,
+                    name = "Liens de la cour noire",
+                },
+                {
+                    itemId = 278548,
+                    name = "Écharpe de la mère des couvées",
+                },
+                {
+                    itemId = 278552,
+                    name = "Poignes d'influence",
+                },
+                {
+                    itemId = 278549,
+                    name = "Brassards d'autorité royale",
+                },
+            },
         },
     },
 }
 VXV_RaidData["sommet-hyjal"] = {
     name = "Sommet d'Hyjal",
     instanceId = 2981,
-    bosses = {},
+    bosses = {
+        {
+            encounterId = 3337,
+            name = "Bandalar, gardien du sommet",
+            loot = {
+                {
+                    itemId = 278202,
+                    name = "Perce-rêves",
+                },
+                {
+                    itemId = 278209,
+                    name = "Emprise de Bandalar",
+                },
+                {
+                    itemId = 278208,
+                    name = "Graine d'éternité",
+                },
+                {
+                    itemId = 278519,
+                    name = "Anneau votif",
+                },
+                {
+                    itemId = 278215,
+                    name = "Drapé de l'épine noire",
+                },
+                {
+                    itemId = 278210,
+                    name = "Poignets de veillée sélène",
+                },
+                {
+                    itemId = 278203,
+                    name = "Jambières trame-lune",
+                },
+                {
+                    itemId = 278212,
+                    name = "Mantelet du grand cerf",
+                },
+                {
+                    itemId = 278509,
+                    name = "Gilet du ciel enténébré",
+                },
+                {
+                    itemId = 278204,
+                    name = "Corde de gardien sauvage",
+                },
+                {
+                    itemId = 278211,
+                    name = "Bottines de marcheur du bosquet",
+                },
+                {
+                    itemId = 278206,
+                    name = "Visage de mande-rêves",
+                },
+                {
+                    itemId = 278213,
+                    name = "Manchettes racinorages",
+                },
+                {
+                    itemId = 278205,
+                    name = "Garde-mains longue-veille",
+                },
+                {
+                    itemId = 278207,
+                    name = "Cuirasse en chênefer",
+                },
+                {
+                    itemId = 278513,
+                    name = "Ceinture des royaumes déchus",
+                },
+                {
+                    itemId = 278214,
+                    name = "Bottes brise-racines",
+                },
+            },
+        },
+        {
+            encounterId = 3338,
+            name = "Vieux Sombrerôdeur",
+            loot = {
+                {
+                    itemId = 278227,
+                    name = "Hachette du Noir bourbier",
+                },
+                {
+                    itemId = 278419,
+                    name = "Œil du vieux Sombrerôdeur",
+                },
+                {
+                    itemId = 278426,
+                    name = "Anneau de tristecourse",
+                },
+                {
+                    itemId = 278514,
+                    name = "Voile des trônes d'antan",
+                },
+                {
+                    itemId = 278420,
+                    name = "Robe des murmures indicibles",
+                },
+                {
+                    itemId = 278413,
+                    name = "Mitaines trame-bourbier",
+                },
+                {
+                    itemId = 278508,
+                    name = "Protège-mains du dernier devin",
+                },
+                {
+                    itemId = 278421,
+                    name = "Spallières des chemins perdus",
+                },
+                {
+                    itemId = 278414,
+                    name = "Jambières de traqueur des brumes",
+                },
+                {
+                    itemId = 278503,
+                    name = "Bottes des chemins cachés",
+                },
+                {
+                    itemId = 278417,
+                    name = "Heaume de la morne sentinelle",
+                },
+                {
+                    itemId = 278510,
+                    name = "Garde-mains éveille-tonnerre",
+                },
+                {
+                    itemId = 278416,
+                    name = "Ceinture des traces effacées",
+                },
+                {
+                    itemId = 278425,
+                    name = "Espauliers de terreur inlassable",
+                },
+                {
+                    itemId = 278418,
+                    name = "Gantelets suffocants",
+                },
+                {
+                    itemId = 278424,
+                    name = "Ceinturon des noyés",
+                },
+            },
+        },
+        {
+            encounterId = 3339,
+            name = "Bataillon perdu dans le temps",
+            loot = {
+                {
+                    itemId = 278520,
+                    name = "Chausses scribe-lune",
+                },
+                {
+                    itemId = 278254,
+                    name = "Bottillons de la vigie déchue",
+                },
+                {
+                    itemId = 278266,
+                    name = "Foulées de la légion",
+                },
+            },
+        },
+        {
+            encounterId = 3340,
+            name = "Chevaucheur d'hippogryphe",
+            loot = {
+                {
+                    itemId = 278220,
+                    name = "Serre de Voltombre",
+                },
+                {
+                    itemId = 278219,
+                    name = "Arc long tempête-de-plumes",
+                },
+                {
+                    itemId = 278546,
+                    name = "Amulette de graine de choc",
+                },
+                {
+                    itemId = 278280,
+                    name = "Diadème aile-de-tempête",
+                },
+                {
+                    itemId = 278275,
+                    name = "Thorax du serment rompu",
+                },
+            },
+        },
+        {
+            encounterId = 3341,
+            name = "Prêtresse de l'éclipse",
+            loot = {
+                {
+                    itemId = 278221,
+                    name = "Lame de la nuit tombante",
+                },
+                {
+                    itemId = 278305,
+                    name = "Baguette de la pâle lueur",
+                },
+                {
+                    itemId = 278304,
+                    name = "Prisme de dualité",
+                },
+                {
+                    itemId = 278311,
+                    name = "Anneau de la dernière lueur",
+                },
+                {
+                    itemId = 278299,
+                    name = "Robe des astres voilés",
+                },
+                {
+                    itemId = 278524,
+                    name = "Heaume de guerre de garde de la Lune",
+                },
+                {
+                    itemId = 278303,
+                    name = "Ceinturon d'étoile fracassante",
+                },
+            },
+        },
+        {
+            encounterId = 3342,
+            name = "Restaurer le dieu polaire",
+            loot = {
+                {
+                    itemId = 278317,
+                    name = "Voile de vitalité",
+                },
+                {
+                    itemId = 278312,
+                    name = "Protège-épaules glacés",
+                },
+                {
+                    itemId = 278541,
+                    name = "Gilet des bêtes désenchaînées",
+                },
+                {
+                    itemId = 278313,
+                    name = "Capuche de grâce de l'hiver",
+                },
+                {
+                    itemId = 278319,
+                    name = "Jambières du sommet blanc",
+                },
+                {
+                    itemId = 278480,
+                    name = "Bottines de traque-forêt",
+                },
+            },
+        },
+        {
+            encounterId = 3343,
+            name = "Pisteur de la chasse sauvage",
+            loot = {
+                {
+                    itemId = 278412,
+                    name = "Cape de l'infaillible",
+                },
+                {
+                    itemId = 278390,
+                    name = "Poignes de chasse-dieux",
+                },
+                {
+                    itemId = 279042,
+                    name = "Bottes corrompues du messager",
+                },
+                {
+                    itemId = 279041,
+                    name = "Bottes corrompues de la sentinelle",
+                },
+            },
+        },
+        {
+            encounterId = 3344,
+            name = "Ancien de la putréfaction",
+            loot = {
+                {
+                    itemId = 278271,
+                    name = "Graine de déraison",
+                },
+                {
+                    itemId = 278270,
+                    name = "Drapé de décomposition",
+                },
+                {
+                    itemId = 278247,
+                    name = "Chaperon du renouveau distordu",
+                },
+                {
+                    itemId = 279484,
+                    name = "Châle de la septième vision",
+                },
+                {
+                    itemId = 278236,
+                    name = "Robe des rameaux flétris",
+                },
+                {
+                    itemId = 279485,
+                    name = "Gants de réflexion déliée",
+                },
+                {
+                    itemId = 278248,
+                    name = "Jambières de devoir oublié",
+                },
+                {
+                    itemId = 278251,
+                    name = "Haubert chancrécorce",
+                },
+                {
+                    itemId = 278511,
+                    name = "Jambières de la résistance kaldorei",
+                },
+                {
+                    itemId = 278238,
+                    name = "Bottines putrépines",
+                },
+                {
+                    itemId = 279486,
+                    name = "Cuirasse dynastique",
+                },
+                {
+                    itemId = 278240,
+                    name = "Ceinturon ligeracine",
+                },
+                {
+                    itemId = 278253,
+                    name = "Solerets du bosquet tombé",
+                },
+                {
+                    itemId = 272403,
+                    name = "Sangle des vaillants",
+                },
+            },
+        },
+        {
+            encounterId = 3345,
+            name = "Gharalis l'Abyssal",
+            loot = {
+                {
+                    itemId = 278228,
+                    name = "Hallebarde du regret",
+                },
+                {
+                    itemId = 280206,
+                    name = "Grand marteau de marche-abîme",
+                },
+                {
+                    itemId = 279491,
+                    name = "Écharpe parlecerf",
+                },
+                {
+                    itemId = 278428,
+                    name = "Cordelette de possession",
+                },
+                {
+                    itemId = 278442,
+                    name = "Spallières englouties",
+                },
+                {
+                    itemId = 278435,
+                    name = "Poignets des abysses",
+                },
+                {
+                    itemId = 278436,
+                    name = "Jambières de chair empruntée",
+                },
+                {
+                    itemId = 278432,
+                    name = "Heaume du réceptacle vide",
+                },
+            },
+        },
+        {
+            encounterId = 3346,
+            name = "La Hantée",
+            loot = {
+                {
+                    itemId = 278229,
+                    name = "Bâton d'arrachage d'âme",
+                },
+                {
+                    itemId = 278449,
+                    name = "Tunique de sans-repos",
+                },
+                {
+                    itemId = 278450,
+                    name = "Masque de parle-fantôme",
+                },
+                {
+                    itemId = 279030,
+                    name = "Espauliers corrompus du messager",
+                },
+                {
+                    itemId = 279028,
+                    name = "Espauliers corrompus du gardien",
+                },
+                {
+                    itemId = 279029,
+                    name = "Espauliers corrompus de la sentinelle",
+                },
+            },
+        },
+        {
+            encounterId = 3347,
+            name = "Conseil des Épines",
+            loot = {
+                {
+                    itemId = 278269,
+                    name = "Sceau de Basaltus",
+                },
+                {
+                    itemId = 278259,
+                    name = "Cape de commandement fantôme",
+                },
+                {
+                    itemId = 278456,
+                    name = "Bottes de lieur de racines",
+                },
+                {
+                    itemId = 278443,
+                    name = "Jambières du conseil antique",
+                },
+            },
+        },
+        {
+            encounterId = 3348,
+            name = "Nythus le Ligerêve",
+            loot = {
+                {
+                    itemId = 278405,
+                    name = "Fin du désespoir",
+                },
+                {
+                    itemId = 278475,
+                    name = "Gorgerin de remords",
+                },
+                {
+                    itemId = 278429,
+                    name = "Carcasse ligerêve",
+                },
+                {
+                    itemId = 278473,
+                    name = "Brassards rase-ciel",
+                },
+            },
+        },
+        {
+            encounterId = 3349,
+            name = "Le roi sauvage",
+            loot = {
+                {
+                    itemId = 278477,
+                    name = "Sorlandris, branche aux mille formes",
+                },
+                {
+                    itemId = 280213,
+                    name = "Chevalière d'apothéose assombrie",
+                },
+            },
+        },
+    },
 }
 VXV_RaidData["ubrs"] = {
     name = "Pic Blackrock supérieur",
