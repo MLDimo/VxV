@@ -1871,7 +1871,7 @@
         },
         {
           "itemId": 278273,
-          "name": "Roostkeeper's Visage",
+          "name": "Visage de garde-perchoir",
           "icon": "inv_helmet_17",
           "quality": 4,
           "tooltip": [
@@ -1981,6 +1981,180 @@
             },
             {
               "text": "Prix de vente : 4 po 19 pa 88 pc"
+            }
+          ]
+        },
+        {
+          "itemId": 278277,
+          "name": "Gantelets de maître chasseur",
+          "icon": "inv_gauntlets_28",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Mains",
+              "right": "Plaques"
+            },
+            {
+              "text": "Armure : 461"
+            },
+            {
+              "text": "+22 Force"
+            },
+            {
+              "text": "+10 Agilité"
+            },
+            {
+              "text": "+15 Endurance"
+            },
+            {
+              "text": "+11 Intelligence"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 12 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 98 pa 93 pc"
+            }
+          ]
+        },
+        {
+          "itemId": 278295,
+          "name": "Ceinturon des vents apaisants",
+          "icon": "inv_belt_17",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Taille",
+              "right": "Mailles"
+            },
+            {
+              "text": "Armure : 234"
+            },
+            {
+              "text": "+15 Endurance"
+            },
+            {
+              "text": "+24 Intelligence"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de coup critique de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente les soins d’un maximum de 15 et les dégâts d’un maximum de 5 pour tous les sorts et effets magiques.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 52 pa 87 pc"
+            }
+          ]
+        },
+        {
+          "itemId": 278296,
+          "name": "Cuirasse de la garde céleste",
+          "icon": "inv_chest_plate14",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Torse",
+              "right": "Plaques"
+            },
+            {
+              "text": "Armure : 738"
+            },
+            {
+              "text": "+22 Endurance"
+            },
+            {
+              "text": "+31 Intelligence"
+            },
+            {
+              "text": "+17 Esprit"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente les soins d’un maximum de 22 et les dégâts d’un maximum de 7 pour tous les sorts et effets magiques.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 5 po 92 pa 16 pc"
+            }
+          ]
+        },
+        {
+          "itemId": 278547,
+          "name": "Chevalière noctechasse",
+          "icon": "inv_jewelry_ring_28",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Unique - Équipé"
+            },
+            {
+              "text": "Doigt"
+            },
+            {
+              "text": "+9 Force"
+            },
+            {
+              "text": "+9 Agilité"
+            },
+            {
+              "text": "+10 Endurance"
+            },
+            {
+              "text": "+12 Intelligence"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 6 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : vos sorts pénètrent 2 de la résistance magique.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 3 po 53 pa 54 pc"
             }
           ]
         }
@@ -2823,7 +2997,7 @@
         },
         {
           "itemId": 278318,
-          "name": "Headdress of Enduring Faith",
+          "name": "Coiffure de foi inaltérable",
           "icon": "inv_helmet_23",
           "quality": 4,
           "tooltip": [
@@ -3897,6 +4071,45 @@
               "text": "Prix de vente : 2 po 2 pa 89 pc"
             }
           ]
+        },
+        {
+          "itemId": 278216,
+          "name": "Rempart des saisons perdues",
+          "icon": "inv_shield_1h_raidhyjalc60_d_01",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Main gauche",
+              "right": "Bouclier"
+            },
+            {
+              "text": "Armure : 2468"
+            },
+            {
+              "text": "Bloquer : 44"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équiper : Défense augmentée de +12.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : Inflige 1 à 113 points de dégâts chaque fois que vous bloquez. L’ampleur des dégâts et l’école de magie changent en fonction de la saison.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 5 po 27 pa 37 pc"
+            }
+          ]
         }
       ]
     },
@@ -4498,7 +4711,7 @@
     },
     {
       "encounterId": 3346,
-      "name": "La Hantée",
+      "name": "Kathris la Hantée",
       "loot": [
         {
           "itemId": 278229,
@@ -4779,6 +4992,48 @@
             },
             {
               "text": "Prix de vente : 3 po 52 pa 26 pc"
+            }
+          ]
+        },
+        {
+          "itemId": 278474,
+          "name": "Cuissards du deuil",
+          "icon": "inv_pants_plate_03",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Jambes",
+              "right": "Plaques"
+            },
+            {
+              "text": "Armure : 646"
+            },
+            {
+              "text": "+19 Endurance"
+            },
+            {
+              "text": "+25 Intelligence"
+            },
+            {
+              "text": "Rend +8 points de mana toutes les 5 secondes.",
+              "tone": "green"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente les soins d’un maximum de 31 et les dégâts d’un maximum de 10 pour tous les sorts et effets magiques.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 6 po 18 pa 53 pc"
             }
           ]
         }
@@ -5243,6 +5498,89 @@
               "text": "Prix de vente : 4 po 61 pa 55 pc"
             }
           ]
+        },
+        {
+          "itemId": 278539,
+          "name": "Voile stellaire",
+          "icon": "inv_cape_cloth_raidmagehyjalc60_d_01",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Dos"
+            },
+            {
+              "text": "Armure : 50"
+            },
+            {
+              "text": "+10 Endurance"
+            },
+            {
+              "text": "+10 Intelligence"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 1.1%.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 18 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 50 pa 96 pc"
+            }
+          ]
+        },
+        {
+          "itemId": 279489,
+          "name": "Corde mande-étoiles",
+          "icon": "inv_belt_15",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Taille",
+              "right": "Mailles"
+            },
+            {
+              "text": "Armure : 234"
+            },
+            {
+              "text": "+17 Endurance"
+            },
+            {
+              "text": "+20 Intelligence"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : augmente les dégâts et les soins des sorts et effets magiques de 18 au maximum.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : vos sorts pénètrent 3 de la résistance magique.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 44 pa 54 pc"
+            }
+          ]
         }
       ]
     },
@@ -5401,6 +5739,92 @@
             },
             {
               "text": "Prix de vente : 2 po 64 pa 14 pc"
+            }
+          ]
+        },
+        {
+          "itemId": 278394,
+          "name": "Espauliers en racine-de-drake",
+          "icon": "inv_shoulder_15",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Epaule",
+              "right": "Plaques"
+            },
+            {
+              "text": "Armure : 553"
+            },
+            {
+              "text": "+18 Force"
+            },
+            {
+              "text": "+15 Agilité"
+            },
+            {
+              "text": "+15 Endurance"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équiper : augmente vos chances de parer une attaque de 0.8%.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 4 po 51 pa 48 pc"
+            }
+          ]
+        },
+        {
+          "itemId": 278464,
+          "name": "Gants de service farouche",
+          "icon": "inv_gauntlets_21",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Mains",
+              "right": "Cuir"
+            },
+            {
+              "text": "Armure : 123"
+            },
+            {
+              "text": "+18 Force"
+            },
+            {
+              "text": "+14 Endurance"
+            },
+            {
+              "text": "+8 Esprit"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équiper : Défense augmentée de +9.",
+              "tone": "green"
+            },
+            {
+              "text": "Équipé : augmente vos chances de toucher de 1.0%.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 2 po 14 pa 84 pc"
             }
           ]
         }
