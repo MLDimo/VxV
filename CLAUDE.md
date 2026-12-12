@@ -82,7 +82,9 @@ Raids et soft reserves (SR), attribution et suivi du loot, paris, missions, titr
   Seul le prochain raid de chaque rôle Discord est ouvert (demande du propriétaire du 4 décembre) : toute soirée de
   raid, programmée ou créée seule, s'ouvre (`events.opens_at`) le lendemain de la soirée du même rôle qui la précède,
   à 9 h, heure de Paris, aussitôt sans elle (`nightOpening`, `application/raidOpenings.ts`, recalculé pour les soirées
-  pas encore ouvertes à chaque soirée créée ou supprimée ; une soirée ouverte le reste). Avant, ni message Discord, ni
+  pas encore ouvertes à chaque soirée créée ou supprimée ; une soirée ouverte le reste). Un officier publie une
+  soirée avant son tour, avec motif (demande du propriétaire du 12 décembre ; « Publier maintenant » sur sa page, où
+  mène le calendrier, `events.openNow`, `event.open`) : elle s'ouvre aussitôt, à côté de celle déjà ouverte. Avant, ni message Discord, ni
   inscription, ni SR, ni addon (qui ne voit que les soirées ouvertes), seulement « Je viens » ou « Je ne viens pas »
   dans le calendrier, sans personnage (`event_availabilities`, réservé au rôle de la soirée). La base de production
   appelle `/api/cron/calendrier` toutes les 5 minutes : soirées à garder, annonces des soirées ouvertes

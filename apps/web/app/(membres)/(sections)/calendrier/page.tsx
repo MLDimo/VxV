@@ -33,7 +33,7 @@ export default async function CalendarPage() {
         {NIGHT_OPENING_HOUR} h. Son message part alors sur Discord, les inscriptions et les SR commencent. D&apos;ici
         là, dites seulement si vous venez.
       </p>
-      <CalendarNights nights={nights} />
+      <CalendarNights nights={nights} isOfficer={isOfficer} />
 
       {isOfficer && (
         <section className="panel-officer mt-10">

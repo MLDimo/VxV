@@ -8,6 +8,7 @@ import { notFound, redirect } from "next/navigation";
 import { AddonExport } from "@/components/AddonExport";
 import { Badge } from "@/components/Badge";
 import { EventDeleteForm } from "@/components/EventDeleteForm";
+import { EventOpenForm } from "@/components/EventOpenForm";
 import { EventSignups } from "@/components/EventSignups";
 import { ExclusionForm } from "@/components/ExclusionForm";
 import { RaidLogImportForm } from "@/components/RaidLogImportForm";
@@ -112,6 +113,18 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
           <p className="mt-2 text-muted">{NO_RESERVES}</p>
         )}
       </section>
+
+      {isOfficer && !open && (
+        <section className="panel-officer mt-10">
+          <h2 className="font-pixel text-lg text-ivory">Officiers · publier maintenant</h2>
+          <p className="mt-1 text-sm text-muted">
+            Cette soirée n&apos;est pas la prochaine : elle ouvre le {formatDateTime(event.opensAt)}. La publier
+            maintenant ouvre ses inscriptions et ses SR et envoie son message sur Discord, en même temps que la soirée
+            déjà ouverte.
+          </p>
+          <EventOpenForm eventId={event.id} />
+        </section>
+      )}
 
       {addonText !== undefined && (
         <section className="panel-officer mt-10">

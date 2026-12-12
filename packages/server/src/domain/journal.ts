@@ -5,6 +5,7 @@ export type JournalAction =
   | "roster.import"
   | "event.create"
   | "event.delete"
+  | "event.open"
   | "raidSeries.create"
   | "raidSeries.stop"
   | "exclusion.add"

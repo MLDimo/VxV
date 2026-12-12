@@ -85,6 +85,9 @@ export function notOpenRefusal(event: Pick<GuildEvent, "opensAt">): string {
   return `Les inscriptions et les SR de ce raid ouvrent le ${formatDateTime(event.opensAt)} : d'ici là, dites seulement si vous venez dans le calendrier.`;
 }
 
+/** Why an officer cannot open a raid night now: it is open already. */
+export const ALREADY_OPEN = "Cette soirée est déjà ouverte : inscriptions et SR y sont possibles.";
+
 /** A raid night without soft reserve (owner's request of 21 November): every item goes to a free roll. */
 export const MIN_SOFT_RESERVES = 0;
 export const DEFAULT_SOFT_RESERVES = 1;
