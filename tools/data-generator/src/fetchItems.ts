@@ -11,10 +11,11 @@ import { parseWowheadTooltip } from "./wowheadTooltip.ts";
 
 const ICONS_DIRECTORY = new URL("../../../apps/web/public/images/objets/", import.meta.url);
 
+/** What Wowhead says of an item: its icon is null while it has not seen it. */
 interface WowheadTooltip {
-  icon?: string;
-  quality?: number;
-  tooltip?: string;
+  icon?: string | null;
+  quality?: number | null;
+  tooltip?: string | null;
 }
 
 async function fetchTooltip(itemId: number): Promise<WowheadTooltip | undefined> {
@@ -43,7 +44,7 @@ async function copyIcon(icon: string): Promise<void> {
 
 async function withLook(item: Item): Promise<Item> {
   const found = await fetchTooltip(item.itemId);
-  if (found?.icon === undefined || found.quality === undefined || found.tooltip === undefined) {
+  if (typeof found?.icon !== "string" || typeof found.quality !== "number" || typeof found.tooltip !== "string") {
     console.warn(`${String(item.itemId)} ${item.name}: unknown to Wowhead, left as it is`);
     return item;
   }

@@ -713,6 +713,113 @@
               "text": "Prix de vente : 2 po 83 pa 47 pc"
             }
           ]
+        },
+        {
+          "itemId": 278553,
+          "name": "Foulé de Prestor",
+          "icon": "inv_pant_mail_raidshamanhyjalc60_d_01",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Jambes",
+              "right": "Mailles"
+            },
+            {
+              "text": "Armure : 364"
+            },
+            {
+              "text": "+25 Agilité"
+            },
+            {
+              "text": "+20 Endurance"
+            },
+            {
+              "text": "+15 Intelligence"
+            },
+            {
+              "text": "+15 à la résistance Feu"
+            },
+            {
+              "text": "Niveau 60 requis"
+            },
+            {
+              "text": "Équipé : +30 à la puissance d’attaque contre les humanoïdes.",
+              "tone": "green"
+            },
+            {
+              "text": "Prix de vente : 4 po 90 pa 65 pc"
+            }
+          ]
+        },
+        {
+          "itemId": 279031,
+          "name": "Heaume corrompu du gardien",
+          "icon": "inv_helmet_24",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Classes : Chasseur, Mage, Druide"
+            },
+            {
+              "text": "Niveau 60 requis"
+            }
+          ]
+        },
+        {
+          "itemId": 279032,
+          "name": "Heaume corrompu de la sentinelle",
+          "icon": "inv_helmet_24",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Classes : Paladin, Voleur, Prêtre"
+            },
+            {
+              "text": "Niveau 60 requis"
+            }
+          ]
+        },
+        {
+          "itemId": 279033,
+          "name": "Heaume corrompu du messager",
+          "icon": "inv_helmet_24",
+          "quality": 4,
+          "tooltip": [
+            {
+              "text": "Niveau d'objet 65",
+              "tone": "yellow"
+            },
+            {
+              "text": "Lié quand ramassé"
+            },
+            {
+              "text": "Classes : Guerrier, Chaman, Démoniste"
+            },
+            {
+              "text": "Niveau 60 requis"
+            }
+          ]
         }
       ]
     }

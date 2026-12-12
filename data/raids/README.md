@@ -59,9 +59,11 @@ dans le jeu et l'envoie au site par le compagnon, qui en déduit les classes qui
   par boss de Wowhead (guides du butin d'Hyjal, des Profondeurs et d'Onyxia, 10 décembre), relié aux rencontres par
   leurs noms : celles d'Hyjal « Chevaucheur d'hippogryphe » (Sylvestris Dusksong, liée à sa monture Stormwraith),
   « Prêtresse de l'éclipse » (Anara Chillwind) et « Restaurer le dieu polaire » (Elder Minderel) sont déduites du
-  butin, à confirmer par le premier journal de raid ; la Stratactite d'Améthrax vient de son infobulle sur Wowhead
-  (« Dropped by »). Un boss sans butin connu n'a pas de SR. Noms français de tous les objets lus dans le client le
-  10 décembre, une fois vus en jeu (`ItemSparse` et son cache).
+  butin, à confirmer par le premier journal de raid. Puis 77 objets de plus, les 10 et 12 décembre, d'après les
+  infobulles de Wowhead (« Dropped by » ; Vaelorian et Elder Sendariel sont le Conseil des Épines) ; trois épiques
+  tombés sur des créatures absentes des raids et des journaux de combat (Valdrus Blackthorne, Lady Starsong, Enslaved
+  Felhunter) sont laissés de côté. Un boss sans butin connu n'a pas de SR. Noms français lus dans le client, une fois
+  les objets vus en jeu (`ItemSparse` et son cache) ; Kathris la Hantée nommée comme dans le journal de combat.
 
 La salle des Thanes, donjon de la bêta, n'est pas un raid : elle ne sert plus qu'aux tests de
 bout en bout.
