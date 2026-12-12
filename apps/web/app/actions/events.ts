@@ -45,6 +45,21 @@ export async function createPvpEvent(_previous: ActionState, form: FormData): Pr
   }, ["/pvp", "/journal"]);
 }
 
+/**
+ * An officer publishes a raid night before its turn: it opens at once, next to the night open already, with its
+ * Discord message and its channel (published within 5 minutes if Discord does not answer now).
+ */
+export async function openEventNow(_previous: ActionState, form: FormData): Promise<ActionState> {
+  const officer = await requireOfficer();
+  return runRedirectAction(async () => {
+    const application = getApplication();
+    const eventId = formText(form, "eventId");
+    await application.events.openNow(officer, eventId, formText(form, "reason"));
+    await application.raidAnnouncements.announceQuietly(eventId);
+    return eventPath({ id: eventId, kind: "raid" });
+  }, ["/", "/raid", "/calendrier", "/journal"]);
+}
+
 export async function deleteEvent(_previous: ActionState, form: FormData): Promise<ActionState> {
   const officer = await requireOfficer();
   return runRedirectAction(async () => {

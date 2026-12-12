@@ -234,6 +234,44 @@ describe("events", () => {
     });
   });
 
+  describe("opening before its turn", () => {
+    const WEEK = 7 * 24;
+
+    it("opens the night after the open one at once, records it in the journal, and keeps it open", async () => {
+      await events.createEvent(officer, event(48), "Raid de la semaine");
+      const nextId = await events.createEvent(officer, event(48 + WEEK), "Raid de la semaine suivante");
+      expect((await events.getEvent(nextId))?.opensAt.getTime()).toBeGreaterThan(now.getTime());
+
+      await events.openNow(officer, nextId, "Les deux raids ensemble");
+      expect((await events.getEvent(nextId))?.opensAt).toEqual(now);
+      expect((await events.listUpcoming("raid")).map((night) => night.id)).toContain(nextId);
+      expect((await journal.listRecent())[0]).toEqual(
+        expect.objectContaining({
+          action: "event.open",
+          entityId: nextId,
+          reason: "Les deux raids ensemble",
+          after: expect.objectContaining({ raids: ["Onyxia"] }) as unknown,
+        }),
+      );
+
+      // A night planned later does not close it again.
+      await events.createEvent(officer, event(48 + 2 * WEEK), "Raid dans deux semaines");
+      expect((await events.getEvent(nextId))?.opensAt).toEqual(now);
+    });
+
+    it("refuses a night open already, a member and an unknown event", async () => {
+      const openId = await events.createEvent(officer, event(48), "Raid de la semaine");
+      const nextId = await events.createEvent(officer, event(48 + WEEK), "Raid de la semaine suivante");
+      await expect(events.openNow(officer, openId, "Motif")).rejects.toThrow(/déjà ouverte/);
+      const member = await createMember(sql, "member", "Quelqu'un");
+      await expect(events.openNow(member, nextId, "Motif")).rejects.toBeInstanceOf(ForbiddenError);
+      await expect(events.openNow(officer, "00000000-0000-0000-0000-000000000000", "Motif")).rejects.toThrow(
+        /n'existe plus/,
+      );
+      expect((await journal.listRecent()).map((entry) => entry.action)).not.toContain("event.open");
+    });
+  });
+
   it("finds no event for an unknown or malformed id", async () => {
     expect(await events.getEvent("00000000-0000-0000-0000-000000000000")).toBeUndefined();
     expect(await events.getEvent("not-an-id")).toBeUndefined();

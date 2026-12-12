@@ -47,6 +47,37 @@ test.describe.serial("raid calendar", () => {
     await expect(secondNight.getByRole("button", { name: "Je viens" })).toHaveAttribute("aria-pressed", "true");
     await expect(secondNight).toContainText("Viennent (1)");
     await expect(page.getByRole("link", { name: "Programmer des raids" })).toHaveCount(0);
+    await expect(secondNight.getByRole("link", { name: "Publier maintenant" })).toHaveCount(0);
+  });
+
+  test("an officer publishes the next night now: both nights are open, on Discord too", async ({
+    page,
+    context,
+    request,
+  }) => {
+    await signInAs(context, "officer");
+    await page.goto("/calendrier");
+    await page
+      .getByRole("listitem", { name: formatEventDate(second) })
+      .getByRole("link", { name: "Publier maintenant" })
+      .click();
+    const publication = page.getByRole("form", { name: "Publier maintenant" });
+    await publication.getByLabel("Motif de la publication (visible dans le journal)").fill("Les deux raids ensemble");
+    await publication.getByRole("button", { name: "Publier maintenant" }).click();
+
+    await expect(page.getByRole("form", { name: "Publier maintenant" })).toHaveCount(0);
+    const secondId = page.url().split("/").pop() ?? "";
+    expect(await discordEventMessage(request, secondId)).toBeDefined();
+    await page.goto("/calendrier");
+    for (const date of [first, second]) {
+      await expect(
+        page.getByRole("listitem", { name: formatEventDate(date) }).getByRole("link", { name: "Ouvert : s'inscrire" }),
+      ).toBeVisible();
+    }
+    await page.goto("/journal");
+    await expect(page.getByRole("listitem").filter({ hasText: "Motif : Les deux raids ensemble" })).toContainText(
+      "Soirée publiée avant son tour",
+    );
   });
 
   test("an officer deletes the open night: the next one opens, then stops the series", async ({ page, context }) => {

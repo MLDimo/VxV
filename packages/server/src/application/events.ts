@@ -1,5 +1,6 @@
 import { eventAudience } from "../domain/eventRoles.ts";
 import {
+  ALREADY_OPEN,
   EVENT_LISTED_AFTER_START_MS,
   EVENT_WITH_HISTORY,
   isEventOpen,
@@ -19,6 +20,8 @@ import { chooseEventRole, listEventRoleChoices } from "./eventRoles.ts";
 import { checkOfficerAction } from "./officerActions.ts";
 import { raidNightOpening, scheduleRaidOpenings } from "./raidOpenings.ts";
 import type { Clock, Repositories, UnitOfWork } from "./ports.ts";
+
+const EVENT_GONE = "Cet événement n'existe plus.";
 
 /** What the journal keeps about the event, its raids by name. */
 function eventRecord(
@@ -124,7 +127,7 @@ export function createEvents({ unitOfWork, clock, guild }: EventsDependencies) {
       return unitOfWork.run(async ({ events, journal }) => {
         const event = await events.findById(eventId);
         if (event === undefined) {
-          throw new ValidationError("Cet événement n'existe plus.");
+          throw new ValidationError(EVENT_GONE);
         }
         if (await events.hasHistory(eventId)) {
           throw new ValidationError(EVENT_WITH_HISTORY);
@@ -147,6 +150,38 @@ export function createEvents({ unitOfWork, clock, guild }: EventsDependencies) {
           reason: motive,
         });
         return event;
+      });
+    },
+
+    /**
+     * An officer opens a raid night of the calendar before its turn (owner's request of 12 December): sign-ups and
+     * soft reserves at once, next to the night open already. The caller then publishes its Discord message.
+     */
+    async openNow(officer: Member, eventId: string, reason: string): Promise<void> {
+      const motive = checkOfficerAction(officer, reason);
+      const now = clock();
+      await unitOfWork.run(async ({ events, journal }) => {
+        const event = await events.findById(eventId);
+        if (event === undefined) {
+          throw new ValidationError(EVENT_GONE);
+        }
+        if (isEventOpen(event, now)) {
+          throw new ValidationError(ALREADY_OPEN);
+        }
+        await events.setOpensAt(eventId, now);
+        await journal.record({
+          actorId: officer.id,
+          action: "event.open",
+          entity: "event",
+          entityId: eventId,
+          before: { opensAt: event.opensAt.toISOString() },
+          after: eventRecord(
+            event,
+            event.raids.map((raid) => raid.name),
+            event.channel !== undefined,
+          ),
+          reason: motive,
+        });
       });
     },
 

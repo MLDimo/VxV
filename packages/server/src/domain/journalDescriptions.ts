@@ -37,6 +37,7 @@ export const JOURNAL_ACTION_LABELS: Record<JournalAction, string> = {
   "roster.import": "Import de la liste de guilde",
   "event.create": "Création d'un événement",
   "event.delete": "Événement supprimé",
+  "event.open": "Soirée publiée avant son tour",
   "raidSeries.create": "Raids programmés chaque semaine",
   "raidSeries.stop": "Programmation de raids arrêtée",
   "exclusion.add": "Objet exclu des SR",
@@ -180,6 +181,8 @@ export function describeJournalEntry(entry: JournalEntry): string {
       return describeEvent(entry.after as EventRecord);
     case "event.delete":
       return describeEvent(entry.before as EventRecord);
+    case "event.open":
+      return describeEvent(entry.after as EventRecord);
     case "raidSeries.create":
     case "raidSeries.stop":
       return describeRaidSeries(entry.after as RaidSeriesRecord);
