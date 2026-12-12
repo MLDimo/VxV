@@ -168,8 +168,11 @@ export interface EventRepository {
   /** Whether the raid's recap was published on Discord already. */
   isRecapPosted(eventId: string): Promise<boolean>;
   markRecapPosted(eventId: string, at: Date): Promise<void>;
-  /** The events open now, still to come, without their Discord message: to publish, soonest first. */
-  listOpenedUnannounced(now: Date): Promise<GuildEvent[]>;
+  /**
+   * The events open now, still to come, without their Discord message or the channel they asked for: to publish,
+   * soonest first.
+   */
+  listOpenedToAnnounce(now: Date): Promise<GuildEvent[]>;
   /** Deletes the nights of the series not opened yet, which have no sign-up; returns how many. */
   deleteUnopenedOfSeries(seriesId: string, now: Date): Promise<number>;
 }

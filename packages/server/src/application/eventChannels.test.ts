@@ -114,7 +114,7 @@ describe("event channels", () => {
     expect(shown[0]?.channel).toBeUndefined();
   });
 
-  it("publishes the message when Discord refuses the channel, and opens it at the next announcement", async () => {
+  it("publishes the message when Discord refuses the channel, and opens it at the next 5 minutes' run", async () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     const eventId = await planNight(RAIDERS);
     vi.stubGlobal("fetch", () => Promise.reject(new Error("offline")));
@@ -122,8 +122,10 @@ describe("event channels", () => {
     expect(shown.map((event) => event.channel)).toEqual([{ status: "wanted" }]);
 
     vi.stubGlobal("fetch", discord.fetch);
-    await announcements().announce(eventId);
+    expect(await announcements().publishOpened()).toBe(1);
     expect(discord.channels()).toHaveLength(1);
+    expect(await channelOf(eventId)).toEqual({ status: "open", id: discord.channels()[0]?.id });
+    expect(await announcements().publishOpened()).toBe(0);
   });
 
   it("closes the channel when a log says an officer ended the raid in game, for good", async () => {

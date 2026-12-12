@@ -88,7 +88,8 @@ Raids et soft reserves (SR), attribution et suivi du loot, paris, missions, titr
   inscription, ni SR, ni addon (qui ne voit que les soirées ouvertes), seulement « Je viens » ou « Je ne viens pas »
   dans le calendrier, sans personnage (`event_availabilities`, réservé au rôle de la soirée). La base de production
   appelle `/api/cron/calendrier` toutes les 5 minutes : soirées à garder, annonces des soirées ouvertes
-  (`publishOpened`, qui republie aussi un événement que Discord a manqué). Seule l'heure de début s'affiche (décision
+  (`publishOpened`, qui republie aussi un événement ou le salon d'une soirée que Discord a manqués, un bot sans
+  les droits nécessaires par exemple). Seule l'heure de début s'affiche (décision
   du propriétaire).
   Sur le site, un objet des raids s'affiche comme dans le jeu (demande du propriétaire du 10 décembre ; tableau des
   SR, correction des SR, historique du butin) : son icône, son nom dans la couleur de sa qualité et, au survol, son
