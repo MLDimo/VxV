@@ -56,11 +56,12 @@ export function createRaidAnnouncements({
     announceQuietly,
 
     /**
-     * Publishes the events opened without their Discord message: the raid calendar's nights the day after the
-     * previous one, and any event Discord missed. Run every 5 minutes; returns how many were published.
+     * Publishes the events opened without their Discord message or the channel they asked for: the raid calendar's
+     * nights the day after the previous one, and any event or channel Discord missed (a bot without the rights it
+     * needs, for one). Run every 5 minutes; returns how many were published.
      */
     async publishOpened(): Promise<number> {
-      const opened = await unitOfWork.run(({ events }) => events.listOpenedUnannounced(clock()));
+      const opened = await unitOfWork.run(({ events }) => events.listOpenedToAnnounce(clock()));
       let published = 0;
       for (const event of opened) {
         published += (await announceQuietly(event.id)) ? 1 : 0;

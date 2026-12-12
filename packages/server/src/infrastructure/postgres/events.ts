@@ -170,9 +170,11 @@ export function eventRepository(sql: SqlClient): EventRepository {
       await sql.query("update events set recap_posted_at = $2 where id = $1", [eventId, at]);
     },
 
-    async listOpenedUnannounced(now) {
+    async listOpenedToAnnounce(now) {
       const rows = await sql.query<EventRow>(
-        `${SELECT_EVENTS} where events.opens_at <= $1 and events.starts_at > $1 and events.discord_message_id is null
+        `${SELECT_EVENTS} where events.opens_at <= $1 and events.starts_at > $1
+           and (events.discord_message_id is null
+                or (events.channel_wanted and events.discord_channel_id is null and events.channel_closed_at is null))
          group by events.id order by events.starts_at`,
         [now],
       );
